@@ -10,3 +10,4 @@ export * from './user-preferences.model';
 export * from './role.model';
 export * from './toast.model';
 export * from './session.model';
+export * from './theme.model';

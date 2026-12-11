@@ -29,7 +29,9 @@
       [role]="roles.currentRole()"
       [notificationCount]="badges().reminders"
       [menuOpen]="layout.drawerOpen() || !layout.sidebarCompact()"
+      [darkMode]="theme.isDark()"
       (menuToggle)="layout.toggleMenu()"
+      (themeToggle)="theme.toggleMode()"
       (roleChange)="changeRole($event)"
       (searched)="search($event)"
     />

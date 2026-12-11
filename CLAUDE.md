@@ -61,7 +61,10 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
 
 - Mobile-first con mixins de `src/styles/_mixins.scss` (`mq.sm 480`, `mq.md 768`, `mq.lg 1024`,
   `mq.xl 1280`); en componentes: `@use 'mixins' as mq;`.
-- Tokens en `src/styles/_variables.scss` (CSS custom properties).
+- Tokens en `src/styles/_variables.scss` (CSS custom properties). Color principal, superficies y
+  modo oscuro en `src/styles/_themes.scss` (`ThemeService` pone `data-theme`/`data-palette` en
+  `<html>`). Nunca colores fijos (`#fff`, `rgb(...)`): texto en color principal →
+  `--color-primary-text`; texto sobre fondo principal → `--color-on-primary`. Por defecto: claro + verde.
 - ≥ 1024: sidebar fijo (colapsable). 768–1023: solo íconos. < 768: drawer + bottom-nav.
 - Grillas con `minmax(0, 1fr)`; objetivos táctiles ≥ 44 px; inputs de 16 px.
 - Probar en 360, 390, 768, 1024 y 1440 px sin scroll horizontal.

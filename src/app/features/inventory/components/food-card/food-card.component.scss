@@ -3,6 +3,7 @@
 :host {
   display: block;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .card-food {
@@ -73,6 +74,7 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-1);
   margin-top: auto;
@@ -88,8 +90,9 @@
   color: var(--status-pending-text);
 }
 
-.hide-sm {
-  @media (max-width: 380px) {
+// Narrow cards (phones or three columns beside the sidebar): icons only.
+@container (max-width: 279.98px) {
+  .hide-sm {
     display: none;
   }
 }
