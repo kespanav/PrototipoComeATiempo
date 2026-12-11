@@ -11,6 +11,7 @@ import { HouseholdService } from '@core/services/household.service';
 import { LayoutService } from '@core/services/layout.service';
 import { ReminderService } from '@core/services/reminder.service';
 import { RoleService } from '@core/services/role.service';
+import { ThemeService } from '@core/services/theme.service';
 import { ToastService } from '@core/services/toast.service';
 import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
 import { activeNavRoute } from '../navigation.config';
@@ -34,6 +35,7 @@ export class MainLayoutComponent implements OnInit {
   protected readonly auth = inject(AuthService);
   protected readonly household = inject(HouseholdService);
   protected readonly currentUser = inject(CurrentUserService);
+  protected readonly theme = inject(ThemeService);
   private readonly reminders = inject(ReminderService);
   private readonly foods = inject(FoodService);
   private readonly toast = inject(ToastService);
