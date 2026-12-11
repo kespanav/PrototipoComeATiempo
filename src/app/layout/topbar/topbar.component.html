@@ -21,6 +21,16 @@
     <app-role-switcher [role]="role()" (roleChange)="roleChange.emit($event)" />
   </div>
 
+  <button
+    type="button"
+    class="icon-btn theme-toggle"
+    [attr.aria-label]="darkMode() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+    [title]="darkMode() ? 'Modo claro' : 'Modo oscuro'"
+    (click)="themeToggle.emit()"
+  >
+    <app-icon [name]="darkMode() ? 'light_mode' : 'dark_mode'" />
+  </button>
+
   <a
     class="icon-btn bell"
     routerLink="/recordatorios"

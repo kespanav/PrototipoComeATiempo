@@ -1,0 +1,35 @@
+<fieldset class="group">
+  <legend class="field-label">Modo</legend>
+  <div class="modes">
+    @for (option of modes; track option.id) {
+      <label class="mode" [class.selected]="mode() === option.id">
+        <input type="radio" name="theme-mode" class="sr-input" [checked]="mode() === option.id" (change)="modeChange.emit(option.id)" />
+        <app-icon [name]="option.icon ?? 'contrast'" [size]="20" />
+        {{ option.label }}
+      </label>
+    }
+  </div>
+</fieldset>
+
+<fieldset class="group">
+  <legend class="field-label">Color principal</legend>
+  <div class="swatches">
+    @for (option of palettes; track option.id) {
+      <label class="swatch" [attr.data-palette]="option.id" [class.selected]="palette() === option.id">
+        <input type="radio" name="theme-palette" class="sr-input" [checked]="palette() === option.id" (change)="paletteChange.emit(option.id)" />
+        <span class="color" aria-hidden="true">
+          @if (palette() === option.id) {
+            <app-icon name="check" [size]="20" />
+          }
+        </span>
+        <span class="name">{{ option.label }}</span>
+      </label>
+    }
+  </div>
+</fieldset>
+
+@if (!isDefault()) {
+  <button type="button" class="btn btn-ghost restore" (click)="restore.emit()">
+    <app-icon name="restart_alt" [size]="20" /> Volver a los colores originales
+  </button>
+}

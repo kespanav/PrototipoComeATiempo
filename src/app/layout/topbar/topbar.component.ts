@@ -18,7 +18,9 @@ export class TopbarComponent {
   readonly role = input.required<Role>();
   readonly notificationCount = input(0);
   readonly menuOpen = input(false);
+  readonly darkMode = input(false);
   readonly menuToggle = output<void>();
+  readonly themeToggle = output<void>();
   readonly roleChange = output<Role>();
   readonly searched = output<string>();
 }
