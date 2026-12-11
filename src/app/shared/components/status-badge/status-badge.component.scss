@@ -1,15 +1,17 @@
 :host {
   display: inline-flex;
+  max-width: 100%;
 }
 
+// Wraps to two lines only when its container is too narrow (never cut off).
 .badge {
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: 12px;
   font-size: var(--fs-xs);
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .nuevo {

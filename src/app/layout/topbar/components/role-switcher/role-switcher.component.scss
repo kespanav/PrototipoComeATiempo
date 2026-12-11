@@ -23,7 +23,7 @@
 
   &.selected {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-on-primary);
     font-weight: 600;
     box-shadow: var(--shadow-sm);
   }

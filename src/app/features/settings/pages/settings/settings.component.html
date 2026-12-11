@@ -12,6 +12,19 @@
       </label>
     </section>
 
+    <section class="card block">
+      <h2><app-icon name="palette" /> Apariencia</h2>
+      <p class="muted">Elige el modo claro u oscuro y el color principal de la app. Se guarda en este navegador.</p>
+      <app-theme-picker
+        [mode]="theme.mode()"
+        [palette]="theme.palette()"
+        [isDefault]="theme.isDefault()"
+        (modeChange)="theme.setMode($event)"
+        (paletteChange)="theme.setPalette($event)"
+        (restore)="restoreTheme()"
+      />
+    </section>
+
     <form class="card block" [formGroup]="nameForm" (ngSubmit)="saveName()" novalidate>
       <h2><app-icon name="badge" /> Nombre visible</h2>
       <div class="field">
