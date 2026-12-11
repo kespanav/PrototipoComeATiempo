@@ -1,0 +1,24 @@
+<div class="filters">
+  <div class="chip-row tabs" role="group" aria-label="Filtrar por ubicación">
+    @for (tab of tabs; track tab.value) {
+      <button type="button" class="chip" [attr.aria-pressed]="location() === tab.value" (click)="locationChange.emit(tab.value)">
+        <app-icon [name]="tab.icon" [size]="18" />
+        {{ tab.label }}
+        <span class="count">{{ counts()[tab.value] }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="row">
+    <app-search-bar class="search" [value]="query()" placeholder="Buscar por nombre…" (valueChange)="queryChange.emit($event)" />
+    <div class="status">
+      <label class="visually-hidden" for="status-filter">Filtrar por estado de revisión</label>
+      <select id="status-filter" class="input" [value]="status()" (change)="onStatus($event)">
+        <option value="todos">Todos los estados</option>
+        @for (option of statuses; track option) {
+          <option [value]="option">{{ statusLabels[option] }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<article class="member card">
+  <span class="avatar" [style.background]="member().avatarColor" aria-hidden="true">{{ initials() }}</span>
+  <div class="info">
+    <strong>{{ member().name }} @if (isCurrentUser()) {<span class="you">(tú)</span>}</strong>
+    <small><app-icon name="deployed_code" [size]="16" /> {{ foodsCount() }} alimento(s) registrados</small>
+  </div>
+  @if (canManage() && !isCurrentUser()) {
+    <div class="manage">
+      <label class="visually-hidden" [for]="'role-' + member().id">Rol de {{ member().name }}</label>
+      <select class="input" [id]="'role-' + member().id" [value]="member().role" (change)="onRole($event)">
+        @for (role of roles; track role) {
+          <option [value]="role">{{ roleLabels[role] }}</option>
+        }
+      </select>
+      <button type="button" class="btn btn-ghost remove" (click)="removed.emit(member())" [attr.aria-label]="'Quitar a ' + member().name + ' del hogar'">
+        <app-icon name="person_remove" />
+      </button>
+    </div>
+  } @else {
+    <span class="role" [class.admin]="member().role === 'administrador'">{{ roleLabels[member().role] }}</span>
+  }
+</article>

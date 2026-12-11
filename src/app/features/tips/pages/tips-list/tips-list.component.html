@@ -1,0 +1,13 @@
+<div class="page">
+  <app-page-header
+    title="Guía de conservación"
+    subtitle="Consejos generales basados en las cinco claves de la OMS, la FAO y FoodKeeper. Cada uno indica su fuente."
+  />
+  <app-category-filter [selected]="category()" (selectedChange)="select($event)" />
+  <div class="grid-auto">
+    @for (tip of tips(); track tip.id) {
+      <app-tip-card [tip]="tip" />
+    }
+  </div>
+  <app-safety-disclaimer />
+</div>

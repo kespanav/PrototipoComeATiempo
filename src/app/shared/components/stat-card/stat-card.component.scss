@@ -1,0 +1,66 @@
+@use 'mixins' as mq;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stat {
+  @include mq.card;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+
+  @include mq.md {
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.green {
+  background: var(--status-ok-soft);
+  color: var(--status-ok-text);
+}
+
+.yellow {
+  background: var(--status-soon-soft);
+  color: var(--status-soon-text);
+}
+
+.orange {
+  background: var(--status-pending-soft);
+  color: var(--status-pending-text);
+}
+
+.blue {
+  background: var(--status-new-soft);
+  color: var(--status-new);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
+  }
+
+  span {
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+  }
+}

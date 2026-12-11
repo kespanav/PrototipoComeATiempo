@@ -1,0 +1,75 @@
+<div class="page">
+  @if (entry(); as entry) {
+    @let food = entry.item;
+    <app-page-header [title]="food.name" [subtitle]="view()?.hint" backLink="/inventario" backLabel="Volver al inventario">
+      <a class="btn btn-secondary" [routerLink]="['/inventario', food.id, 'editar']"><app-icon name="edit" /> Editar</a>
+      <button type="button" class="btn btn-primary" (click)="markReviewed()"><app-icon name="task_alt" /> Lo revisé</button>
+    </app-page-header>
+
+    <div class="layout">
+      <section class="card main">
+        <div class="hero">
+          <span class="food-thumb thumb" aria-hidden="true">
+            @if (food.photoUrl) {
+              <img [src]="food.photoUrl" alt="" loading="lazy" width="120" height="120" />
+            } @else {
+              {{ view()?.emoji }}
+            }
+          </span>
+          <div class="hero-text">
+            <app-status-badge [status]="entry.status" />
+            <p>{{ food.category | label: 'category' }} · {{ view()?.quantityText }}</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt class="eyebrow">{{ food.dateType | label: 'dateType' }}</dt><dd>{{ dateTime(food.date) }} ({{ food.date | relativeDate: now() }})</dd></div>
+          <div><dt class="eyebrow">Lugar</dt><dd>{{ food.location | label: 'location' }}</dd></div>
+          <div><dt class="eyebrow">Revisión programada</dt><dd>{{ longDate(food.reviewDate) }}</dd></div>
+          <div><dt class="eyebrow">Registrado por</dt><dd>{{ view()?.addedByName }} · {{ dateTime(food.createdAt) }}</dd></div>
+          @if (food.notes) {
+            <div class="wide"><dt class="eyebrow">Notas</dt><dd>{{ food.notes }}</dd></div>
+          }
+        </dl>
+        <div class="more-actions">
+          <button type="button" class="btn btn-secondary" (click)="discard()"><app-icon name="compost" /> Marcar como desechado</button>
+          @if (canDelete()) {
+            <button type="button" class="btn btn-ghost danger" (click)="confirmOpen.set(true)"><app-icon name="delete" /> Eliminar</button>
+          }
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <h2>Recordatorios</h2>
+          @for (reminder of reminders(); track reminder.id) {
+            <p class="reminder" [class.done]="reminder.done">
+              <app-icon [name]="reminder.done ? 'check_circle' : 'notifications'" [size]="20" />
+              {{ dateTime(reminder.remindAt) }} {{ reminder.done ? '· revisado' : '' }}
+            </p>
+          } @empty {
+            <p class="muted">Sin recordatorios. Puedes crear uno al editar el alimento.</p>
+          }
+        </section>
+        <a class="card guide" routerLink="/consejos" [queryParams]="{ categoria: guideCategory() }">
+          <app-icon name="menu_book" />
+          <span>Consejos para guardar en {{ food.location | label: 'location' }}</span>
+        </a>
+        <app-safety-disclaimer />
+      </aside>
+    </div>
+  } @else {
+    <app-empty-state icon="search_off" title="No encontramos este alimento" message="Puede que se haya eliminado.">
+      <a class="btn btn-primary" routerLink="/inventario">Ir al inventario</a>
+    </app-empty-state>
+  }
+</div>
+
+<app-confirm-dialog
+  [open]="confirmOpen()"
+  title="Eliminar alimento"
+  message="Se eliminará este alimento y sus recordatorios. Esta acción no se puede deshacer."
+  confirmLabel="Eliminar"
+  tone="warning"
+  (confirmed)="confirmDelete()"
+  (cancelled)="confirmOpen.set(false)"
+/>

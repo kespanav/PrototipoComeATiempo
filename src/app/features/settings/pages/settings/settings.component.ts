@@ -1,0 +1,56 @@
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '@core/services/auth.service';
+import { CurrentUserService } from '@core/services/current-user.service';
+import { RoleService } from '@core/services/role.service';
+import { ToastService } from '@core/services/toast.service';
+import { UiPreferencesService } from '@core/services/ui-preferences.service';
+import { FormFieldErrorComponent, IconComponent, PageHeaderComponent } from '@shared/components';
+import { HasPermissionDirective } from '@shared/directives/has-permission.directive';
+import { LabelPipe } from '@shared/pipes/label.pipe';
+
+@Component({
+  selector: 'app-settings',
+  imports: [ReactiveFormsModule, RouterLink, HasPermissionDirective, LabelPipe, PageHeaderComponent, FormFieldErrorComponent, IconComponent],
+  templateUrl: './settings.component.html',
+  styleUrl: './settings.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SettingsComponent {
+  protected readonly preferences = inject(UiPreferencesService);
+  protected readonly roles = inject(RoleService);
+  protected readonly user = inject(CurrentUserService).user;
+  private readonly auth = inject(AuthService);
+  private readonly toast = inject(ToastService);
+  private readonly router = inject(Router);
+
+  protected readonly nameForm = inject(NonNullableFormBuilder).group({
+    displayName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(40)]],
+  });
+
+  constructor() {
+    // Keep the field in sync when the role (and so the user) changes.
+    effect(() => this.nameForm.reset({ displayName: this.user().name }));
+  }
+
+  protected toggleSimpleMode(event: Event): void {
+    const enabled = (event.target as HTMLInputElement).checked;
+    this.preferences.setSimpleMode(enabled);
+    this.toast.show(enabled ? 'Modo sencillo activado.' : 'Modo sencillo desactivado.', 'info');
+  }
+
+  protected saveName(): void {
+    if (this.nameForm.invalid) {
+      this.nameForm.markAllAsTouched();
+      return;
+    }
+    this.preferences.setDisplayName(this.nameForm.getRawValue().displayName);
+    this.toast.success('Guardamos tu nombre visible.');
+  }
+
+  protected logout(): void {
+    this.auth.logout();
+    void this.router.navigateByUrl('/login');
+  }
+}

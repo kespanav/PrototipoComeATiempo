@@ -1,0 +1,24 @@
+<div class="page">
+  <app-page-header title="Restablecer datos de demostración" backLink="/ajustes" backLabel="Volver a ajustes" />
+  <section class="card block">
+    <span class="icon" aria-hidden="true"><app-icon name="restart_alt" [size]="32" /></span>
+    <p>
+      Se borrarán los cambios hechos en este navegador (alimentos, recordatorios, lista de compras, planificador,
+      desperdicio, familia y preferencias) y se cargarán otra vez los datos de ejemplo.
+    </p>
+    <div class="form-actions">
+      <a class="btn btn-ghost" routerLink="/ajustes">Cancelar</a>
+      <button type="button" class="btn btn-warning" (click)="confirmOpen.set(true)">Restablecer ahora</button>
+    </div>
+  </section>
+</div>
+
+<app-confirm-dialog
+  [open]="confirmOpen()"
+  title="¿Restablecer los datos?"
+  message="Esta acción no se puede deshacer."
+  confirmLabel="Sí, restablecer"
+  tone="warning"
+  (confirmed)="reset()"
+  (cancelled)="confirmOpen.set(false)"
+/>

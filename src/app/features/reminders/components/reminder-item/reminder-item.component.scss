@@ -1,0 +1,83 @@
+@use 'mixins' as mq;
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &.done {
+    opacity: 0.7;
+  }
+}
+
+.emoji {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px;
+  min-width: 0;
+
+  small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+}
+
+.title {
+  font-weight: 600;
+
+  &:is(a):hover {
+    text-decoration: underline;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+
+  .btn {
+    padding: 0 var(--space-3);
+  }
+}
+
+.icon-only {
+  width: var(--touch);
+  padding: 0;
+}
+
+.done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--status-ok-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+:host(:last-of-type) .item {
+  border-bottom: 0;
+}

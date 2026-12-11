@@ -1,0 +1,61 @@
+<div class="page">
+  <app-page-header title="Planificador de comidas" subtitle="Organiza la semana y usa primero lo que tienes que revisar pronto.">
+    <button type="button" class="btn btn-primary" (click)="openForm(selectedDay())"><app-icon name="add" /> Agregar comida</button>
+  </app-page-header>
+
+  <section class="card soon" aria-labelledby="soon-title">
+    <h2 id="soon-title"><app-icon name="priority_high" /> Para revisar y usar pronto</h2>
+    @if (useSoon().length > 0) {
+      <ul>
+        @for (food of useSoon(); track food.id) {
+          <li><span>{{ food.emoji }} {{ food.name }}</span> <app-status-badge [status]="food.status" /></li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">No tienes alimentos con revisión próxima.</p>
+    }
+  </section>
+  <app-safety-disclaimer />
+
+  <div class="chip-row day-tabs" role="tablist" aria-label="Día de la semana">
+    @for (item of days(); track item.day) {
+      <button
+        type="button"
+        role="tab"
+        class="chip day-tab"
+        [attr.aria-selected]="selectedDay() === item.day"
+        [attr.aria-label]="item.label"
+        [class.active]="selectedDay() === item.day"
+        (click)="selectedDay.set(item.day)"
+      >
+        {{ item.short }}
+      </button>
+    }
+  </div>
+
+  <div class="week">
+    @for (item of days(); track item.day) {
+      <app-day-column
+        [class.current]="selectedDay() === item.day"
+        [dayLabel]="item.label"
+        [isToday]="today() === item.day"
+        [entries]="item.entries"
+        [foodNames]="foodNames()"
+        (added)="openForm(item.day, $event)"
+        (removed)="remove($event)"
+      />
+    }
+  </div>
+</div>
+
+<app-modal-sheet [open]="formTarget() !== null" title="Agregar comida" (closed)="formTarget.set(null)">
+  @if (formTarget(); as target) {
+    <app-meal-form
+      [foods]="foods()"
+      [day]="target.day"
+      [mealType]="target.mealType"
+      (saved)="save($event)"
+      (cancelled)="formTarget.set(null)"
+    />
+  }
+</app-modal-sheet>

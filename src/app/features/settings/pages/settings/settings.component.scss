@@ -1,0 +1,100 @@
+@use 'mixins' as mq;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include mq.lg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-lg);
+  }
+
+  .field {
+    width: 100%;
+  }
+
+  .form-actions {
+    width: 100%;
+  }
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.locked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent-dark);
+  font-size: var(--fs-sm);
+}
+
+.bordered {
+  border-color: var(--color-border);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  cursor: pointer;
+  font-weight: 600;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+}
+
+.track {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  transition: background-color 0.2s;
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+input:checked + .track {
+  background: var(--color-primary);
+
+  .thumb {
+    transform: translateX(22px);
+  }
+}
+
+input:focus-visible + .track {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

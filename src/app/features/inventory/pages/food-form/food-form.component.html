@@ -1,0 +1,91 @@
+<div class="page">
+  <app-page-header
+    [title]="isEdit() ? 'Editar alimento' : 'Agregar alimento'"
+    subtitle="Cuéntanos qué guardaste y cuándo quieres revisarlo."
+    [backLink]="isEdit() ? '/inventario/' + id() : '/inventario'"
+  />
+  <app-safety-disclaimer />
+
+  <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+      <div class="field span-2">
+        <label class="field-label" for="name">Nombre del alimento *</label>
+        <input id="name" class="input" formControlName="name" placeholder="Ej.: Sopa de verduras" autocomplete="off" enterkeyhint="next" aria-describedby="name-error" />
+        <app-form-field-error [control]="form.controls.name" errorId="name-error" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="category">Categoría *</label>
+        <select id="category" class="input" formControlName="category">
+          @for (option of options.categories; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field qty">
+        <label class="field-label" for="quantity">Cantidad *</label>
+        <div class="qty-row">
+          <input id="quantity" class="input" type="number" inputmode="decimal" min="0.1" step="any" formControlName="quantity" aria-describedby="quantity-error" />
+          <label class="visually-hidden" for="unit">Unidad</label>
+          <select id="unit" class="input" formControlName="unit">
+            @for (option of options.units; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+        <app-form-field-error [control]="form.controls.quantity" errorId="quantity-error" />
+      </div>
+      <fieldset class="field span-2">
+        <legend class="field-label">¿Qué fecha vas a registrar? *</legend>
+        <div class="chip-row wrap">
+          @for (option of options.dateTypes; track option.value) {
+            <label class="chip" [class.active]="form.controls.dateType.value === option.value">
+              <input type="radio" class="visually-hidden" formControlName="dateType" [value]="option.value" />{{ option.label }}
+            </label>
+          }
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="field-label" for="date">Fecha y hora *</label>
+        <input id="date" class="input" type="datetime-local" formControlName="date" aria-describedby="date-error" />
+        <app-form-field-error [control]="form.controls.date" errorId="date-error" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="reviewDate">Fecha de revisión *</label>
+        <input id="reviewDate" class="input" type="date" formControlName="reviewDate" aria-describedby="review-hint review-error" />
+        <span id="review-hint" class="field-hint">Ese día te invitaremos a revisarlo. Si tienes dudas, consulta la guía.</span>
+        <app-form-field-error [control]="form.controls.reviewDate" errorId="review-error" />
+      </div>
+      <fieldset class="field span-2">
+        <legend class="field-label">¿Dónde lo guardaste? *</legend>
+        <div class="chip-row wrap">
+          @for (option of options.locations; track option.value) {
+            <label class="chip" [class.active]="location() === option.value">
+              <input type="radio" class="visually-hidden" formControlName="location" [value]="option.value" />
+              <app-icon [name]="option.icon" [size]="18" /> {{ option.label }}
+            </label>
+          }
+        </div>
+        <a class="link guide" routerLink="/consejos" [queryParams]="{ categoria: guideCategory() }">
+          <app-icon name="menu_book" [size]="18" /> Ver consejos para guardar en {{ guideLabel() }}
+        </a>
+      </fieldset>
+      <div class="field span-2">
+        <label class="field-label" for="notes">Notas</label>
+        <textarea id="notes" class="input" formControlName="notes" rows="3" placeholder="Ej.: recipiente de vidrio con tapa azul"></textarea>
+        <app-form-field-error [control]="form.controls.notes" />
+      </div>
+      <div class="field span-2">
+        <span class="field-label">Foto</span>
+        <app-photo-picker [value]="photo()" (valueChange)="setPhoto($event)" />
+      </div>
+      <label class="check span-2">
+        <input type="checkbox" formControlName="createReminder" />
+        {{ isEdit() ? 'Actualizar el recordatorio de revisión' : 'Crear recordatorio de revisión' }}
+      </label>
+    </div>
+    <div class="save-bar">
+      <a class="btn btn-ghost" [routerLink]="isEdit() ? ['/inventario', id()] : ['/inventario']">Cancelar</a>
+      <button type="submit" class="btn btn-primary"><app-icon name="save" /> Guardar</button>
+    </div>
+  </form>
+</div>

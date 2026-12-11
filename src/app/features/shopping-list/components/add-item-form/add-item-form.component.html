@@ -1,0 +1,12 @@
+<form class="add card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field name">
+    <label class="field-label" for="shop-name">Producto</label>
+    <input id="shop-name" class="input" formControlName="name" placeholder="Ej.: Huevos" autocomplete="off" enterkeyhint="done" aria-describedby="shop-name-error" />
+    <app-form-field-error [control]="form.controls.name" errorId="shop-name-error" />
+  </div>
+  <div class="field qty">
+    <label class="field-label" for="shop-qty">Cantidad (opcional)</label>
+    <input id="shop-qty" class="input" formControlName="quantity" placeholder="Ej.: 12 unidades" autocomplete="off" />
+  </div>
+  <button type="submit" class="btn btn-primary"><app-icon name="add" /> Agregar</button>
+</form>

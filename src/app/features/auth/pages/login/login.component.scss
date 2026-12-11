@@ -1,0 +1,30 @@
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(440px, 100%);
+  padding: var(--space-8) var(--space-6);
+}
+
+.logo {
+  border-radius: var(--radius-lg);
+}
+
+h1 {
+  font-size: var(--fs-xl);
+}
+
+.intro {
+  margin-top: calc(var(--space-2) * -1);
+  color: var(--color-text-secondary);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.note {
+  font-size: var(--fs-xs);
+}

@@ -1,0 +1,56 @@
+<nav class="sidebar" [class.compact]="compact()" aria-label="Menú principal">
+  <a class="brand" routerLink="/inicio" (click)="itemSelected.emit()" aria-label="COME A TIEMPO, ir a Inicio">
+    <img src="assets/logo.svg" alt="" width="44" height="44" />
+    <span class="brand-text">
+      <strong>COME A TIEMPO</strong>
+      <small>Tus alimentos bajo control</small>
+    </span>
+  </a>
+
+  <div class="sections">
+    @for (section of sections; track section.id) {
+      @if (section.label) {
+        <p class="section-label eyebrow">{{ section.label }}</p>
+        <hr class="section-divider" />
+      }
+      <ul>
+        @for (item of section.items; track item.route) {
+          <li>
+            <a
+              class="item"
+              [routerLink]="item.route"
+              [class.active]="activeRoute() === item.route"
+              [class.locked]="isLocked(item)"
+              [attr.aria-current]="activeRoute() === item.route ? 'page' : null"
+              [attr.title]="compact() ? item.label : null"
+              (click)="itemSelected.emit()"
+            >
+              <span class="item-icon">
+                <app-icon [name]="item.icon" [filled]="activeRoute() === item.route" />
+                @if (badgeOf(item) > 0) {
+                  <span class="count-badge dot-badge" aria-hidden="true">{{ badgeOf(item) }}</span>
+                }
+              </span>
+              <span class="label">{{ item.label }}</span>
+              @if (badgeOf(item) > 0) {
+                <span class="count-badge badge" [attr.aria-label]="badgeOf(item) + ' por revisar'">{{ badgeOf(item) }}</span>
+              }
+              @if (isLocked(item)) {
+                <app-icon class="tag text-secondary" name="lock" [size]="18" />
+                <span class="visually-hidden">(bloqueado para tu rol)</span>
+              } @else if (isReadOnly(item)) {
+                <app-icon class="tag text-secondary" name="visibility" [size]="18" />
+                <span class="visually-hidden">(solo lectura para tu rol)</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="household note-accent text-small">
+    <strong>{{ householdName() }} · {{ memberCount() }} integrantes</strong>
+    <span>Inventario compartido entre todos los de casa.</span>
+  </div>
+</nav>

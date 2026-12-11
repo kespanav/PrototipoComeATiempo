@@ -1,0 +1,14 @@
+<section class="card summary" aria-labelledby="summary-title">
+  <h2 id="summary-title">Resumen de {{ monthLabel() }}</h2>
+  <p class="big"><strong>{{ total() }}</strong> alimento(s) desechados este mes</p>
+  <ul class="bars">
+    @for (item of totals(); track item.reason) {
+      <li>
+        <span class="label">{{ labels[item.reason] }}</span>
+        <span class="track" aria-hidden="true"><span class="bar" [style.width.%]="item.percent"></span></span>
+        <span class="count">{{ item.count }}</span>
+      </li>
+    }
+  </ul>
+  <p class="hint">Conocer los motivos ayuda a comprar y preparar solo lo necesario.</p>
+</section>

@@ -1,0 +1,12 @@
+<section class="section card" [attr.aria-label]="title()">
+  <header>
+    <span class="icon" [class]="'icon ' + tone()"><app-icon [name]="icon()" /></span>
+    <h2>{{ title() }}</h2>
+    <span class="count">{{ rows().length }}</span>
+  </header>
+  @for (row of rows(); track row.id) {
+    <app-reminder-item [row]="row" (reviewed)="reviewed.emit($event)" (postponed)="postponed.emit($event)" (removed)="removed.emit($event)" />
+  } @empty {
+    <p class="empty">{{ emptyText() }}</p>
+  }
+</section>

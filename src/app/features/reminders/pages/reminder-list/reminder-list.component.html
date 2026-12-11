@@ -1,0 +1,18 @@
+<div class="page">
+  <app-page-header title="Recordatorios" subtitle="Te invitamos a revisar tus alimentos a tiempo. Tú decides después de comprobarlos." />
+  <app-safety-disclaimer />
+  <div class="sections">
+    @for (section of sections(); track section.id) {
+      <app-reminder-section
+        [title]="section.title"
+        [icon]="section.icon"
+        [tone]="section.tone"
+        [rows]="section.rows"
+        [emptyText]="section.empty"
+        (reviewed)="markDone($event)"
+        (postponed)="postpone($event)"
+        (removed)="remove($event)"
+      />
+    }
+  </div>
+</div>

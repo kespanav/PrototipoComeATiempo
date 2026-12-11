@@ -1,0 +1,86 @@
+@use 'mixins' as mq;
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  h1 {
+    font-size: var(--fs-2xl);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+  }
+
+  @include mq.md {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+}
+
+.date {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+
+  @include mq.md {
+    display: flex;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  @include mq.md {
+    gap: var(--space-4);
+  }
+
+  @include mq.lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+
+  @include mq.md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'upcoming upcoming'
+      'tip locations';
+
+    .upcoming {
+      grid-area: upcoming;
+    }
+
+    .tip {
+      grid-area: tip;
+    }
+
+    .locations {
+      grid-area: locations;
+    }
+  }
+
+  @include mq.xl {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'upcoming tip'
+      'upcoming locations';
+    gap: var(--space-6);
+  }
+}

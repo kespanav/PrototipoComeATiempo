@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nuevo {
+  background: var(--status-new-soft);
+  color: var(--status-new-text);
+}
+
+.al-dia {
+  background: var(--status-ok-soft);
+  color: var(--status-ok-text);
+}
+
+.revision-proxima {
+  background: var(--status-soon-soft);
+  color: var(--status-soon-text);
+}
+
+.pendiente-revision {
+  background: var(--status-pending-soft);
+  color: var(--status-pending-text);
+}

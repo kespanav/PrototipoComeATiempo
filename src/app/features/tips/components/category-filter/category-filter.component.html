@@ -1,0 +1,7 @@
+<div class="chip-row" role="group" aria-label="Filtrar consejos por categoría">
+  @for (option of options; track option.label) {
+    <button type="button" class="chip" [attr.aria-pressed]="selected() === option.value" (click)="selectedChange.emit(option.value)">
+      {{ option.label }}
+    </button>
+  }
+</div>

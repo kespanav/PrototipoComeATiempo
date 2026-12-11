@@ -1,0 +1,36 @@
+<article class="card-food" [class]="'card-food ' + food().status">
+  <a class="top" [routerLink]="['/inventario', food().id]" [attr.aria-label]="'Ver detalle de ' + food().name">
+    <span class="food-thumb thumb" aria-hidden="true">
+      @if (food().photoUrl) {
+        <img [src]="food().photoUrl" alt="" loading="lazy" width="64" height="64" />
+      } @else {
+        {{ food().emoji }}
+      }
+    </span>
+    <span class="info">
+      <strong>{{ food().name }}</strong>
+      <small>{{ food().quantityText }}</small>
+      <app-status-badge [status]="food().status" />
+    </span>
+  </a>
+
+  <ul class="meta">
+    <li><app-icon [name]="food().locationIcon" [size]="18" /> {{ food().locationLabel }}</li>
+    <li><app-icon name="event" [size]="18" /> {{ food().hint }}</li>
+    <li class="hide-in-simple"><app-icon name="person" [size]="18" /> Registrado por {{ food().addedByName }}</li>
+  </ul>
+
+  <div class="actions">
+    <a class="btn btn-ghost" [routerLink]="['/inventario', food().id, 'editar']" [attr.aria-label]="'Editar ' + food().name">
+      <app-icon name="edit" [size]="20" /> <span class="hide-sm">Editar</span>
+    </a>
+    <button type="button" class="btn btn-ghost" (click)="discarded.emit(food())" [attr.aria-label]="'Marcar ' + food().name + ' como desechado'">
+      <app-icon name="compost" [size]="20" /> <span class="hide-sm">Desechado</span>
+    </button>
+    @if (canDelete()) {
+      <button type="button" class="btn btn-ghost danger" (click)="deleted.emit(food())" [attr.aria-label]="'Eliminar ' + food().name">
+        <app-icon name="delete" [size]="20" />
+      </button>
+    }
+  </div>
+</article>

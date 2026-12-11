@@ -1,0 +1,14 @@
+<div class="page">
+  <app-page-header title="Registro de desperdicio" subtitle="Anota lo que se desecha y por qué, para mejorar poco a poco." />
+  <div class="layout">
+    <div class="main">
+      @if (linkedFood(); as food) {
+        <app-waste-form [initialName]="food.name" [linkedToFood]="true" (submitted)="save($event)" (cancelled)="cancelLink()" />
+      } @else {
+        <app-waste-form (submitted)="save($event)" />
+      }
+      <app-waste-history [records]="history()" (removed)="remove($event)" />
+    </div>
+    <app-waste-summary [totals]="totals()" [total]="monthCount()" [monthLabel]="monthLabel()" />
+  </div>
+</div>

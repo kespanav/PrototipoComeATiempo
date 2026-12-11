@@ -1,0 +1,19 @@
+<section class="card history" aria-labelledby="history-title">
+  <h2 id="history-title">Historial</h2>
+  @for (record of records(); track record.id) {
+    <div class="row">
+      <div class="info">
+        <strong>{{ record.foodName }}</strong>
+        <small>{{ record.reason | label: 'wasteReason' }} · {{ record.date | relativeDate }}</small>
+        @if (record.notes) {
+          <small class="note">{{ record.notes }}</small>
+        }
+      </div>
+      <button type="button" class="btn btn-ghost remove" (click)="removed.emit(record.id)" [attr.aria-label]="'Borrar registro de ' + record.foodName">
+        <app-icon name="delete" [size]="20" />
+      </button>
+    </div>
+  } @empty {
+    <app-empty-state icon="eco" title="Sin registros" message="¡Bien! No has registrado alimentos desechados." />
+  }
+</section>

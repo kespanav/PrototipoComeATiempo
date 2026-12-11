@@ -1,0 +1,15 @@
+<app-modal-sheet [open]="open()" [title]="title()" (closed)="cancelled.emit()">
+  <p class="message">{{ message() }}</p>
+  <div class="form-actions">
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">{{ cancelLabel() }}</button>
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="tone() === 'primary'"
+      [class.btn-warning]="tone() === 'warning'"
+      (click)="confirmed.emit()"
+    >
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</app-modal-sheet>

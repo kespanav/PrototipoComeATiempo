@@ -1,0 +1,32 @@
+<div class="page">
+  <app-page-header title="Lista de compras" subtitle="Antes de comprar, revisa si ya lo tienes en casa.">
+    @if (bought().length > 0) {
+      <button type="button" class="btn btn-secondary" (click)="clearBought()"><app-icon name="cleaning_services" /> Limpiar comprados</button>
+    }
+  </app-page-header>
+
+  <app-add-item-form (added)="add($event)" />
+
+  @if (pending().length === 0 && bought().length === 0) {
+    <app-empty-state icon="shopping_cart" title="Tu lista está vacía" message="Agrega lo que necesitas comprar." />
+  } @else {
+    <div class="lists">
+      <section class="card">
+        <h2>Por comprar <span class="count">{{ pending().length }}</span></h2>
+        @for (item of pending(); track item.id) {
+          <app-shopping-item-row [item]="item" (toggled)="toggle($event)" (removed)="remove($event)" />
+        } @empty {
+          <p class="muted">¡Todo comprado!</p>
+        }
+      </section>
+      @if (bought().length > 0) {
+        <section class="card">
+          <h2>Comprados <span class="count">{{ bought().length }}</span></h2>
+          @for (item of bought(); track item.id) {
+            <app-shopping-item-row [item]="item" (toggled)="toggle($event)" (removed)="remove($event)" />
+          }
+        </section>
+      }
+    </div>
+  }
+</div>

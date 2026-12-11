@@ -1,0 +1,44 @@
+<form class="meal-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="two">
+    <div class="field">
+      <label class="field-label" for="meal-day">Día</label>
+      <select id="meal-day" class="input" formControlName="day">
+        @for (option of days; track option.value) {
+          <option [ngValue]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="meal-type">Comida</label>
+      <select id="meal-type" class="input" formControlName="mealType">
+        @for (option of meals; track option.value) {
+          <option [ngValue]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label class="field-label" for="meal-desc">¿Qué vas a preparar? *</label>
+    <input id="meal-desc" class="input" formControlName="description" placeholder="Ej.: Sopa de verduras" autocomplete="off" aria-describedby="meal-desc-error" />
+    <app-form-field-error [control]="form.controls.description" errorId="meal-desc-error" />
+  </div>
+  <fieldset class="field">
+    <legend class="field-label">Vincular alimentos del inventario</legend>
+    <p class="field-hint">Primero ves los que tienen revisión próxima o pendiente. Revísalos antes de usarlos.</p>
+    <ul class="foods">
+      @for (food of foods(); track food.id) {
+        <li>
+          <label class="check">
+            <input type="checkbox" [checked]="isLinked(food.id)" (change)="toggleFood(food)" />
+            <span class="name">{{ food.emoji }} {{ food.name }}</span>
+            <app-status-badge [status]="food.status" />
+          </label>
+        </li>
+      }
+    </ul>
+  </fieldset>
+  <div class="form-actions">
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancelar</button>
+    <button type="submit" class="btn btn-primary">Guardar comida</button>
+  </div>
+</form>

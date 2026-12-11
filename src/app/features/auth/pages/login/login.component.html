@@ -1,0 +1,35 @@
+<section class="login card">
+  <img class="logo" src="assets/logo.svg" alt="" width="64" height="64" />
+  <h1>Bienvenido a COME A TIEMPO</h1>
+  <p class="intro">Tus alimentos bajo control, tu familia protegida.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label class="field-label" for="householdName">Nombre del hogar</label>
+      <input
+        id="householdName"
+        class="input"
+        formControlName="householdName"
+        autocomplete="organization"
+        aria-describedby="householdName-error"
+      />
+      <app-form-field-error [control]="form.controls.householdName" errorId="householdName-error" />
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="userName">Tu nombre</label>
+      <input id="userName" class="input" formControlName="userName" autocomplete="name" aria-describedby="userName-error" />
+      <app-form-field-error [control]="form.controls.userName" errorId="userName-error" />
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">
+      <app-icon name="login" />
+      Entrar
+    </button>
+  </form>
+
+  <p class="note note-accent row">
+    <app-icon name="science" [size]="18" />
+    Prototipo: no se usa contraseña y los datos se guardan solo en este navegador.
+  </p>
+</section>

@@ -1,0 +1,39 @@
+<section class="panel" aria-labelledby="upcoming-title">
+  <header>
+    <h2 id="upcoming-title">Próximas revisiones</h2>
+    <a class="link" routerLink="/inventario">Ver todas</a>
+  </header>
+
+  @if (foods().length === 0) {
+    <app-empty-state icon="task_alt" title="Nada por revisar" message="Cuando registres alimentos verás aquí sus próximas revisiones." />
+  } @else {
+    <ul>
+      @for (food of foods(); track food.id) {
+        <li class="row">
+          <a class="food" [routerLink]="['/inventario', food.id]">
+            <span class="food-thumb thumb" aria-hidden="true">
+              @if (food.photoUrl) {
+                <img [src]="food.photoUrl" alt="" loading="lazy" width="48" height="48" />
+              } @else {
+                {{ food.emoji }}
+              }
+            </span>
+            <span class="info">
+              <strong>{{ food.name }}</strong>
+              <small>
+                <span class="meta"><app-icon [name]="food.locationIcon" [size]="16" />{{ food.locationLabel }}</span>
+                <span class="meta">{{ food.hint }}</span>
+              </small>
+            </span>
+          </a>
+          <div class="side">
+            <app-status-badge [status]="food.status" />
+            <button type="button" class="btn btn-secondary review" (click)="reviewed.emit(food.id)" [attr.aria-label]="'Marcar ' + food.name + ' como revisado'">
+              <app-icon name="check" [size]="18" /> Revisado
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

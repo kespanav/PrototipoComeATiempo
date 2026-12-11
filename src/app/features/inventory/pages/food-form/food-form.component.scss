@@ -1,0 +1,63 @@
+@use 'mixins' as mq;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+
+  @include mq.md {
+    padding: var(--space-6);
+  }
+}
+
+.qty-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.chip {
+  cursor: pointer;
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.guide {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch);
+  width: fit-content;
+  font-size: var(--fs-sm);
+}
+
+.save-bar {
+  position: sticky;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0 calc(var(--space-4) * -1) calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+
+  @include mq.md {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: var(--space-4) 0 0;
+  }
+}

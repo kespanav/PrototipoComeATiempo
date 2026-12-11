@@ -1,0 +1,47 @@
+@use 'mixins' as mq;
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent-soft);
+  border: 1px solid #f6d2b0;
+
+  @include mq.md {
+    padding: var(--space-6);
+  }
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent-dark);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: var(--fs-lg);
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.body {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.source {
+  color: var(--color-accent-dark);
+  font-size: var(--fs-xs);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

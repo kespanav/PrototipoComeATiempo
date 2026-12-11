@@ -1,0 +1,23 @@
+<div class="picker">
+  <div class="preview" aria-hidden="true">
+    @if (value()) {
+      <img [src]="value()" alt="" width="96" height="96" />
+    } @else {
+      <app-icon name="add_a_photo" [size]="32" />
+    }
+  </div>
+  <div class="controls">
+    <label class="btn btn-secondary" for="photo-input">
+      <app-icon name="photo_camera" [size]="20" />
+      {{ loading() ? 'Cargando…' : value() ? 'Cambiar foto' : 'Agregar foto' }}
+    </label>
+    <input id="photo-input" class="visually-hidden" type="file" accept="image/*" capture="environment" (change)="onFile($event)" />
+    @if (value()) {
+      <button type="button" class="btn btn-ghost" (click)="valueChange.emit('')">Quitar foto</button>
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <p class="field-hint">Opcional. La foto se guarda solo en este dispositivo.</p>
+  </div>
+</div>

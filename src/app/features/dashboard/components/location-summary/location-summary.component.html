@@ -1,0 +1,23 @@
+<section class="panel" aria-labelledby="location-title">
+  <h2 id="location-title">Por ubicación</h2>
+  <ul>
+    @for (total of totals(); track total.location) {
+      <li>
+        <a class="row" [routerLink]="'/inventario'" [queryParams]="{ ubicacion: total.location }">
+          <span class="icon" [class]="'icon ' + total.location"><app-icon [name]="icons[total.location]" /></span>
+          <span class="bar-area">
+            <span class="label">{{ labels[total.location] }} <span class="count">{{ total.count }}</span></span>
+            <span class="track" aria-hidden="true">
+              <span class="bar" [class]="'bar ' + total.location" [style.width.%]="total.percent"></span>
+            </span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+  <div class="legend" aria-label="Estados de revisión">
+    @for (status of statuses; track status) {
+      <app-status-badge [status]="status" />
+    }
+  </div>
+</section>

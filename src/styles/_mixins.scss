@@ -1,0 +1,47 @@
+// Mobile-first breakpoints: base styles target phones, these add from min-width.
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+@mixin up($name) {
+  @media (min-width: map-get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @include up(sm) { @content; }
+}
+
+@mixin md {
+  @include up(md) { @content; }
+}
+
+@mixin lg {
+  @include up(lg) { @content; }
+}
+
+@mixin xl {
+  @include up(xl) { @content; }
+}
+
+@mixin card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

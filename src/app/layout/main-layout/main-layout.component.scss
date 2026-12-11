@@ -1,0 +1,111 @@
+@use 'mixins' as mq;
+
+.shell {
+  min-height: 100dvh;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -60px;
+  z-index: 300;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-dark);
+  color: #fff;
+
+  &:focus {
+    top: var(--space-3);
+  }
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 120;
+  width: min(300px, 86vw);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease, width 0.2s ease;
+}
+
+.drawer-open .sidebar {
+  transform: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--color-overlay);
+  animation: fade 0.2s ease-out;
+}
+
+.main {
+  min-width: 0;
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  transition: margin-left 0.2s ease;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: block;
+}
+
+main:focus {
+  outline: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+}
+
+@include mq.md {
+  .sidebar {
+    transform: none;
+    width: var(--sidebar-compact-width);
+  }
+
+  .drawer-open .sidebar {
+    width: var(--sidebar-width);
+  }
+
+  .main {
+    margin-left: var(--sidebar-compact-width);
+    padding-bottom: 0;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+}
+
+@include mq.lg {
+  .sidebar {
+    width: var(--sidebar-width);
+  }
+
+  .main {
+    margin-left: var(--sidebar-width);
+  }
+
+  .collapsed {
+    .sidebar {
+      width: var(--sidebar-compact-width);
+    }
+
+    .main {
+      margin-left: var(--sidebar-compact-width);
+    }
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

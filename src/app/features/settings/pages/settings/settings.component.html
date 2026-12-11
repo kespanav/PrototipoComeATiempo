@@ -1,0 +1,40 @@
+<div class="page">
+  <app-page-header title="Ajustes" [subtitle]="'Preferencias de ' + user().name + ' · ' + (roles.currentRole() | label: 'role')" />
+
+  <div class="grid">
+    <section class="card block">
+      <h2><app-icon name="text_increase" /> Modo sencillo</h2>
+      <p class="muted">Letras e íconos más grandes y menos elementos en cada pantalla.</p>
+      <label class="switch">
+        <input type="checkbox" role="switch" [checked]="preferences.simpleMode()" (change)="toggleSimpleMode($event)" />
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span>{{ preferences.simpleMode() ? 'Activado' : 'Desactivado' }}</span>
+      </label>
+    </section>
+
+    <form class="card block" [formGroup]="nameForm" (ngSubmit)="saveName()" novalidate>
+      <h2><app-icon name="badge" /> Nombre visible</h2>
+      <div class="field">
+        <label class="field-label" for="display-name">¿Cómo quieres que te saludemos?</label>
+        <input id="display-name" class="input" formControlName="displayName" autocomplete="name" aria-describedby="display-name-error" />
+        <app-form-field-error [control]="nameForm.controls.displayName" errorId="display-name-error" />
+      </div>
+      <div class="form-actions"><button type="submit" class="btn btn-primary">Guardar nombre</button></div>
+    </form>
+
+    <section class="card block">
+      <h2><app-icon name="restart_alt" /> Datos de demostración</h2>
+      <p class="muted">Vuelve a cargar los alimentos, recordatorios y demás datos de ejemplo.</p>
+      <a *appHasPermission="'settings:reset'" class="btn btn-secondary" routerLink="/ajustes/restablecer">Restablecer datos de demostración</a>
+      @if (!roles.can('settings:reset')) {
+        <p class="locked"><app-icon name="lock" [size]="18" /> Solo el Administrador del hogar puede restablecer los datos.</p>
+      }
+    </section>
+
+    <section class="card block">
+      <h2><app-icon name="logout" /> Sesión</h2>
+      <p class="muted">Este prototipo guarda los datos solo en este navegador.</p>
+      <button type="button" class="btn btn-ghost bordered" (click)="logout()">Cerrar sesión</button>
+    </section>
+  </div>
+</div>

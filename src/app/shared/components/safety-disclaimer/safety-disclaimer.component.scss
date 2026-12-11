@@ -1,0 +1,21 @@
+.disclaimer {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-lg);
+  color: var(--info-text);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+
+  app-icon {
+    color: var(--status-new);
+    margin-top: 1px;
+  }
+}
+
+strong {
+  font-weight: 700;
+}

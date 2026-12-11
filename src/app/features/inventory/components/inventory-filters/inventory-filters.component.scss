@@ -1,0 +1,44 @@
+@use 'mixins' as mq;
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.tabs {
+  margin: 0 calc(var(--space-4) * -1);
+  padding: 0 var(--space-4) 2px;
+
+  @include mq.md {
+    margin: 0;
+    padding: 0 0 2px;
+  }
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+
+  @include mq.md {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}
+
+.status .input {
+  min-height: var(--touch);
+}

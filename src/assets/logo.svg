@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="COME A TIEMPO">
+  <rect width="64" height="64" rx="16" fill="#2E9E6B"/>
+  <path d="M12 36h40a20 14 0 0 1-40 0z" fill="#FFFFFF"/>
+  <rect x="10" y="33" width="44" height="4" rx="2" fill="#E3F3EA"/>
+  <circle cx="32" cy="22" r="11" fill="#FFFFFF" stroke="#1F7A52" stroke-width="3"/>
+  <rect x="29" y="7" width="6" height="4" rx="1.5" fill="#FFFFFF"/>
+  <path d="M32 16v6.5l4 2.5" fill="none" stroke="#1F7A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="45" r="3" fill="#F29E4C"/>
+</svg>

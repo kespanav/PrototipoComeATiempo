@@ -1,0 +1,26 @@
+<section class="day" [class.today]="isToday()" [attr.aria-label]="dayLabel()">
+  <h2>{{ dayLabel() }} @if (isToday()) {<span class="today-tag">Hoy</span>}</h2>
+  @for (slot of slots(); track slot.type) {
+    <div class="slot">
+      <h3 class="eyebrow">{{ labels[slot.type] }}</h3>
+      @for (entry of slot.entries; track entry.id) {
+        <div class="entry">
+          <p>{{ entry.description }}</p>
+          @if (entry.foodIds.length > 0) {
+            <ul class="foods">
+              @for (foodId of entry.foodIds; track foodId) {
+                <li>{{ foodNames()[foodId] ?? 'Alimento eliminado' }}</li>
+              }
+            </ul>
+          }
+          <button type="button" class="remove" (click)="removed.emit(entry.id)" [attr.aria-label]="'Quitar ' + entry.description">
+            <app-icon name="close" [size]="16" />
+          </button>
+        </div>
+      }
+      <button type="button" class="add" (click)="added.emit(slot.type)" [attr.aria-label]="'Agregar ' + labels[slot.type] + ' el ' + dayLabel()">
+        <app-icon name="add" [size]="18" /> Agregar
+      </button>
+    </div>
+  }
+</section>

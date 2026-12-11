@@ -1,0 +1,9 @@
+<article class="tip-card">
+  <div class="head">
+    <span class="icon" aria-hidden="true"><app-icon [name]="tip().icon" /></span>
+    <span class="category">{{ tip().category | label: 'tipCategory' }}</span>
+  </div>
+  <h2><a [routerLink]="['/consejos', tip().id]">{{ tip().title }}</a></h2>
+  <p>{{ tip().summary }}</p>
+  <p class="source">Fuente: {{ tip().sourceName }}</p>
+</article>

@@ -1,0 +1,10 @@
+.waste-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+}
+

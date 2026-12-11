@@ -1,0 +1,26 @@
+<div class="page">
+  <header class="greeting">
+    <div>
+      <h1>Hola, {{ user().firstName }} <span aria-hidden="true">👋</span></h1>
+      <p>Tus alimentos bajo control, tu familia protegida.</p>
+    </div>
+    <p class="date"><app-icon name="calendar_today" [size]="20" /> {{ today() }}</p>
+  </header>
+
+  <app-safety-disclaimer />
+
+  <section class="stats" aria-label="Resumen">
+    <app-stat-card icon="deployed_code" tone="green" [value]="stats().total" label="Alimentos registrados" />
+    <app-stat-card icon="schedule" tone="yellow" [value]="stats().upcoming" label="Revisión próxima" />
+    <app-stat-card icon="warning" tone="orange" [value]="stats().pending" label="Pendientes de revisión" />
+    <app-stat-card class="hide-in-simple" icon="flare" tone="blue" [value]="stats().newToday" label="Nuevos hoy" />
+  </section>
+
+  <app-quick-actions [remindersDue]="remindersDue()" />
+
+  <div class="panels">
+    <app-upcoming-reviews class="upcoming" [foods]="upcoming()" (reviewed)="markReviewed($event)" />
+    <app-tip-of-the-day class="tip" [tip]="tip()" />
+    <app-location-summary class="locations hide-in-simple" [totals]="locationTotals()" />
+  </div>
+</div>

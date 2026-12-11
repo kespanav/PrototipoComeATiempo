@@ -1,0 +1,29 @@
+<article class="item" [class.done]="row().done">
+  <span class="emoji" aria-hidden="true">{{ row().emoji }}</span>
+  <div class="info">
+    @if (row().foodId) {
+      <a class="title" [routerLink]="['/inventario', row().foodId]">{{ row().title }}</a>
+    } @else {
+      <strong class="title">{{ row().title }}</strong>
+    }
+    <small>
+      <span><app-icon name="schedule" [size]="16" /> {{ row().when }}</span>
+      <span><app-icon name="location_on" [size]="16" /> {{ row().place }}</span>
+    </small>
+  </div>
+  <div class="actions">
+    @if (!row().done) {
+      <button type="button" class="btn btn-secondary" (click)="reviewed.emit(row().id)">
+        <app-icon name="check" [size]="18" /> Revisado
+      </button>
+      <button type="button" class="btn btn-ghost" (click)="postponed.emit(row().id)" [attr.aria-label]="'Posponer un día: ' + row().title">
+        <app-icon name="snooze" [size]="20" /> <span class="label">+1 día</span>
+      </button>
+    } @else {
+      <span class="done-label"><app-icon name="check_circle" [size]="18" /> Revisado</span>
+    }
+    <button type="button" class="btn btn-ghost icon-only" (click)="removed.emit(row().id)" [attr.aria-label]="'Eliminar recordatorio: ' + row().title">
+      <app-icon name="delete" [size]="20" />
+    </button>
+  </div>
+</article>

@@ -1,0 +1,48 @@
+<div class="page">
+  <app-page-header title="Inventario" subtitle="Ordenado por fecha de revisión. Toca un alimento para ver su detalle.">
+    <a class="btn btn-primary" routerLink="/inventario/nuevo"><app-icon name="add" /> Agregar alimento</a>
+  </app-page-header>
+
+  <app-inventory-filters
+    [location]="location()"
+    [status]="status()"
+    [query]="query()"
+    [counts]="counts()"
+    (locationChange)="location.set($event)"
+    (statusChange)="status.set($event)"
+    (queryChange)="query.set($event)"
+  />
+
+  <p class="result" aria-live="polite">{{ cards().length }} alimento(s)</p>
+
+  @if (cards().length > 0) {
+    <div class="grid">
+      @for (card of cards(); track card.view.id) {
+        <app-food-card
+          [food]="card.view"
+          [canDelete]="card.canDelete"
+          (deleted)="toDelete.set($event)"
+          (discarded)="discard($event)"
+        />
+      }
+    </div>
+  } @else if (hasFilters()) {
+    <app-empty-state icon="search_off" title="No hay resultados" message="Prueba con otro nombre o cambia los filtros.">
+      <button type="button" class="btn btn-secondary" (click)="clearFilters()">Quitar filtros</button>
+    </app-empty-state>
+  } @else {
+    <app-empty-state title="Tu inventario está vacío" message="Registra lo que guardas para recordar revisarlo a tiempo.">
+      <a class="btn btn-primary" routerLink="/inventario/nuevo">Agregar mi primer alimento</a>
+    </app-empty-state>
+  }
+</div>
+
+<app-confirm-dialog
+  [open]="toDelete() !== null"
+  title="Eliminar alimento"
+  [message]="'Vas a eliminar «' + (toDelete()?.name ?? '') + '» y sus recordatorios. Esta acción no se puede deshacer.'"
+  confirmLabel="Eliminar"
+  tone="warning"
+  (confirmed)="confirmDelete()"
+  (cancelled)="toDelete.set(null)"
+/>

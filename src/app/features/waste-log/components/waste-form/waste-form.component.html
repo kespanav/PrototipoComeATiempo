@@ -1,0 +1,36 @@
+<form class="card waste-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>Registrar desperdicio</h2>
+  @if (linkedToFood()) {
+    <p class="note-accent row"><app-icon name="link" [size]="18" /> Al guardar, este alimento saldrá del inventario.</p>
+  }
+  <div class="form-grid">
+    <div class="field">
+      <label class="field-label" for="waste-name">Alimento *</label>
+      <input id="waste-name" class="input" formControlName="foodName" autocomplete="off" aria-describedby="waste-name-error" />
+      <app-form-field-error [control]="form.controls.foodName" errorId="waste-name-error" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="waste-reason">Motivo *</label>
+      <select id="waste-reason" class="input" formControlName="reason">
+        @for (option of reasons; track option.value) {
+          <option [ngValue]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="waste-date">Fecha *</label>
+      <input id="waste-date" class="input" type="date" [max]="maxDate" formControlName="date" />
+      <app-form-field-error [control]="form.controls.date" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="waste-notes">Nota</label>
+      <input id="waste-notes" class="input" formControlName="notes" autocomplete="off" placeholder="Opcional" />
+    </div>
+  </div>
+  <div class="form-actions">
+    @if (linkedToFood()) {
+      <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancelar</button>
+    }
+    <button type="submit" class="btn btn-primary"><app-icon name="save" /> Guardar registro</button>
+  </div>
+</form>

@@ -1,0 +1,25 @@
+@use 'mixins' as mq;
+
+.result {
+  margin-bottom: calc(var(--space-2) * -1);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include mq.md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq.lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1440px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

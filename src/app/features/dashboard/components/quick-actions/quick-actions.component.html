@@ -1,0 +1,11 @@
+<nav class="actions" aria-label="Accesos rápidos">
+  @for (action of actions(); track action.route) {
+    <a class="action" [class.primary]="action.primary" [routerLink]="action.route">
+      <span class="icon"><app-icon [name]="action.icon" /></span>
+      <span class="text">
+        <strong>{{ action.label }}</strong>
+        <small>{{ action.description }}</small>
+      </span>
+    </a>
+  }
+</nav>

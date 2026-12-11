@@ -1,0 +1,22 @@
+<nav class="bottom-nav" aria-label="Accesos rápidos">
+  @for (item of items; track item.route) {
+    <a
+      class="tab"
+      [class.highlight]="item.highlight"
+      [class.active]="activeRoute() === item.route"
+      [routerLink]="item.route"
+      [attr.aria-current]="activeRoute() === item.route ? 'page' : null"
+      [attr.aria-label]="item.highlight ? item.label : null"
+    >
+      <span class="icon">
+        <app-icon [name]="item.icon" [size]="item.highlight ? 30 : 24" [filled]="activeRoute() === item.route" />
+        @if (badgeOf(item) > 0) {
+          <span class="count-badge badge">{{ badgeOf(item) }}</span>
+        }
+      </span>
+      @if (!item.highlight) {
+        <span class="text">{{ item.bottomLabel ?? item.label }}</span>
+      }
+    </a>
+  }
+</nav>

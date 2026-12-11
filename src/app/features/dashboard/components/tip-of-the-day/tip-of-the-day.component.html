@@ -1,0 +1,11 @@
+<article class="tip" aria-labelledby="tip-title">
+  <p class="kicker"><app-icon name="lightbulb" [size]="18" /> Consejo del día</p>
+  <h2 id="tip-title">
+    <a [routerLink]="['/consejos', tip().id]">{{ tip().title }}</a>
+  </h2>
+  <p class="body">{{ tip().body }}</p>
+  <a class="source" [href]="tip().sourceUrl" target="_blank" rel="noopener noreferrer">
+    Fuente: {{ tip().sourceName }}
+    <span class="visually-hidden">(se abre en otra pestaña)</span>
+  </a>
+</article>

@@ -1,0 +1,37 @@
+<div class="page">
+  <app-page-header title="Familia" [subtitle]="householdName() + ' · ' + members().length + ' integrantes. El inventario es compartido.'">
+    <a *appHasPermission="'family:manage'" class="btn btn-primary" routerLink="/familia/nuevo">
+      <app-icon name="person_add" /> Agregar integrante
+    </a>
+  </app-page-header>
+
+  @if (!canManage()) {
+    <p class="note-accent row">
+      <app-icon name="visibility" />
+      Estás viendo la lista como Integrante. Solo el Administrador del hogar puede agregar o quitar integrantes y cambiar roles.
+    </p>
+  }
+
+  <div class="grid-auto">
+    @for (row of members(); track row.member.id) {
+      <app-member-card
+        [member]="row.member"
+        [foodsCount]="row.foodsCount"
+        [isCurrentUser]="row.isCurrentUser"
+        [canManage]="canManage()"
+        (roleChange)="changeRole(row.member, $event)"
+        (removed)="toRemove.set($event)"
+      />
+    }
+  </div>
+</div>
+
+<app-confirm-dialog
+  [open]="toRemove() !== null"
+  title="Quitar integrante"
+  [message]="'¿Quitar a ' + (toRemove()?.name ?? '') + ' del hogar? Los alimentos que registró se conservan.'"
+  confirmLabel="Quitar"
+  tone="warning"
+  (confirmed)="confirmRemove()"
+  (cancelled)="toRemove.set(null)"
+/>

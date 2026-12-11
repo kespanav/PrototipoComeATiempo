@@ -1,0 +1,23 @@
+<div class="page">
+  <app-page-header title="Agregar integrante" subtitle="Comparte el inventario con quienes viven contigo." backLink="/familia" />
+  <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label class="field-label" for="member-name">Nombre *</label>
+      <input id="member-name" class="input" formControlName="name" autocomplete="name" aria-describedby="member-name-error" />
+      <app-form-field-error [control]="form.controls.name" errorId="member-name-error" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="member-role">Rol *</label>
+      <select id="member-role" class="input" formControlName="role">
+        @for (option of roles; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      <span class="field-hint">El Administrador puede gestionar la familia y restablecer los datos.</span>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-ghost" routerLink="/familia">Cancelar</a>
+      <button type="submit" class="btn btn-primary"><app-icon name="person_add" /> Agregar</button>
+    </div>
+  </form>
+</div>

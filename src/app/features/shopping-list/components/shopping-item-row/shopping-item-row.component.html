@@ -1,0 +1,17 @@
+<div class="row" [class.bought]="item().bought">
+  <label class="check main">
+    <input type="checkbox" [checked]="item().bought" (change)="toggled.emit(item().id)" />
+    <span class="text">
+      <strong>{{ item().name }}</strong>
+      @if (item().quantity) {
+        <small>{{ item().quantity }}</small>
+      }
+    </span>
+  </label>
+  @if (item().alreadyInInventory && !item().bought) {
+    <span class="home"><app-icon name="home" [size]="16" /> Ya tienes esto en casa</span>
+  }
+  <button type="button" class="btn btn-ghost remove" (click)="removed.emit(item().id)" [attr.aria-label]="'Quitar ' + item().name + ' de la lista'">
+    <app-icon name="close" [size]="20" />
+  </button>
+</div>

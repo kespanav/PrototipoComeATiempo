@@ -1,0 +1,30 @@
+<div class="page">
+  @if (tip(); as tip) {
+    <app-page-header [title]="tip.title" [subtitle]="tip.summary" backLink="/consejos" backLabel="Volver a la guía" />
+    <article class="card article">
+      <div class="head">
+        <span class="icon" aria-hidden="true"><app-icon [name]="tip.icon" [size]="32" /></span>
+        <a class="chip" routerLink="/consejos" [queryParams]="{ categoria: tip.category }">{{ tip.category | label: 'tipCategory' }}</a>
+      </div>
+      <p class="body">{{ tip.body }}</p>
+      <a class="source" [href]="tip.sourceUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="open_in_new" [size]="18" />
+        Fuente: {{ tip.sourceName }}
+        <span class="visually-hidden">(se abre en otra pestaña)</span>
+      </a>
+    </article>
+    <app-safety-disclaimer />
+    @if (related().length > 0) {
+      <h2 class="related-title">Más consejos de esta categoría</h2>
+      <div class="grid-auto">
+        @for (other of related(); track other.id) {
+          <app-tip-card [tip]="other" />
+        }
+      </div>
+    }
+  } @else {
+    <app-empty-state icon="menu_book" title="No encontramos este consejo">
+      <a class="btn btn-primary" routerLink="/consejos">Ver la guía</a>
+    </app-empty-state>
+  }
+</div>
