@@ -1,0 +1,77 @@
+// Color palettes and light / dark mode.
+// <html data-theme="light|dark" data-palette="..."> is set by ThemeService (and by the inline
+// script in index.html before Angular starts). Any element with data-palette also gets that
+// palette's --color-primary, so the swatches in Ajustes preview themselves.
+
+// name: (primary, fill-dark, text on light, text on dark, text over primary)
+$palettes: (
+  green: (#2e9e6b, #1f7a52, #1f7a52, #6fd3a3, #ffffff),
+  blue: (#2f6fde, #1f4fa8, #1f4fa8, #8db4ff, #ffffff),
+  yellow: (#f2b630, #c48a0a, #8a5d00, #ffd36b, #2b2100),
+  purple: (#7b4fd6, #5a35a8, #5a35a8, #c2a8ff, #ffffff),
+  pink: (#d6457f, #a82f5f, #a82f5f, #ff9cc3, #ffffff),
+  teal: (#0f9aa8, #0a7480, #0a7480, #6fdde8, #ffffff),
+);
+
+:root {
+  color-scheme: light;
+  // Neutrals take a light tint of the chosen color.
+  --color-bg: color-mix(in srgb, var(--color-primary) 3%, #f9fbfa);
+  --color-surface: #ffffff;
+  --color-surface-muted: color-mix(in srgb, var(--color-primary) 4%, #f3f6f4);
+  --color-border: color-mix(in srgb, var(--color-primary) 8%, #e6ebe8);
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+}
+
+@each $name, $p in $palettes {
+  $selector: "[data-palette='#{$name}']";
+  @if $name == green {
+    $selector: ":root, #{$selector}";
+  }
+
+  #{$selector} {
+    --color-primary: #{nth($p, 1)};
+    --color-primary-dark: #{nth($p, 2)};
+    --color-primary-text: #{nth($p, 3)};
+    --color-focus: #{nth($p, 3)};
+    --color-on-primary: #{nth($p, 5)};
+  }
+
+  [data-theme='dark'][data-palette='#{$name}'] {
+    --color-primary-text: #{nth($p, 4)};
+    --color-focus: #{nth($p, 4)};
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary-text: #6fd3a3;
+  --color-focus: #6fd3a3;
+  --color-bg: color-mix(in srgb, var(--color-primary) 4%, #101214);
+  --color-surface: color-mix(in srgb, var(--color-primary) 5%, #191c1f);
+  --color-surface-muted: color-mix(in srgb, var(--color-primary) 7%, #22262a);
+  --color-border: color-mix(in srgb, var(--color-primary) 12%, #2d3236);
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+  --color-text: #e8eeeb;
+  --color-text-secondary: #a5b1ab;
+  --color-overlay: rgb(0 0 0 / 62%);
+  --color-accent-dark: #f6b77a;
+  --color-accent-soft: #3a2a1b;
+
+  --status-new-soft: #1b2a45;
+  --status-new-text: #9cc2ff;
+  --status-ok-soft: #163326;
+  --status-ok-text: #7fd8ab;
+  --status-soon-soft: #3a3016;
+  --status-soon-text: #f5cd6e;
+  --status-pending-soft: #3e2416;
+  --status-pending-text: #f5a878;
+
+  --info-bg: #172339;
+  --info-border: #2a3d62;
+  --info-text: #b9cff5;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 50%);
+}

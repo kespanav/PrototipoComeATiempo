@@ -7,7 +7,7 @@
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--color-accent-soft);
-  border: 1px solid #f6d2b0;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-surface));
 
   @include mq.md {
     padding: var(--space-6);
