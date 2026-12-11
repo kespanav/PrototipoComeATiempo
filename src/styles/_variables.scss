@@ -1,18 +1,11 @@
-// Theme tokens exposed as CSS custom properties.
+// Design tokens exposed as CSS custom properties.
+// Primary color, surfaces and dark mode live in _themes.scss.
 :root {
-  --color-primary: #2e9e6b;
-  --color-primary-dark: #1f7a52;
-  --color-primary-soft: #e3f3ea;
   --color-accent: #f29e4c;
   --color-accent-dark: #a85a16;
   --color-accent-soft: #fdeedf;
-  --color-bg: #f7faf8;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f3;
   --color-text: #1e2a24;
   --color-text-secondary: #5b6b63;
-  --color-border: #e3ebe6;
-  --color-focus: #1f7a52;
   --color-overlay: rgb(20 32 26 / 45%);
 
   // Review states only (never "safe" / "dangerous")

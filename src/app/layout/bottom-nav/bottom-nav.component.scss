@@ -22,7 +22,7 @@
   font-weight: 500;
 
   &.active {
-    color: var(--color-primary-dark);
+    color: var(--color-primary-text);
     font-weight: 700;
   }
 }
@@ -54,8 +54,8 @@
     margin-top: -26px;
     border-radius: 18px;
     background: var(--color-primary);
-    color: #fff;
-    box-shadow: 0 8px 20px rgb(46 158 107 / 35%);
+    color: var(--color-on-primary);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
 
   &.active .icon {
