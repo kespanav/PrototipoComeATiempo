@@ -8,17 +8,18 @@
   >
     <app-icon name="menu" />
   </button>
-  <a class="mobile-logo hide-from-md" routerLink="/inicio" aria-label="Ir a Inicio">
+  <a class="mobile-logo hide-from-md" routerLink="/" aria-label="Ir a Inicio">
     <img src="assets/logo.svg" alt="" width="40" height="40" />
   </a>
   <h1 class="title hide-below-md">{{ title() }}</h1>
 
-  <app-search-bar class="search hide-below-xl" placeholder="Buscar un alimento…" (searched)="searched.emit($event)" />
+  @if (showHousehold()) {
+    <app-search-bar class="search hide-below-lg" placeholder="Buscar un alimento…" (searched)="searched.emit($event)" />
+  }
 
   <div class="role-area">
     <span class="proto-tag hide-below-md">Prototipo</span>
-    <span class="see-as hide-below-xl">Ver como:</span>
-    <app-role-switcher [role]="role()" (roleChange)="roleChange.emit($event)" />
+    <span class="user-chip hide-from-lg">{{ user().firstName }}</span>
   </div>
 
   <button
@@ -31,22 +32,28 @@
     <app-icon [name]="darkMode() ? 'light_mode' : 'dark_mode'" />
   </button>
 
-  <a
-    class="icon-btn bell"
-    routerLink="/recordatorios"
-    [attr.aria-label]="'Recordatorios: ' + notificationCount() + ' por revisar'"
-  >
-    <app-icon name="notifications" />
-    @if (notificationCount() > 0) {
-      <span class="dot" aria-hidden="true"></span>
-    }
-  </a>
+  @if (showHousehold()) {
+    <a
+      class="icon-btn bell"
+      routerLink="/recordatorios"
+      [attr.aria-label]="'Recordatorios: ' + notificationCount() + ' por revisar'"
+    >
+      <app-icon name="notifications" />
+      @if (notificationCount() > 0) {
+        <span class="dot" aria-hidden="true"></span>
+      }
+    </a>
+  }
 
   <a class="user hide-below-lg" routerLink="/ajustes" aria-label="Mi perfil y ajustes">
     <span class="avatar" [style.background]="user().avatarColor">{{ user().initials }}</span>
-    <span class="user-text hide-below-xl">
+    <span class="user-text">
       <strong>{{ user().name }}</strong>
       <small>{{ user().title }}</small>
     </span>
   </a>
+
+  <button type="button" class="icon-btn" aria-label="Cerrar sesión" title="Cerrar sesión" (click)="loggedOut.emit()">
+    <app-icon name="logout" />
+  </button>
 </header>

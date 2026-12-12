@@ -35,34 +35,47 @@ Los datos se guardan en `localStorage` del navegador. Para volver a los datos de
 
 | Pantalla | Ruta |
 |---|---|
-| Login simulado (sin contraseña) | `/login` |
+| Iniciar sesión con usuario y contraseña (con accesos rápidos de demostración) | `/login` |
+| Usuarios: crear, editar, contraseña, bloquear, cerrar sesión, eliminar (Administrador) | `/usuarios`, `/usuarios/nuevo`, `/usuarios/:id/editar` |
+| Accesos: hora de entrada y salida de cada persona (Administrador) | `/accesos` |
 | Inicio / resumen | `/inicio` |
-| Inventario, detalle, agregar y editar | `/inventario`, `/inventario/:id`, `/inventario/nuevo`, `/inventario/:id/editar` |
+| Inventario (productos comprados y comidas preparadas), detalle, agregar y editar | `/inventario`, `/inventario/preparadas`, `/inventario/:id`, `/inventario/nuevo`, `/inventario/:id/editar` |
 | Recordatorios | `/recordatorios` |
 | Guía de conservación | `/consejos`, `/consejos/:id` |
-| Lista de compras | `/compras` |
+| Recetas según inventario, pasos y "Marcar como preparada" (descuenta los productos y guarda lo que sobró en comidas preparadas) | `/recetas`, `/recetas/:id` |
+| Mi salud (condiciones para ajustar las recetas) | `/recetas/mi-salud` |
+| Lista de compras (lo comprado pasa al inventario) | `/compras` |
 | Planificador de comidas | `/planificador` |
 | Registro de desperdicio | `/desperdicio` |
-| Familia (gestión solo Administrador) | `/familia`, `/familia/nuevo` |
-| Ajustes (modo sencillo, nombre visible, restablecer) | `/ajustes`, `/ajustes/restablecer` |
+| Familia (gestión solo Responsable del hogar) | `/familia`, `/familia/nuevo` |
+| Ajustes (modo sencillo, apariencia, contraseña, restablecer) | `/ajustes`, `/ajustes/contrasena`, `/ajustes/restablecer` |
 
-**Roles:** arriba, en la barra superior, el selector **"Ver como: Administrador | Integrante"**
-cambia el rol al instante. Como Integrante no se puede gestionar la familia ni restablecer datos
-(ni entrando por URL), y solo se pueden eliminar los alimentos propios.
+**Roles:** dependen de la cuenta con la que se entra.
+
+| Rol | Qué hace |
+|---|---|
+| Administrador | Controla la aplicación: cuentas, contraseñas, accesos y bloqueos. No ve los alimentos. |
+| Responsable del hogar | Usa todo lo del hogar, gestiona la familia y puede eliminar cualquier alimento. |
+| Integrante | Usa todo lo del hogar y solo elimina los alimentos que registró. |
+
+Las cuentas, las sesiones y los datos viven en cada navegador: es una demostración, no seguridad real.
+Las cuentas de ejemplo y su contraseña están en `src/app/core/data/mock-accounts.ts`.
 
 ## Guion de demostración (2 minutos)
 
-1. **Iniciar sesión** en `/login` con los datos que vienen escritos y pulsar **Entrar**.
+1. **Iniciar sesión** en `/login` con el acceso rápido **Responsable del hogar**.
    Aparece el aviso simulado *"Es momento de revisar…"*.
 2. **Registrar "Sopa de verduras"**: botón verde **+** (celular) o **Agregar alimento**.
-   Elegir *Preparación* como tipo de fecha, dejar **Refrigerador**, elegir la fecha de revisión y
+   Elegir **Comidas preparadas**, dejar **Refrigerador**, elegir la fecha de revisión y
    mantener marcado **"Crear recordatorio de revisión"**. Guardar.
-3. **Verla en el Inventario** con su color de estado (*Nuevo*, azul). Probar las pestañas
+3. **Verla en Inventario → Comidas preparadas** con su color de estado (*Nuevo*, azul). Probar las pestañas
    Refrigerador / Congelador / Despensa y la búsqueda.
 4. **Abrir Recordatorios**: secciones *Atrasados*, *Hoy*, *Próximos* y *Completados*; marcar uno
    como **Revisado** o **+1 día**.
 5. **Consultar un consejo de refrigeración** en **Consejos → Refrigeración** y abrir su fuente oficial.
-6. (Extra) Cambiar a **Integrante** en la barra superior y ver cómo cambian el usuario y los permisos.
+6. **Administración en dos pestañas**: entrar como **Integrante** en una y como **Administrador** en
+   otra. En **Usuarios**, pulsar **Cerrar sesión** o **Bloquear** en Luis: su pestaña sale al instante.
+   En **Accesos** queda la hora de entrada y de salida.
 
 ## Arquitectura (resumen)
 

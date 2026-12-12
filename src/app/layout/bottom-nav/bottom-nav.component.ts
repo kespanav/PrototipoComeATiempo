@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Role } from '@core/models';
 import { IconComponent } from '@shared/components';
-import { NAV_ITEMS, NavBadge, NavItem } from '../navigation.config';
+import { NavBadge, NavItem, bottomNavFor } from '../navigation.config';
 
 @Component({
   selector: 'app-bottom-nav',
@@ -12,9 +13,10 @@ import { NAV_ITEMS, NavBadge, NavItem } from '../navigation.config';
 })
 export class BottomNavComponent {
   readonly activeRoute = input<string | null>(null);
+  readonly role = input.required<Role>();
   readonly badges = input<Partial<Record<NavBadge, number>>>({});
 
-  protected readonly items = NAV_ITEMS.filter((item) => item.showInBottomNav);
+  protected readonly items = computed(() => bottomNavFor(this.role()));
 
   protected badgeOf(item: NavItem): number {
     return item.badge ? (this.badges()[item.badge] ?? 0) : 0;

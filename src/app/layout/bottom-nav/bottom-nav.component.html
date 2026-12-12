@@ -1,5 +1,5 @@
 <nav class="bottom-nav" aria-label="Accesos rápidos">
-  @for (item of items; track item.route) {
+  @for (item of items(); track item.route) {
     <a
       class="tab"
       [class.highlight]="item.highlight"

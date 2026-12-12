@@ -16,14 +16,30 @@ consultar una guía educativa de conservación. Los datos viven en `localStorage
 4. `<app-safety-disclaimer />` visible en Inicio, Agregar alimento, Recordatorios, Planificador y Consejos.
 5. Cada consejo de la guía lleva fuente (nombre + enlace): OMS, FAO o FoodSafety.gov (FoodKeeper).
    Nada de tiempos exactos inventados.
-6. Textos de la interfaz en **español**, simples y amables. Código en **inglés**.
+6. **Recetas y salud:** la app no diagnostica ni indica tratamientos; la persona marca lo que un
+   profesional ya le dijo. Cada condición (`core/data/health-conditions.ts`) lleva orientación
+   general y fuente oficial en español (MedlinePlus, NIDDK o CDC), y siempre se muestra que no
+   reemplaza al médico o nutricionista. Con varias condiciones, solo recetas que cumplan **todas**.
+   Nunca "apta para hipertensos": se dice "toma en cuenta recomendaciones generales para…".
+   Un alimento con la revisión pasada se marca "por revisar", no se sugiere como listo para usar.
+7. Textos de la interfaz en **español**, simples y amables. Código en **inglés**.
 
-## 2. Roles
+## 2. Roles, cuentas y sesiones
 
-`administrador` e `integrante`. Los permisos viven **solo** en `core/auth/role-permissions.ts`
-(`ROLE_PERMISSIONS`). Usar `RoleService.can()`, `*appHasPermission="'permiso'"` en plantillas de
-páginas, y `roleGuard` + `data: { roles: rolesWith('permiso') }` en rutas. Nunca `if (rol === …)`
-regados por los componentes. El rol se cambia desde el topbar (selector "Ver como").
+- `administrador`: controla **la aplicación** (usuarios, contraseñas, accesos, bloqueos, restablecer
+  datos). No ve ni modifica los alimentos. `responsable`: usa todo lo del hogar y gestiona la familia.
+  `integrante`: usa lo del hogar y solo elimina lo que registró.
+- Los permisos viven **solo** en `core/auth/role-permissions.ts` (`ROLE_PERMISSIONS`). Usar
+  `RoleService.can()`, `*appHasPermission="'permiso'"` en plantillas de páginas, y `roleGuard` +
+  `data: { roles: rolesWith('permiso') }` en rutas. Nunca `if (rol === …)` regados por los componentes.
+  Las rutas del hogar están en `features/household-area.routes.ts`; las de administración, en `features/users/`.
+- El rol sale de la cuenta con la que se entra (no hay selector de rol). Cuenta (`AccountService`) y
+  persona de Familia (`HouseholdService`) son distintas y se unen por `memberId`; el nombre y el rol
+  están en la persona. Eliminar una cuenta no borra a la persona ni sus alimentos.
+- Sesión = registro abierto en `AccessLogService`; su id vive en `sessionStorage` (una por pestaña).
+  Cerrarla desde Administración saca a la persona al instante en otras pestañas del mismo navegador.
+- Las contraseñas nunca se guardan ni se muestran: solo su hash con sal (`core/utils/password.utils.ts`).
+  Sin servidor esto es una **demostración**, no seguridad real: no presentarlo como tal.
 
 ## 3. Límites de líneas (verificar con `npm run check:lines`)
 
@@ -53,7 +69,15 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
   `storageKey` se implementa como **getter** y `seed()` devuelve los datos de demo.
   Para Supabase: crear `BaseSupabaseRepository<T>` y cambiar los providers en `app.config.ts`
   (ver comentarios `// TODO(supabase):`).
-- Casos de uso que tocan alimentos + recordatorios: `FoodActionsService`.
+- Casos de uso que tocan alimentos + recordatorios: `FoodActionsService`. Recetas ↔ compras ↔
+  inventario: `PurchaseService` (marcar comprado crea el alimento; desmarcar lo retira).
+  Marcar una receta como preparada: `RecipePreparationService` (descuenta con confirmación; solo se
+  deshace la última). Cada ingrediente lleva `use: [cantidad, unidad]` y las equivalencias
+  aproximadas entre unidades están en `same` de `core/data/products.ts`.
+- **Dos inventarios:** productos comprados (`/inventario`) y comidas preparadas (`/inventario/preparadas`).
+  El tipo se **calcula** con `kindOf()` (`core/utils/food-kind.utils.ts`), no se guarda. Al marcar una
+  receta como preparada se puede guardar una parte, que entra en comidas preparadas.
+- Comparar nombres de alimentos: `core/utils/product.utils.ts` con el catálogo `core/data/products.ts`.
 - Sin `any`, sin `console.log`, sin librerías de UI ni de gráficos. Íconos: Material Symbols Rounded.
 - Nada duplicado: lo que se repite va a `shared/` o `core/` (o a `src/styles/_utilities.scss`).
 

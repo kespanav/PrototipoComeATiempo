@@ -72,6 +72,7 @@
 
 .icon-btn {
   display: inline-grid;
+  flex-shrink: 0;
   place-items: center;
   width: var(--touch);
   height: var(--touch);
@@ -248,8 +249,20 @@ body.simple-mode .hide-in-simple {
   }
 }
 
+@media (max-width: 1439.98px) {
+  .hide-below-2xl {
+    display: none !important;
+  }
+}
+
 @include mq.md {
   .hide-from-md {
+    display: none !important;
+  }
+}
+
+@include mq.lg {
+  .hide-from-lg {
     display: none !important;
   }
 }

@@ -11,7 +11,7 @@
     [compact]="layout.sidebarCompact()"
     [role]="roles.currentRole()"
     [badges]="badges()"
-    [householdName]="auth.householdName()"
+    [householdName]="inHousehold() ? household.name() : ''"
     [memberCount]="household.count()"
     [attr.inert]="layout.breakpoint() === 'mobile' && !layout.drawerOpen() ? '' : null"
     (itemSelected)="layout.closeDrawer()"
@@ -26,13 +26,13 @@
       class="topbar"
       [title]="pageTitle()"
       [user]="currentUser.user()"
-      [role]="roles.currentRole()"
+      [showHousehold]="inHousehold()"
       [notificationCount]="badges().reminders"
       [menuOpen]="layout.drawerOpen() || !layout.sidebarCompact()"
       [darkMode]="theme.isDark()"
       (menuToggle)="layout.toggleMenu()"
       (themeToggle)="theme.toggleMode()"
-      (roleChange)="changeRole($event)"
+      (loggedOut)="auth.logout()"
       (searched)="search($event)"
     />
     <main id="contenido" tabindex="-1">
@@ -40,5 +40,5 @@
     </main>
   </div>
 
-  <app-bottom-nav class="bottom-nav" [activeRoute]="activeRoute()" [badges]="badges()" />
+  <app-bottom-nav class="bottom-nav" [role]="roles.currentRole()" [activeRoute]="activeRoute()" [badges]="badges()" />
 </div>
