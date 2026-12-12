@@ -1,0 +1,79 @@
+<form class="prepare" (submit)="submit($event)" novalidate>
+  @if (rows().length > 0) {
+    <p class="muted">Vamos a descontar esto de tu inventario. Son cantidades aproximadas: cámbialas si usaste más o menos, o pon 0 si no lo usaste.</p>
+    <ul>
+      @for (row of rows(); track row.food.id; let i = $index) {
+        <li>
+          <span class="food-thumb" aria-hidden="true">{{ row.emoji }}</span>
+          <div class="text">
+            <label [for]="'use-' + i"><strong>{{ row.food.name }}</strong></label>
+            <small>Tienes {{ row.stock }}</small>
+          </div>
+          <div class="amount">
+            <input
+              class="input"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              min="0"
+              [max]="row.food.quantity"
+              [id]="'use-' + i"
+              [value]="row.used ?? ''"
+              [attr.aria-describedby]="'use-result-' + i"
+              [attr.aria-invalid]="!row.valid"
+              (input)="change(i, $event)"
+            />
+            <span>{{ row.food.unit | label: 'unit' }}</span>
+          </div>
+          <p class="result" [class.error]="!row.valid" [id]="'use-result-' + i" aria-live="polite">
+            @if (row.valid) {
+              {{ row.result }}
+            } @else if (row.used === null) {
+              Escribe cuánto usaste.
+            } @else {
+              Escribe una cantidad entre 0 y lo que tienes.
+            }
+          </p>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="muted">Ningún ingrediente de esta receta está en tu inventario, así que no se descontará nada.</p>
+  }
+
+  @if (missing()) {
+    <p class="muted">No se descuenta, porque no está en tu inventario: {{ missing() }}.</p>
+  }
+  @if (hasReviewFirst()) {
+    <p class="note-accent">Uno de los alimentos está pendiente de revisión. Comprueba sus condiciones antes de consumirlo; si tienes dudas, no lo consumas.</p>
+  }
+
+  <div class="keep">
+    <label class="check">
+      <input type="checkbox" [checked]="keeps()" (change)="keeps.set(!keeps())" />
+      Guardé una parte para después
+    </label>
+    @if (keeps()) {
+      <div class="keep-fields">
+        <div class="field">
+          <label class="field-label" for="keep-portions">Porciones guardadas</label>
+          <input id="keep-portions" #portionsInput class="input" type="number" inputmode="decimal" min="0.5" step="any" [value]="portions()" [attr.aria-invalid]="!portionsValid()" (input)="portions.set(portionsInput.valueAsNumber)" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="keep-location">¿Dónde?</label>
+          <select id="keep-location" class="input" [value]="location()" (change)="chooseLocation($event)">
+            @for (option of locations; track option) {
+              <option [value]="option">{{ option | label: 'location' }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <p class="muted">Irá a Comidas preparadas con un recordatorio para revisarla mañana. Puedes cambiar la fecha en su detalle.</p>
+    }
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Todavía no</button>
+    <button type="submit" class="btn btn-primary" [disabled]="!valid()">Sí, la preparé</button>
+  </div>
+</form>

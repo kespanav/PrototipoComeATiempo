@@ -1,0 +1,81 @@
+.prepare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.food-thumb {
+  --thumb: 44px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  small {
+    color: var(--color-text-secondary);
+  }
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+
+  .input {
+    width: 84px;
+    min-height: var(--touch);
+    text-align: right;
+  }
+
+  span {
+    min-width: 72px;
+  }
+}
+
+.result {
+  grid-column: 2 / -1;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+
+  &.error {
+    color: var(--status-pending-text);
+    font-weight: 600;
+  }
+}
+
+.keep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  font-weight: 600;
+}
+
+.keep-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}

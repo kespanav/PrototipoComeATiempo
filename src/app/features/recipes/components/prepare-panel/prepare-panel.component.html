@@ -1,0 +1,13 @@
+@if (when()) {
+  <p class="done" role="status">
+    <app-icon name="check_circle" />
+    <span>La preparaste el {{ when() }}.</span>
+    @if (canUndo()) {
+      <button type="button" class="btn btn-ghost" (click)="undone.emit()"><app-icon name="undo" [size]="18" /> Deshacer</button>
+    }
+  </p>
+}
+<button type="button" class="btn btn-primary btn-block" (click)="prepared.emit()">
+  <app-icon name="skillet" /> {{ when() ? 'La preparé otra vez' : 'Marcar como preparada' }}
+</button>
+<p class="hint">Descontaremos los ingredientes de tu inventario. Antes podrás revisar las cantidades.</p>

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { FoodDraft, FoodItem } from '@core/models';
+import { FoodDraft, FoodItem, FoodUse, FoodUseRecord } from '@core/models';
+import { remainingAfter, roundQuantity } from '@core/utils/consumption.utils';
 import { addDays, startOfDay } from '@core/utils/date.utils';
 import { FoodService } from './food.service';
 import { ReminderService } from './reminder.service';
@@ -14,11 +15,11 @@ export class FoodActionsService {
   private readonly role = inject(RoleService);
   private readonly toast = inject(ToastService);
 
-  add(draft: FoodDraft, withReminder: boolean): FoodItem {
+  add(draft: FoodDraft, withReminder: boolean, silent = false): FoodItem {
     const now = new Date().toISOString();
-    const food = this.foods.create({ ...draft, storedAt: now, createdAt: now, addedBy: this.role.demoUser().memberId });
+    const food = this.foods.create({ ...draft, storedAt: now, createdAt: now, addedBy: this.role.profile().memberId });
     if (withReminder) this.reminders.scheduleForFood(food);
-    this.toast.success(withReminder ? `Guardamos ${food.name} y su recordatorio de revisión.` : `Guardamos ${food.name}.`);
+    if (!silent) this.toast.success(withReminder ? `Guardamos ${food.name} y su recordatorio de revisión.` : `Guardamos ${food.name}.`);
     return food;
   }
 
@@ -35,6 +36,30 @@ export class FoodActionsService {
     const food = this.foods.update(foodId, { reviewDate: nextReview });
     this.reminders.completeForFood(foodId);
     if (food) this.toast.success(`Marcaste ${food.name} como revisado. Te invitaremos a revisarlo de nuevo mañana.`);
+  }
+
+  /** Takes out what was used; a food that runs out leaves the inventory with its reminders. */
+  consume(uses: readonly FoodUse[]): FoodUseRecord[] {
+    return uses.flatMap(({ foodId, quantity }): FoodUseRecord[] => {
+      const food = this.foods.getById(foodId);
+      if (!food || quantity <= 0) return [];
+      const rest = remainingAfter(food.quantity, quantity);
+      if (rest > 0) {
+        this.foods.update(foodId, { quantity: rest });
+        return [{ foodId, quantity }];
+      }
+      this.foods.remove(foodId);
+      this.reminders.removeForFood(foodId);
+      return [{ foodId, quantity: food.quantity, removed: food }];
+    });
+  }
+
+  undoConsume(records: readonly FoodUseRecord[]): void {
+    for (const { foodId, quantity, removed } of records) {
+      const food = this.foods.getById(foodId);
+      if (food) this.foods.update(foodId, { quantity: roundQuantity(food.quantity + quantity) });
+      else if (removed) this.reminders.scheduleForFood(this.foods.restore(removed));
+    }
   }
 
   delete(foodId: string, silent = false): void {

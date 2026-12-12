@@ -29,6 +29,12 @@ export class FoodService extends BaseLocalRepository<FoodItem> {
     return createMockFoods(new Date());
   }
 
+  /** Puts back a removed food with its original id. */
+  restore(food: FoodItem): FoodItem {
+    this.commit([...this.items(), food]);
+    return food;
+  }
+
   getEntry(id: string): FoodEntry | undefined {
     return this.entries().find((entry) => entry.item.id === id);
   }
