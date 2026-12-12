@@ -9,15 +9,18 @@ const post = (body, headers = {}) =>
 const answer = (text) => Response.json({ status: 'completed', steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text }] }] });
 
 let sent;
+let models;
 const gemini = (reply) => {
   globalThis.fetch = async (url, options) => {
     sent = { url, options, body: JSON.parse(options.body) };
-    return reply();
+    models.push(sent.body.model);
+    return reply(sent.body.model);
   };
 };
 
 beforeEach(() => {
   sent = undefined;
+  models = [];
   process.env.GEMINI_API_KEY = 'fake-key';
   console.error = () => {};
 });
@@ -57,4 +60,20 @@ test('explains the limit, a wrong key and unexpected answers', async () => {
   assert.equal(await codeOf(() => new Response('API key not valid', { status: 400 })), 'key');
   assert.equal(await codeOf(() => new Response('', { status: 500 })), 'service');
   assert.equal(await codeOf(() => answer('no es json')), 'service');
+});
+
+test('uses the backup model only when the first one fails or reads nothing', async () => {
+  const good = () => answer('{"items":[{"name":"Pan","quantity":""}]}');
+  const read = async (first) => {
+    models = [];
+    gemini((model) => (model.includes('lite') ? first() : good()));
+    const { items } = await (await post({ sheet: IMAGE })).json();
+    return [items?.length, models.length];
+  };
+  assert.deepEqual(await read(good), [1, 1]);
+  assert.deepEqual(await read(() => new Response('', { status: 503 })), [1, 2]);
+  assert.deepEqual(await read(() => new Response('', { status: 429 })), [1, 2]);
+  assert.deepEqual(await read(() => answer('{"items":[]}')), [1, 2]);
+  assert.deepEqual(await read(() => Promise.reject(new Error('timeout'))), [1, 2]);
+  assert.deepEqual(await read(() => new Response('', { status: 403 })), [undefined, 1]);
 });
