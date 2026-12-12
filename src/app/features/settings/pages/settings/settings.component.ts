@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
 import { CurrentUserService } from '@core/services/current-user.service';
+import { HouseholdService } from '@core/services/household.service';
 import { RoleService } from '@core/services/role.service';
 import { ThemeService } from '@core/services/theme.service';
 import { ToastService } from '@core/services/toast.service';
@@ -26,14 +27,18 @@ export class SettingsComponent {
   protected readonly user = inject(CurrentUserService).user;
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
-  private readonly router = inject(Router);
 
   protected readonly nameForm = inject(NonNullableFormBuilder).group({
     displayName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(40)]],
   });
 
+  private readonly household = inject(HouseholdService);
+  protected readonly householdForm = inject(NonNullableFormBuilder).group({
+    name: [this.household.name(), [Validators.required, Validators.minLength(3), Validators.maxLength(40)]],
+  });
+
   constructor() {
-    // Keep the field in sync when the role (and so the user) changes.
+    // Keep the field in sync when the user changes.
     effect(() => this.nameForm.reset({ displayName: this.user().name }));
   }
 
@@ -59,6 +64,11 @@ export class SettingsComponent {
 
   protected logout(): void {
     this.auth.logout();
-    void this.router.navigateByUrl('/login');
+  }
+
+  protected saveHousehold(): void {
+    if (this.householdForm.invalid) return this.householdForm.markAllAsTouched();
+    this.household.rename(this.householdForm.getRawValue().name);
+    this.toast.success('Guardamos el nombre del hogar.');
   }
 }

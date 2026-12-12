@@ -1,39 +1,61 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { DEFAULT_HOUSEHOLD_NAME, DEMO_USERS } from '@core/data/mock-household';
+import { CLOSED_SESSION_MESSAGES, LOGIN_ERROR_MESSAGES } from '@core/data/access-labels';
+import { DEMO_PASSWORD, createMockAccounts } from '@core/data/mock-accounts';
+import { AccountService } from '@core/services/account.service';
 import { AuthService } from '@core/services/auth.service';
-import { RoleService } from '@core/services/role.service';
-import { UiPreferencesService } from '@core/services/ui-preferences.service';
-import { FormFieldErrorComponent, IconComponent } from '@shared/components';
+import { LabelPipe } from '@shared/pipes/label.pipe';
+import { FormFieldErrorComponent, IconComponent, PasswordFieldComponent } from '@shared/components';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, FormFieldErrorComponent, IconComponent],
+  imports: [ReactiveFormsModule, FormFieldErrorComponent, IconComponent, PasswordFieldComponent, LabelPipe],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService);
-  private readonly roles = inject(RoleService);
-  private readonly preferences = inject(UiPreferencesService);
+  private readonly accounts = inject(AccountService);
   private readonly router = inject(Router);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    householdName: [DEFAULT_HOUSEHOLD_NAME, [Validators.required, Validators.minLength(3), Validators.maxLength(40)]],
-    userName: [DEMO_USERS.administrador.name, [Validators.required, Validators.minLength(2), Validators.maxLength(40)]],
+    username: ['', Validators.required],
+    password: ['', Validators.required],
+  });
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
+  /** Explains why the administrator's action brought the person here. */
+  protected readonly notice = computed(() => {
+    const reason = this.auth.closedReason();
+    return reason ? CLOSED_SESSION_MESSAGES[reason] : '';
+  });
+  /** One demo account per role, while it keeps its original password. */
+  protected readonly demoAccounts = computed(() => {
+    const original = new Map(createMockAccounts().map(({ id, password }) => [id, password.hash]));
+    const usable = this.accounts.items().filter(({ id, password }) => original.get(id) === password.hash);
+    const rows = usable.map((account) => ({ username: account.username, ...this.accounts.profileOf(account) }));
+    return rows.filter((row, index) => rows.findIndex(({ role }) => role === row.role) === index);
   });
 
-  protected submit(): void {
+  protected enterAs(username: string): void {
+    this.form.setValue({ username, password: DEMO_PASSWORD });
+    void this.submit();
+  }
+
+  protected async submit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    const { householdName, userName } = this.form.getRawValue();
-    this.auth.login(householdName, userName);
-    this.roles.setRole('administrador');
-    this.preferences.setDisplayName(userName, DEMO_USERS.administrador.memberId);
-    void this.router.navigateByUrl('/inicio');
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set('');
+    const { username, password } = this.form.getRawValue();
+    const result = await this.auth.login(username, password);
+    this.busy.set(false);
+    if (result === 'ok') void this.router.navigateByUrl('/');
+    else this.error.set(LOGIN_ERROR_MESSAGES[result]);
   }
 }

@@ -9,6 +9,11 @@ export const SETTINGS_ROUTES: Routes = [
     loadComponent: () => import('./pages/settings/settings.component').then((m) => m.SettingsComponent),
   },
   {
+    path: 'contrasena',
+    title: 'Cambiar contraseña',
+    loadComponent: () => import('./pages/change-password/change-password.component').then((m) => m.ChangePasswordComponent),
+  },
+  {
     path: 'restablecer',
     title: 'Restablecer datos',
     canActivate: [roleGuard],

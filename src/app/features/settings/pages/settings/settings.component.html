@@ -35,18 +35,32 @@
       <div class="form-actions"><button type="submit" class="btn btn-primary">Guardar nombre</button></div>
     </form>
 
-    <section class="card block">
+    <form *appHasPermission="'family:manage'" class="card block" [formGroup]="householdForm" (ngSubmit)="saveHousehold()" novalidate>
+      <h2><app-icon name="home" /> Nombre del hogar</h2>
+      <div class="field">
+        <label class="field-label" for="household-name">¿Cómo se llama tu hogar?</label>
+        <input id="household-name" class="input" formControlName="name" autocomplete="off" aria-describedby="household-name-error" />
+        <app-form-field-error [control]="householdForm.controls.name" errorId="household-name-error" />
+      </div>
+      <div class="form-actions"><button type="submit" class="btn btn-primary">Guardar hogar</button></div>
+    </form>
+
+    <section *appHasPermission="'household:use'" class="card block">
+      <h2><app-icon name="health_and_safety" /> Mi salud</h2>
+      <p class="muted">Indica si tienes una condición de salud para ajustar las recetas que te sugerimos.</p>
+      <a class="btn btn-secondary" routerLink="/recetas/mi-salud">Abrir mi salud</a>
+    </section>
+
+    <section *appHasPermission="'settings:reset'" class="card block">
       <h2><app-icon name="restart_alt" /> Datos de demostración</h2>
-      <p class="muted">Vuelve a cargar los alimentos, recordatorios y demás datos de ejemplo.</p>
-      <a *appHasPermission="'settings:reset'" class="btn btn-secondary" routerLink="/ajustes/restablecer">Restablecer datos de demostración</a>
-      @if (!roles.can('settings:reset')) {
-        <p class="locked"><app-icon name="lock" [size]="18" /> Solo el Administrador del hogar puede restablecer los datos.</p>
-      }
+      <p class="muted">Vuelve a cargar los usuarios, alimentos, recordatorios y demás datos de ejemplo.</p>
+      <a class="btn btn-secondary" routerLink="/ajustes/restablecer">Restablecer datos de demostración</a>
     </section>
 
     <section class="card block">
-      <h2><app-icon name="logout" /> Sesión</h2>
-      <p class="muted">Este prototipo guarda los datos solo en este navegador.</p>
+      <h2><app-icon name="lock" /> Contraseña y sesión</h2>
+      <p class="muted">Cierra sesión al terminar, sobre todo si compartes el equipo.</p>
+      <a class="btn btn-secondary" routerLink="/ajustes/contrasena">Cambiar mi contraseña</a>
       <button type="button" class="btn btn-ghost bordered" (click)="logout()">Cerrar sesión</button>
     </section>
   </div>

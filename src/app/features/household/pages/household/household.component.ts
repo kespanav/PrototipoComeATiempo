@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HouseholdMember, Role } from '@core/models';
-import { AuthService } from '@core/services/auth.service';
+import { ROLE_LABELS } from '@core/data/labels';
+import { HouseholdMember, HouseholdRole } from '@core/models';
+import { AccountService } from '@core/services/account.service';
 import { FoodService } from '@core/services/food.service';
 import { HouseholdService } from '@core/services/household.service';
 import { RoleService } from '@core/services/role.service';
@@ -22,7 +23,8 @@ export class HouseholdComponent {
   private readonly foods = inject(FoodService);
   private readonly roles = inject(RoleService);
   private readonly toast = inject(ToastService);
-  protected readonly householdName = inject(AuthService).householdName;
+  private readonly accounts = inject(AccountService);
+  protected readonly householdName = this.household.name;
 
   protected readonly toRemove = signal<HouseholdMember | null>(null);
   protected readonly canManage = computed(() => {
@@ -30,7 +32,7 @@ export class HouseholdComponent {
     return this.roles.can('family:manage');
   });
   protected readonly members = computed(() => {
-    const me = this.roles.demoUser().memberId;
+    const me = this.roles.profile().memberId;
     return this.household.items().map((member) => ({
       member,
       isCurrentUser: member.id === me,
@@ -38,14 +40,15 @@ export class HouseholdComponent {
     }));
   });
 
-  protected changeRole(member: HouseholdMember, role: Role): void {
-    const admins = this.household.items().filter((m) => m.role === 'administrador');
-    if (role === 'integrante' && admins.length === 1 && admins[0].id === member.id) {
-      this.toast.show('El hogar necesita al menos un Administrador.', 'warning');
-      return;
-    }
-    this.household.changeRole(member.id, role);
-    this.toast.success(`${member.name} ahora es ${role === 'administrador' ? 'Administrador del hogar' : 'Integrante'}.`);
+  protected changeRole(member: HouseholdMember, role: HouseholdRole): void {
+    if (this.household.changeRole(member.id, role)) this.toast.success(`${member.name} ahora es ${ROLE_LABELS[role]}.`);
+    else this.toast.show('El hogar necesita al menos una persona Responsable.', 'warning');
+  }
+
+  /** Accounts belong to the administrator: the access has to be deleted there first. */
+  protected askRemove(member: HouseholdMember): void {
+    if (!this.accounts.ofMember(member.id)) this.toRemove.set(member);
+    else this.toast.show(`${member.name} tiene una cuenta para entrar. Pide al Administrador que la elimine primero.`, 'warning');
   }
 
   protected confirmRemove(): void {

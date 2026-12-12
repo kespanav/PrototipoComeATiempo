@@ -8,7 +8,7 @@
   @if (!canManage()) {
     <p class="note-accent row">
       <app-icon name="visibility" />
-      Estás viendo la lista como Integrante. Solo el Administrador del hogar puede agregar o quitar integrantes y cambiar roles.
+      Estás viendo la lista como Integrante. Solo la persona Responsable del hogar puede agregar o quitar integrantes y cambiar roles.
     </p>
   }
 
@@ -20,7 +20,7 @@
         [isCurrentUser]="row.isCurrentUser"
         [canManage]="canManage()"
         (roleChange)="changeRole(row.member, $event)"
-        (removed)="toRemove.set($event)"
+        (removed)="askRemove($event)"
       />
     }
   </div>

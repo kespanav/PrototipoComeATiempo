@@ -3,33 +3,45 @@
   <h1>Bienvenido a COME A TIEMPO</h1>
   <p class="intro">Tus alimentos bajo control, tu familia protegida.</p>
 
+  @if (notice()) {
+    <p class="note-accent row" role="status"><app-icon name="info" [size]="20" /> {{ notice() }}</p>
+  }
+
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field">
-      <label class="field-label" for="householdName">Nombre del hogar</label>
+      <label class="field-label" for="username">Usuario</label>
       <input
-        id="householdName"
+        id="username"
         class="input"
-        formControlName="householdName"
-        autocomplete="organization"
-        aria-describedby="householdName-error"
+        formControlName="username"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        aria-describedby="username-error"
       />
-      <app-form-field-error [control]="form.controls.householdName" errorId="householdName-error" />
+      <app-form-field-error [control]="form.controls.username" errorId="username-error" />
     </div>
+    <app-password-field [control]="form.controls.password" autocomplete="current-password" />
 
-    <div class="field">
-      <label class="field-label" for="userName">Tu nombre</label>
-      <input id="userName" class="input" formControlName="userName" autocomplete="name" aria-describedby="userName-error" />
-      <app-form-field-error [control]="form.controls.userName" errorId="userName-error" />
-    </div>
-
-    <button type="submit" class="btn btn-primary btn-block">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="busy()">
       <app-icon name="login" />
-      Entrar
+      {{ busy() ? 'Entrando…' : 'Entrar' }}
     </button>
   </form>
 
-  <p class="note note-accent row">
-    <app-icon name="science" [size]="18" />
-    Prototipo: no se usa contraseña y los datos se guardan solo en este navegador.
-  </p>
+  @if (demoAccounts().length > 0) {
+    <section class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Prueba el prototipo como…</h2>
+      @for (demo of demoAccounts(); track demo.username) {
+        <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="enterAs(demo.username)">
+          <span>{{ demo.role | label: 'role' }}</span>
+          <small>{{ demo.name }}</small>
+        </button>
+      }
+    </section>
+  }
+  <p class="note">¿Olvidaste tu contraseña? Pide al Administrador que te asigne una nueva. Los datos de este prototipo se guardan solo en este navegador.</p>
 </section>

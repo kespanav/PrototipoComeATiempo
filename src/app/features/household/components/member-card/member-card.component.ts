@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { ROLE_LABELS } from '@core/data/labels';
-import { HouseholdMember, ROLES, Role } from '@core/models';
+import { HOUSEHOLD_ROLES, HouseholdMember, HouseholdRole } from '@core/models';
 import { initialsOf } from '@core/utils/text.utils';
 import { IconComponent } from '@shared/components';
 
@@ -17,14 +17,14 @@ export class MemberCardComponent {
   readonly canManage = input(false);
   /** The demo user currently using the app (cannot be removed). */
   readonly isCurrentUser = input(false);
-  readonly roleChange = output<Role>();
+  readonly roleChange = output<HouseholdRole>();
   readonly removed = output<HouseholdMember>();
 
   protected readonly initials = computed(() => initialsOf(this.member().name));
   protected readonly roleLabels = ROLE_LABELS;
-  protected readonly roles = ROLES;
+  protected readonly roles = HOUSEHOLD_ROLES;
 
   protected onRole(event: Event): void {
-    this.roleChange.emit((event.target as HTMLSelectElement).value as Role);
+    this.roleChange.emit((event.target as HTMLSelectElement).value as HouseholdRole);
   }
 }

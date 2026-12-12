@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { DemoDataService } from '@core/services/demo-data.service';
 import { ToastService } from '@core/services/toast.service';
 import { ConfirmDialogComponent, IconComponent, PageHeaderComponent } from '@shared/components';
@@ -15,14 +15,12 @@ import { ConfirmDialogComponent, IconComponent, PageHeaderComponent } from '@sha
 export class ResetDataComponent {
   private readonly demoData = inject(DemoDataService);
   private readonly toast = inject(ToastService);
-  private readonly router = inject(Router);
 
   protected readonly confirmOpen = signal(false);
 
   protected reset(): void {
     this.confirmOpen.set(false);
     this.demoData.resetAll();
-    this.toast.success('Restablecimos los datos de demostración.');
-    void this.router.navigateByUrl('/inicio');
+    this.toast.success('Restablecimos los datos de demostración. Vuelve a entrar.');
   }
 }
