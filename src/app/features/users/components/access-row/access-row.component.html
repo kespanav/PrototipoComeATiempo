@@ -1,0 +1,10 @@
+<strong class="name">{{ record().userName }} @if (isMine()) {<span class="muted">(tú)</span>}</strong>
+<p><span class="caption">Entró</span> {{ view().cameIn }}</p>
+<p [class.open]="!record().endedAt"><span class="caption">Salió</span> {{ view().left }}</p>
+<p><span class="caption">Tiempo</span> {{ view().duration }}</p>
+<div class="state">
+  <span class="muted">{{ view().state }}</span>
+  @if (!record().endedAt && !isMine()) {
+    <button type="button" class="btn btn-secondary" [attr.aria-label]="'Cerrar la sesión de ' + record().userName" (click)="closed.emit()">Cerrar sesión</button>
+  }
+</div>

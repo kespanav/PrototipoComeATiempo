@@ -1,0 +1,42 @@
+<div class="page">
+  <app-page-header title="Accesos" subtitle="A qué hora entró y salió cada persona." />
+
+  <div class="filters">
+    <label class="visually-hidden" for="access-person">Filtrar por persona</label>
+    <select id="access-person" class="input" [value]="accountId()" (change)="choosePerson($event)">
+      <option value="">Todas las personas</option>
+      @for (person of people(); track person.id) {
+        <option [value]="person.id">{{ person.name }}</option>
+      }
+    </select>
+    <button type="button" class="chip" [attr.aria-pressed]="onlyOpen()" (click)="onlyOpen.set(!onlyOpen())">Solo sesiones abiertas</button>
+  </div>
+
+  @if (visible().length > 0) {
+    <section class="card">
+      <div class="head" aria-hidden="true"><span>Persona</span><span>Entró</span><span>Salió</span><span>Tiempo</span><span>Estado</span></div>
+      @for (record of visible(); track record.id) {
+        <app-access-row [record]="record" [now]="now()" [isMine]="record.id === mySession()?.id" (closed)="toClose.set(record)" />
+      }
+      @if (records().length > visible().length) {
+        <button type="button" class="btn btn-ghost btn-block" (click)="showMore()">Mostrar más</button>
+      }
+    </section>
+  } @else {
+    <app-empty-state icon="history" title="No hay accesos con este filtro" message="Prueba con otra persona o quita el filtro." />
+  }
+
+  <p class="note-accent">
+    La hora de salida se registra cuando la persona pulsa Cerrar sesión. Si solo cierra el navegador, verás “Sin cerrar” y la hora de su última actividad.
+  </p>
+</div>
+
+<app-confirm-dialog
+  [open]="toClose() !== null"
+  title="Cerrar sesión"
+  [message]="(toClose()?.userName ?? '') + ' saldrá de la app y tendrá que entrar de nuevo. Lo que ya guardó no se pierde.'"
+  confirmLabel="Cerrar sesión"
+  tone="warning"
+  (confirmed)="close()"
+  (cancelled)="toClose.set(null)"
+/>

@@ -1,0 +1,65 @@
+<div class="page">
+  <app-page-header [title]="id() ? 'Editar usuario' : 'Crear usuario'" backLink="/usuarios" backLabel="Volver a usuarios" />
+
+  @if (id() && !account()) {
+    <app-empty-state icon="person_off" title="No encontramos esta cuenta" message="Puede que se haya eliminado." />
+  } @else {
+    <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (!id() && role() !== 'administrador' && members().length > 0) {
+        <div class="field">
+          <label class="field-label" for="user-member">¿Para quién es la cuenta?</label>
+          <select id="user-member" class="input" formControlName="memberId" (change)="chooseMember()">
+            <option value="">Una persona nueva</option>
+            @for (member of members(); track member.id) {
+              <option [value]="member.id">{{ member.name }} (ya está en Familia)</option>
+            }
+          </select>
+        </div>
+      }
+      <div class="field">
+        <label class="field-label" for="user-name">Nombre *</label>
+        <input id="user-name" class="input" formControlName="name" autocomplete="off" aria-describedby="user-name-error" />
+        <app-form-field-error [control]="form.controls.name" errorId="user-name-error" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="user-username">Usuario para entrar *</label>
+        <input
+          id="user-username"
+          class="input"
+          formControlName="username"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="user-username-error"
+        />
+        <span class="field-hint">De 3 a 20 letras sin tilde, números, puntos o guiones.</span>
+        <app-form-field-error [control]="form.controls.username" errorId="user-username-error" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="user-role">Rol *</label>
+        <select id="user-role" class="input" formControlName="role">
+          @for (option of roles(); track option) {
+            <option [value]="option">{{ option | label: 'role' }}</option>
+          }
+        </select>
+        <span class="field-hint">
+          @switch (role()) {
+            @case ('administrador') { Controla las cuentas y los accesos. No ve los alimentos del hogar. }
+            @case ('responsable') { Usa todo lo del hogar y además gestiona la familia. }
+            @default { Registra alimentos, recibe recordatorios y usa recetas y compras. }
+          }
+        </span>
+      </div>
+      @if (!id()) {
+        <app-password-field [control]="form.controls.password" label="Contraseña *" fieldId="user-password" [hint]="'Al menos ' + minLength + ' caracteres. Compártela solo con esa persona.'" />
+      }
+      @if (error()) {
+        <p class="note-accent" role="alert">{{ error() }}</p>
+      }
+      <div class="form-actions">
+        <a class="btn btn-ghost" routerLink="/usuarios">Cancelar</a>
+        <button type="submit" class="btn btn-primary"><app-icon name="check" /> {{ id() ? 'Guardar cambios' : 'Crear usuario' }}</button>
+      </div>
+    </form>
+  }
+</div>

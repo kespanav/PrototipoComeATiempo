@@ -1,0 +1,49 @@
+@use 'mixins' as mq;
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+
+  @include mq.lg {
+    grid-template-columns: 1.3fr 1.3fr 1.3fr 0.8fr 1.8fr;
+  }
+}
+
+.name {
+  font-size: var(--fs-md);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+// The table header names the columns on large screens.
+.caption {
+  display: inline-block;
+  min-width: 64px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+
+  @include mq.lg {
+    display: none;
+  }
+}
+
+.open {
+  color: var(--status-soon-text);
+  font-weight: 600;
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

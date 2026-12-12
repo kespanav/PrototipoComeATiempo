@@ -1,0 +1,33 @@
+<article class="user card">
+  <header>
+    <span class="avatar" [style.background]="user().avatarColor" aria-hidden="true">{{ initials() }}</span>
+    <div class="who">
+      <strong>{{ user().name }} @if (user().isMe) {<span class="muted">(tú)</span>}</strong>
+      <small class="muted">&#64;{{ user().account.username }} · {{ user().role | label: 'role' }}</small>
+    </div>
+  </header>
+  <app-account-status [status]="user().status" />
+
+  <dl>
+    <div><dt>Última entrada</dt><dd>{{ cameIn() }}</dd></div>
+    <div><dt>Salida</dt><dd>{{ left() }}</dd></div>
+  </dl>
+
+  <div class="actions">
+    <a class="btn btn-secondary" [routerLink]="['/usuarios', user().account.id, 'editar']"><app-icon name="edit" [size]="18" /> Editar</a>
+    <button type="button" class="btn btn-secondary" (click)="action.emit('password')"><app-icon name="key" [size]="18" /> Contraseña</button>
+    @if (!user().isMe) {
+      @if (user().openSessions > 0) {
+        <button type="button" class="btn btn-secondary" (click)="action.emit('close')"><app-icon name="logout" [size]="18" /> Cerrar sesión</button>
+      }
+      @if (user().account.blocked) {
+        <button type="button" class="btn btn-secondary" (click)="action.emit('unblock')"><app-icon name="lock_open" [size]="18" /> Desbloquear</button>
+      } @else {
+        <button type="button" class="btn btn-warning" (click)="action.emit('block')"><app-icon name="block" [size]="18" /> Bloquear</button>
+      }
+      <button type="button" class="btn btn-ghost" [attr.aria-label]="'Eliminar la cuenta de ' + user().name" (click)="action.emit('remove')">
+        <app-icon name="delete" [size]="18" /> Eliminar
+      </button>
+    }
+  </div>
+</article>

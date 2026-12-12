@@ -9,3 +9,4 @@ export * from './stat-card/stat-card.component';
 export * from './search-bar/search-bar.component';
 export * from './toast-container/toast-container.component';
 export * from './form-field-error/form-field-error.component';
+export * from './password-field/password-field.component';

@@ -1,0 +1,35 @@
+<div class="page">
+  <app-page-header title="Usuarios" subtitle="Crea cuentas, asigna contraseñas y decide quién puede entrar.">
+    <a class="btn btn-secondary" routerLink="/accesos"><app-icon name="history" /> Ver accesos</a>
+    <a class="btn btn-primary" routerLink="/usuarios/nuevo"><app-icon name="person_add" /> Crear usuario</a>
+  </app-page-header>
+
+  <div class="stats">
+    <app-stat-card icon="group" [value]="users().length" label="Cuentas" tone="blue" />
+    <app-stat-card icon="wifi" [value]="count().online" label="Conectados ahora" />
+    <app-stat-card icon="hourglass_top" [value]="count().leftOpen" label="Sesiones sin cerrar" tone="yellow" />
+    <app-stat-card icon="block" [value]="count().blocked" label="Cuentas bloqueadas" tone="orange" />
+  </div>
+
+  <div class="grid-auto">
+    @for (user of users(); track user.account.id) {
+      <app-user-card [user]="user" (action)="start($event, user)" />
+    }
+  </div>
+</div>
+
+<app-modal-sheet [open]="passwordFor() !== null" title="Cambiar contraseña" (closed)="passwordFor.set(null)">
+  @if (passwordFor(); as user) {
+    <app-password-form [userName]="user.name" (saved)="savePassword($event)" (cancelled)="passwordFor.set(null)" />
+  }
+</app-modal-sheet>
+
+<app-confirm-dialog
+  [open]="pending() !== null"
+  [title]="confirm()?.title ?? ''"
+  [message]="confirm()?.message ?? ''"
+  [confirmLabel]="confirm()?.confirmLabel ?? ''"
+  [tone]="pending()?.action === 'unblock' ? 'primary' : 'warning'"
+  (confirmed)="run()"
+  (cancelled)="pending.set(null)"
+/>

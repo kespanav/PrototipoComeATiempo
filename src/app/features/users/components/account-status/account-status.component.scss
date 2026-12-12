@@ -1,0 +1,25 @@
+.pill {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.online {
+  background: var(--status-ok-soft);
+  color: var(--status-ok-text);
+}
+
+.left-open {
+  background: var(--status-soon-soft);
+  color: var(--status-soon-text);
+}
+
+.blocked {
+  background: var(--status-pending-soft);
+  color: var(--status-pending-text);
+}

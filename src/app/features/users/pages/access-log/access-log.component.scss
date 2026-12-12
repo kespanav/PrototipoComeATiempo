@@ -1,0 +1,27 @@
+@use 'mixins' as mq;
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  .input {
+    flex: 1 1 220px;
+    max-width: 340px;
+  }
+}
+
+.head {
+  display: none;
+  grid-template-columns: 1.3fr 1.3fr 1.3fr 0.8fr 1.8fr;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+
+  @include mq.lg {
+    display: grid;
+  }
+}

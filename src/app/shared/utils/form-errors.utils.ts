@@ -10,6 +10,8 @@ const MESSAGES: Record<string, MessageBuilder> = {
   max: (d) => `El valor debe ser menor o igual a ${d['max']}.`,
   reviewBeforeDate: () => 'La revisión no puede ser antes de la fecha registrada.',
   futureDate: () => 'La fecha no puede estar en el futuro.',
+  pattern: () => 'Usa de 3 a 20 letras sin tilde, números, puntos o guiones.',
+  usernameTaken: () => 'Ese usuario ya existe. Prueba con otro.',
   whitespace: () => 'Escribe algo más que espacios.',
 };
 
