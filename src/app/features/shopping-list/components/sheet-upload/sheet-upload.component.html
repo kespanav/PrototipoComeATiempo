@@ -6,17 +6,17 @@
       <p class="muted">Puede tardar unos segundos.</p>
     </div>
   } @else {
-    <p class="muted">Sube una foto de tu lista, escrita a mano o impresa. Después podrás corregir lo que leímos antes de agregarlo.</p>
+    <p class="muted">Sube una foto o un PDF de tu lista, escrita a mano o impresa. Después podrás corregir lo que leímos antes de agregarlo.</p>
     @if (error()) {
       <p class="error" role="alert">{{ error() }}</p>
     }
-    <input id="sheet-photo" class="visually-hidden" type="file" accept="image/*" (change)="onFile($event)" />
-    <label class="btn btn-primary" for="sheet-photo">
-      <app-icon name="add_a_photo" [size]="20" /> {{ error() ? 'Elegir otra foto' : 'Elegir foto de la hoja' }}
+    <input id="sheet-file" class="visually-hidden" type="file" accept="image/*,application/pdf,.pdf" (change)="onFile($event)" />
+    <label class="btn btn-primary" for="sheet-file">
+      <app-icon name="upload_file" [size]="20" /> {{ error() ? 'Elegir otro archivo' : 'Elegir foto o PDF' }}
     </label>
     <p class="notice">
       <app-icon name="info" [size]="18" />
-      <span>Para leerla, la foto se envía a Gemini, un servicio de inteligencia artificial de Google. No subas hojas con datos personales.</span>
+      <span>Para leer la hoja, el archivo se envía a Gemini, un servicio de inteligencia artificial de Google. No subas hojas con datos personales.</span>
     </p>
   }
 </div>

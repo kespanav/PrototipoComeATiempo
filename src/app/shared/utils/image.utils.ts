@@ -7,7 +7,7 @@ export function readImageAsDataUrl(file: File, maxSide = MAX_SIDE): Promise<stri
     reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
     reader.onload = () => {
       const image = new Image();
-      image.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+      image.onerror = () => reject(new Error('Ese archivo no es una imagen válida.'));
       image.onload = () => resolve(downscale(image, maxSide));
       image.src = String(reader.result);
     };

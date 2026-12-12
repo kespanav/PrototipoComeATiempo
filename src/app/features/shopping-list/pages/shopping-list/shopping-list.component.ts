@@ -5,14 +5,11 @@ import { PurchaseService } from '@core/services/purchase.service';
 import { ShoppingListService } from '@core/services/shopping-list.service';
 import { ToastService } from '@core/services/toast.service';
 import { EmptyStateComponent, IconComponent, ModalSheetComponent, PageHeaderComponent } from '@shared/components';
-import { readImageAsDataUrl } from '@shared/utils/image.utils';
+import { readSheetAsDataUrl } from '@shared/utils/sheet.utils';
 import { AddItemFormComponent } from '../../components/add-item-form/add-item-form.component';
 import { SheetReviewComponent } from '../../components/sheet-review/sheet-review.component';
 import { SheetUploadComponent } from '../../components/sheet-upload/sheet-upload.component';
 import { ShoppingItemRowComponent } from '../../components/shopping-item-row/shopping-item-row.component';
-
-/** Enough detail to read handwriting without sending a huge photo. */
-const SHEET_PHOTO_SIDE = 1600;
 
 @Component({
   selector: 'app-shopping-list',
@@ -39,7 +36,7 @@ export class ShoppingListComponent {
   protected readonly pending = computed(() => this.shopping.views().filter((item) => !item.bought));
   protected readonly bought = computed(() => this.shopping.views().filter((item) => item.bought));
 
-  /** "Subir hoja": photo → reading → review of what was read. */
+  /** "Subir hoja": photo or PDF → reading → review of what was read. */
   protected readonly sheetOpen = signal(false);
   protected readonly reading = signal(false);
   protected readonly sheetError = signal<string | null>(null);
@@ -64,7 +61,7 @@ export class ShoppingListComponent {
     this.sheetError.set(null);
     this.reading.set(true);
     try {
-      const items = await this.reader.read(await readImageAsDataUrl(file, SHEET_PHOTO_SIDE), request.signal);
+      const items = await this.reader.read(await readSheetAsDataUrl(file), request.signal);
       if (!request.signal.aborted) this.readItems.set(items);
     } catch (problem) {
       if (!request.signal.aborted) this.sheetError.set(problem instanceof Error ? problem.message : 'No pudimos leer la hoja.');

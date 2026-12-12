@@ -44,7 +44,7 @@ Los datos se guardan en `localStorage` del navegador. Para volver a los datos de
 | Guía de conservación | `/consejos`, `/consejos/:id` |
 | Recetas según inventario, pasos y "Marcar como preparada" (descuenta los productos y guarda lo que sobró en comidas preparadas) | `/recetas`, `/recetas/:id` |
 | Mi salud (condiciones para ajustar las recetas) | `/recetas/mi-salud` |
-| Lista de compras (lo comprado pasa al inventario) y **Subir hoja** (lee la foto de una lista escrita a mano) | `/compras` |
+| Lista de compras (lo comprado pasa al inventario) y **Subir hoja** (lee la foto o el PDF de una lista, también escrita a mano) | `/compras` |
 | Planificador de comidas | `/planificador` |
 | Registro de desperdicio | `/desperdicio` |
 | Familia (gestión solo Responsable del hogar) | `/familia`, `/familia/nuevo` |

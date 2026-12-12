@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { IconComponent } from '@shared/components';
 
-/** First step of "Subir hoja": choose the photo and wait for it to be read. */
+/** First step of "Subir hoja": choose the photo or PDF and wait for it to be read. */
 @Component({
   selector: 'app-sheet-upload',
   imports: [IconComponent],

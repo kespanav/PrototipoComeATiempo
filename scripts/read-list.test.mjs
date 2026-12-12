@@ -24,7 +24,7 @@ beforeEach(() => {
 
 test('returns the products that were read, without empty ones', async () => {
   gemini(() => answer(JSON.stringify({ items: [{ name: ' Huevos ', quantity: '12 unidades' }, { name: ' ', quantity: '1' }, { name: 'Pan', quantity: '' }] })));
-  const response = await post({ image: IMAGE }, { 'sec-fetch-site': 'same-origin' });
+  const response = await post({ sheet: IMAGE }, { 'sec-fetch-site': 'same-origin' });
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { items: [{ name: 'Huevos', quantity: '12 unidades' }, { name: 'Pan', quantity: '' }] });
   assert.equal(sent.options.headers['x-goog-api-key'], 'fake-key');
@@ -32,20 +32,26 @@ test('returns the products that were read, without empty ones', async () => {
   assert.deepEqual(sent.body.input[1], { type: 'image', data: 'AAAA', mime_type: 'image/jpeg' });
 });
 
+test('sends a PDF as a document', async () => {
+  gemini(() => answer('{"items":[]}'));
+  assert.equal((await post({ sheet: 'data:application/pdf;base64,BBBB' })).status, 200);
+  assert.deepEqual(sent.body.input[1], { type: 'document', data: 'BBBB', mime_type: 'application/pdf' });
+});
+
 test('does not call Gemini without key, with a bad image or from another site', async () => {
   gemini(() => answer('{}'));
-  assert.equal((await post({ image: 'hola' })).status, 400);
-  assert.equal((await post({ image: 'data:text/html;base64,AAAA' })).status, 400);
-  assert.equal((await post({ image: IMAGE }, { 'sec-fetch-site': 'cross-site' })).status, 403);
+  assert.equal((await post({ sheet: 'hola' })).status, 400);
+  assert.equal((await post({ sheet: 'data:text/html;base64,AAAA' })).status, 400);
+  assert.equal((await post({ sheet: IMAGE }, { 'sec-fetch-site': 'cross-site' })).status, 403);
   delete process.env.GEMINI_API_KEY;
-  assert.deepEqual(await (await post({ image: IMAGE })).json(), { code: 'key' });
+  assert.deepEqual(await (await post({ sheet: IMAGE })).json(), { code: 'key' });
   assert.equal(sent, undefined);
 });
 
 test('explains the limit, a wrong key and unexpected answers', async () => {
   const codeOf = async (reply) => {
     gemini(reply);
-    return (await (await post({ image: IMAGE })).json()).code;
+    return (await (await post({ sheet: IMAGE })).json()).code;
   };
   assert.equal(await codeOf(() => new Response('{}', { status: 429 })), 'limit');
   assert.equal(await codeOf(() => new Response('API key not valid', { status: 400 })), 'key');
