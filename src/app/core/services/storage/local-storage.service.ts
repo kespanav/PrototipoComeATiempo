@@ -30,6 +30,13 @@ export class LocalStorageService {
     }
   }
 
+  /** Runs when another tab changes the key, so open tabs do not overwrite each other. */
+  onExternalChange(key: string, callback: () => void): void {
+    globalThis.addEventListener('storage', (event) => {
+      if (event.key === null || event.key === PREFIX + key) callback();
+    });
+  }
+
   remove(key: string): void {
     localStorage.removeItem(PREFIX + key);
   }

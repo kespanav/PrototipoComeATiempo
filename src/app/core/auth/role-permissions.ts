@@ -1,28 +1,28 @@
 import { Permission, ROLES, Role } from '@core/models';
 
+const MEMBER_PERMISSIONS: readonly Permission[] = [
+  'household:use',
+  'food:create',
+  'food:edit',
+  'food:delete-own',
+  'reminder:manage',
+  'organization:use',
+  'family:view',
+  'settings:personal',
+];
+
 /** Single source of truth: what each role can do. */
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
-  administrador: [
-    'food:create',
-    'food:edit',
-    'food:delete-any',
-    'food:delete-own',
-    'reminder:manage',
-    'organization:use',
-    'family:view',
-    'family:manage',
-    'settings:personal',
-    'settings:reset',
-  ],
-  integrante: [
-    'food:create',
-    'food:edit',
-    'food:delete-own',
-    'reminder:manage',
-    'organization:use',
-    'family:view',
-    'settings:personal',
-  ],
+  administrador: ['users:manage', 'settings:personal', 'settings:reset'],
+  responsable: [...MEMBER_PERMISSIONS, 'food:delete-any', 'family:manage'],
+  integrante: MEMBER_PERMISSIONS,
+};
+
+/** First page of each role. */
+export const HOME_BY_ROLE: Record<Role, string> = {
+  administrador: '/usuarios',
+  responsable: '/inicio',
+  integrante: '/inicio',
 };
 
 export function roleHasPermission(role: Role, permission: Permission): boolean {

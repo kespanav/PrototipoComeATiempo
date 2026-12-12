@@ -19,9 +19,15 @@ export abstract class BaseLocalRepository<T extends { id: string }> implements R
 
   constructor() {
     this.state.set(this.load());
+    this.watchOtherTabs();
   }
 
   protected abstract seed(): T[];
+
+  /** Adapts data saved by an earlier version of the app. */
+  protected upgrade(items: T[]): T[] {
+    return items;
+  }
 
   getAll(): readonly T[] {
     return this.state();
@@ -68,10 +74,14 @@ export abstract class BaseLocalRepository<T extends { id: string }> implements R
     this.storage.write(this.storageKey, items);
   }
 
+  private watchOtherTabs(): void {
+    this.storage.onExternalChange(this.storageKey, () => this.state.set(this.load()));
+  }
+
   private load(): readonly T[] {
     // TODO(supabase): load rows from the household's table instead of localStorage.
     const stored = this.storage.read<T[]>(this.storageKey);
-    if (stored) return stored;
+    if (stored) return this.upgrade(stored);
     const seeded = this.seed();
     this.storage.write(this.storageKey, seeded);
     return seeded;

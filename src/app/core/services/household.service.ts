@@ -1,19 +1,41 @@
-import { Injectable, computed } from '@angular/core';
-import { AVATAR_COLORS, createMockHousehold } from '@core/data/mock-household';
-import { HouseholdMember, Role } from '@core/models';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { AVATAR_COLORS, DEFAULT_HOUSEHOLD_NAME, createMockHousehold } from '@core/data/mock-household';
+import { HOUSEHOLD_ROLES, HouseholdMember, HouseholdRole } from '@core/models';
 import { firstName } from '@core/utils/text.utils';
 import { BaseLocalRepository } from './storage/base-local-repository';
+import { LocalStorageService } from './storage/local-storage.service';
+
+const NAME_KEY = 'household-name';
 
 @Injectable({ providedIn: 'root' })
 export class HouseholdService extends BaseLocalRepository<HouseholdMember> {
+  private readonly preferences = inject(LocalStorageService);
+  private readonly householdName = signal(this.preferences.read<string>(NAME_KEY) ?? DEFAULT_HOUSEHOLD_NAME);
+
   protected override get storageKey(): string {
     return 'household';
   }
 
+  readonly name = this.householdName.asReadonly();
   readonly count = computed(() => this.items().length);
 
   protected override seed(): HouseholdMember[] {
     return createMockHousehold();
+  }
+
+  /** Before the accounts existed, the person in charge of the household was called "administrador". */
+  protected override upgrade(items: HouseholdMember[]): HouseholdMember[] {
+    return items.map((member) => (HOUSEHOLD_ROLES.includes(member.role) ? member : { ...member, role: 'responsable' }));
+  }
+
+  override reset(): void {
+    super.reset();
+    this.rename(DEFAULT_HOUSEHOLD_NAME);
+  }
+
+  rename(name: string): void {
+    this.householdName.set(name.trim());
+    this.preferences.write(NAME_KEY, name.trim());
   }
 
   nameOf(memberId: string): string {
@@ -24,12 +46,16 @@ export class HouseholdService extends BaseLocalRepository<HouseholdMember> {
     return firstName(this.nameOf(memberId));
   }
 
-  addMember(name: string, role: Role): HouseholdMember {
+  addMember(name: string, role: HouseholdRole): HouseholdMember {
     const avatarColor = AVATAR_COLORS[this.items().length % AVATAR_COLORS.length];
     return this.create({ name: name.trim(), role, avatarColor });
   }
 
-  changeRole(memberId: string, role: Role): void {
+  /** The household always keeps someone in charge. Returns false when the change would leave none. */
+  changeRole(memberId: string, role: HouseholdRole): boolean {
+    const inCharge = this.items().filter((member) => member.role === 'responsable');
+    if (role !== 'responsable' && inCharge.length === 1 && inCharge[0].id === memberId) return false;
     this.update(memberId, { role });
+    return true;
   }
 }

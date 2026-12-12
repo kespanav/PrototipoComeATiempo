@@ -1,31 +1,25 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { roleHasPermission } from '@core/auth/role-permissions';
-import { DEMO_USERS } from '@core/data/mock-household';
-import { Permission, Role } from '@core/models';
-import { LocalStorageService } from './storage/local-storage.service';
+import { Injectable, computed, inject } from '@angular/core';
+import { HOME_BY_ROLE, roleHasPermission } from '@core/auth/role-permissions';
+import { AccountProfile, Permission, Role } from '@core/models';
+import { AuthService } from './auth.service';
 
-const ROLE_KEY = 'role';
+const NOBODY: AccountProfile = { memberId: '', name: '', role: 'integrante', avatarColor: '' };
 
-/** Current role of the prototype and permission checks. */
+/** Who is using the app, their role and permission checks. */
 @Injectable({ providedIn: 'root' })
 export class RoleService {
-  private readonly storage = inject(LocalStorageService);
-  private readonly state = signal<Role>(this.storage.read<Role>(ROLE_KEY) ?? 'administrador');
+  private readonly auth = inject(AuthService);
 
-  readonly currentRole = this.state.asReadonly();
-  readonly demoUser = computed(() => DEMO_USERS[this.state()]);
-
-  setRole(role: Role): void {
-    this.state.set(role);
-    this.storage.write(ROLE_KEY, role);
-  }
+  readonly profile = computed(() => this.auth.profile() ?? NOBODY);
+  readonly currentRole = computed<Role>(() => this.profile().role);
+  readonly home = computed(() => HOME_BY_ROLE[this.currentRole()]);
 
   can(permission: Permission): boolean {
-    return roleHasPermission(this.state(), permission);
+    return this.auth.isLoggedIn() && roleHasPermission(this.currentRole(), permission);
   }
 
-  /** Members can only delete what they registered; the administrator can delete anything. */
+  /** Members can only delete what they registered; the person in charge can delete anything. */
   canDeleteFood(addedBy: string): boolean {
-    return this.can('food:delete-any') || (this.can('food:delete-own') && addedBy === this.demoUser().memberId);
+    return this.can('food:delete-any') || (this.can('food:delete-own') && addedBy === this.profile().memberId);
   }
 }

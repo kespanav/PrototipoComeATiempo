@@ -15,10 +15,10 @@ export class UiPreferencesService {
     this.storage.read<Record<string, UserPreferences>>(PREFS_KEY) ?? {},
   );
 
-  readonly current = computed<UserPreferences>(() => {
-    const user = this.role.demoUser();
-    return this.state()[user.memberId] ?? { simpleMode: false, displayName: user.name };
-  });
+  /** `displayName` is empty until the person chooses one; their own name is used meanwhile. */
+  readonly current = computed<UserPreferences>(
+    () => this.state()[this.role.profile().memberId] ?? { simpleMode: false, displayName: '' },
+  );
   readonly simpleMode = computed(() => this.current().simpleMode);
 
   constructor() {
@@ -29,8 +29,8 @@ export class UiPreferencesService {
     this.patch({ simpleMode });
   }
 
-  setDisplayName(displayName: string, memberId = this.role.demoUser().memberId): void {
-    this.patch({ displayName: displayName.trim() }, memberId);
+  setDisplayName(displayName: string): void {
+    this.patch({ displayName: displayName.trim() });
   }
 
   reset(): void {
@@ -38,9 +38,8 @@ export class UiPreferencesService {
     this.storage.remove(PREFS_KEY);
   }
 
-  private patch(changes: Partial<UserPreferences>, memberId = this.role.demoUser().memberId): void {
-    const base = this.state()[memberId] ?? this.current();
-    const next = { ...this.state(), [memberId]: { ...base, ...changes } };
+  private patch(changes: Partial<UserPreferences>): void {
+    const next = { ...this.state(), [this.role.profile().memberId]: { ...this.current(), ...changes } };
     this.state.set(next);
     this.storage.write(PREFS_KEY, next);
   }
