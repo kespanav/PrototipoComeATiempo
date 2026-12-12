@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -7,14 +7,25 @@ import { DATE_TYPES, FOOD_CATEGORIES, FOOD_UNITS, STORAGE_LOCATIONS } from '@cor
 import { FoodActionsService } from '@core/services/food-actions.service';
 import { FoodService } from '@core/services/food.service';
 import { ToastService } from '@core/services/toast.service';
+import { FoodKind, defaultsOfKind, kindOf, routeOfKind, toFoodKind } from '@core/utils/food-kind.utils';
 import { FormFieldErrorComponent, IconComponent, PageHeaderComponent, SafetyDisclaimerComponent } from '@shared/components';
+import { KindSwitchComponent } from '../../components/kind-switch/kind-switch.component';
 import { PhotoPickerComponent } from '../../components/photo-picker/photo-picker.component';
 import { buildFoodForm, patchFoodForm, toFoodDraft } from '../../utils/food-form.factory';
 
 /** Create (`/inventario/nuevo`) and edit (`/inventario/:id/editar`) a food. */
 @Component({
   selector: 'app-food-form',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, SafetyDisclaimerComponent, FormFieldErrorComponent, IconComponent, PhotoPickerComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    PageHeaderComponent,
+    SafetyDisclaimerComponent,
+    FormFieldErrorComponent,
+    IconComponent,
+    KindSwitchComponent,
+    PhotoPickerComponent,
+  ],
   templateUrl: './food-form.component.html',
   styleUrl: './food-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,13 +39,19 @@ export class FoodFormComponent implements OnInit {
 
   /** Route param (only when editing). */
   readonly id = input<string>();
+  /** Query param with the inventory the person was looking at. */
+  readonly tipo = input<FoodKind, unknown>('productos', { transform: toFoodKind });
 
   protected readonly form = buildFoodForm(inject(NonNullableFormBuilder));
   protected readonly isEdit = computed(() => !!this.id());
+  protected readonly kind = signal<FoodKind>('productos');
+  protected readonly prepared = computed(() => this.kind() === 'preparadas');
+  protected readonly listRoute = computed(() => routeOfKind(this.kind()));
+  /** Prepared meals do not ask for category nor type of date: both are known. */
   protected readonly options = {
-    categories: FOOD_CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value] })),
+    categories: FOOD_CATEGORIES.filter((value) => value !== 'preparados').map((value) => ({ value, label: CATEGORY_LABELS[value] })),
     units: FOOD_UNITS.map((value) => ({ value, label: UNIT_LABELS[value] })),
-    dateTypes: DATE_TYPES.map((value) => ({ value, label: DATE_TYPE_LABELS[value] })),
+    dateTypes: DATE_TYPES.filter((value) => value !== 'preparacion').map((value) => ({ value, label: DATE_TYPE_LABELS[value] })),
     locations: STORAGE_LOCATIONS.map((value) => ({ value, label: LOCATION_LABELS[value], icon: LOCATION_ICONS[value] })),
   };
 
@@ -53,11 +70,22 @@ export class FoodFormComponent implements OnInit {
       void this.router.navigateByUrl('/inventario');
       return;
     }
-    if (food) patchFoodForm(this.form, food);
+    if (food) {
+      patchFoodForm(this.form, food);
+      this.kind.set(kindOf(food));
+    } else {
+      this.setKind(this.tipo());
+    }
     const subscription = this.form.controls.date.valueChanges.subscribe(() =>
       this.form.controls.reviewDate.updateValueAndValidity(),
     );
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
+  }
+
+  protected setKind(kind: FoodKind): void {
+    if (this.isEdit() && kind === this.kind()) return;
+    this.kind.set(kind);
+    this.form.patchValue(defaultsOfKind(kind, this.form.controls.category.value));
   }
 
   protected setPhoto(dataUrl: string): void {

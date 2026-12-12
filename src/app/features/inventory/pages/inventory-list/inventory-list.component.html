@@ -1,7 +1,14 @@
 <div class="page">
-  <app-page-header title="Inventario" subtitle="Ordenado por fecha de revisión. Toca un alimento para ver su detalle.">
-    <a class="btn btn-primary" routerLink="/inventario/nuevo"><app-icon name="add" /> Agregar alimento</a>
+  <app-page-header
+    title="Inventario"
+    [subtitle]="prepared() ? 'Comidas que ya cocinaste y guardaste, por fecha de revisión.' : 'Productos que compraste, por fecha de revisión.'"
+  >
+    <a class="btn btn-primary" routerLink="/inventario/nuevo" [queryParams]="{ tipo: tipo() }">
+      <app-icon name="add" /> {{ prepared() ? 'Agregar comida' : 'Agregar producto' }}
+    </a>
   </app-page-header>
+
+  <app-kind-switch [kind]="tipo()" [counts]="kindCounts()" (kindChange)="goTo($event)" />
 
   <app-inventory-filters
     [location]="location()"
@@ -13,7 +20,12 @@
     (queryChange)="query.set($event)"
   />
 
-  <p class="result" aria-live="polite">{{ cards().length }} alimento(s)</p>
+  <p class="result" aria-live="polite">{{ cards().length }} {{ prepared() ? 'comida(s)' : 'producto(s)' }}</p>
+  @if (elsewhere() > 0) {
+    <button type="button" class="btn btn-secondary elsewhere" (click)="goTo(prepared() ? 'productos' : 'preparadas')">
+      Ver {{ elsewhere() }} resultado(s) en {{ prepared() ? 'Productos' : 'Comidas preparadas' }}
+    </button>
+  }
 
   @if (cards().length > 0) {
     <div class="grid">
@@ -30,9 +42,13 @@
     <app-empty-state icon="search_off" title="No hay resultados" message="Prueba con otro nombre o cambia los filtros.">
       <button type="button" class="btn btn-secondary" (click)="clearFilters()">Quitar filtros</button>
     </app-empty-state>
+  } @else if (prepared()) {
+    <app-empty-state icon="skillet" title="No tienes comidas guardadas" message="Registra lo que cocinaste y guardaste, o marca una receta como preparada.">
+      <a class="btn btn-primary" routerLink="/inventario/nuevo" [queryParams]="{ tipo: 'preparadas' }">Agregar comida</a>
+    </app-empty-state>
   } @else {
-    <app-empty-state title="Tu inventario está vacío" message="Registra lo que guardas para recordar revisarlo a tiempo.">
-      <a class="btn btn-primary" routerLink="/inventario/nuevo">Agregar mi primer alimento</a>
+    <app-empty-state title="No tienes productos registrados" message="Registra lo que guardas para recordar revisarlo a tiempo.">
+      <a class="btn btn-primary" routerLink="/inventario/nuevo">Agregar producto</a>
     </app-empty-state>
   }
 </div>

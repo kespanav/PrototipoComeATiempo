@@ -7,6 +7,12 @@ export const INVENTORY_ROUTES: Routes = [
     loadComponent: () => import('./pages/inventory-list/inventory-list.component').then((m) => m.InventoryListComponent),
   },
   {
+    path: 'preparadas',
+    title: 'Comidas preparadas',
+    data: { tipo: 'preparadas' },
+    loadComponent: () => import('./pages/inventory-list/inventory-list.component').then((m) => m.InventoryListComponent),
+  },
+  {
     path: 'nuevo',
     title: 'Agregar alimento',
     loadComponent: () => import('./pages/food-form/food-form.component').then((m) => m.FoodFormComponent),

@@ -1,5 +1,6 @@
-import { CATEGORY_EMOJI, LOCATION_ICONS, LOCATION_LABELS, UNIT_LABELS } from '@core/data/labels';
+import { CATEGORY_EMOJI, LOCATION_ICONS, LOCATION_LABELS } from '@core/data/labels';
 import { FoodEntry, ReviewStatus } from '@core/models';
+import { formatQuantity } from './quantity.utils';
 import { reviewHint } from './review-status.utils';
 import { firstName } from './text.utils';
 
@@ -37,7 +38,7 @@ export function toFoodView(entry: FoodEntry, now: Date, memberName: (id: string)
     locationLabel: LOCATION_LABELS[item.location],
     locationIcon: LOCATION_ICONS[item.location],
     hint: status === 'nuevo' ? `Registrado hoy por ${firstName(addedByName)}` : reviewHint(item.reviewDate, now),
-    quantityText: `${item.quantity} ${UNIT_LABELS[item.unit]}`,
+    quantityText: formatQuantity(item.quantity, item.unit),
     addedByName,
     addedBy: item.addedBy,
   };

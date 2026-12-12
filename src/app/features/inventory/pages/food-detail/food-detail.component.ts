@@ -8,6 +8,7 @@ import { HouseholdService } from '@core/services/household.service';
 import { ReminderService } from '@core/services/reminder.service';
 import { RoleService } from '@core/services/role.service';
 import { formatDateTime, formatLongDate } from '@core/utils/date.utils';
+import { kindOf, routeOfKind } from '@core/utils/food-kind.utils';
 import { toFoodView } from '@core/utils/food-view.utils';
 import { LabelPipe } from '@shared/pipes/label.pipe';
 import { RelativeDatePipe } from '@shared/pipes/relative-date.pipe';
@@ -65,6 +66,11 @@ export class FoodDetailComponent {
     const entry = this.entry();
     return entry ? LOCATION_TIP_CATEGORY[entry.item.location] : null;
   });
+  /** The inventory this food belongs to. */
+  protected readonly listRoute = computed(() => {
+    const entry = this.entry();
+    return entry ? routeOfKind(kindOf(entry.item)) : '/inventario';
+  });
   protected readonly now = this.clock.now;
 
   protected longDate(iso: string): string {
@@ -85,7 +91,8 @@ export class FoodDetailComponent {
 
   protected confirmDelete(): void {
     this.confirmOpen.set(false);
+    const route = this.listRoute();
     this.actions.delete(this.id());
-    void this.router.navigateByUrl('/inventario');
+    void this.router.navigateByUrl(route);
   }
 }

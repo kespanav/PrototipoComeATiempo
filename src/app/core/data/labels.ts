@@ -87,7 +87,8 @@ export const MEAL_TYPE_LABELS: Record<MealType, string> = {
 };
 
 export const ROLE_LABELS: Record<Role, string> = {
-  administrador: 'Administrador del hogar',
+  administrador: 'Administrador',
+  responsable: 'Responsable del hogar',
   integrante: 'Integrante',
 };
 

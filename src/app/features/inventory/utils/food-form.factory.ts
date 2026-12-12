@@ -21,7 +21,7 @@ export function buildFoodForm(fb: NonNullableFormBuilder, now = new Date()): Foo
   return fb.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(60), notBlank]],
     category: fb.control<FoodCategory>('preparados', Validators.required),
-    quantity: [1, [Validators.required, Validators.min(0.1), Validators.max(10000)]],
+    quantity: [1, [Validators.required, Validators.min(0.01), Validators.max(10000)]],
     unit: fb.control<FoodUnit>('porciones', Validators.required),
     dateType: fb.control<DateType>('compra', Validators.required),
     date: [toDateTimeInput(now), [Validators.required, notInFuture]],

@@ -1,7 +1,7 @@
 <div class="page">
   @if (entry(); as entry) {
     @let food = entry.item;
-    <app-page-header [title]="food.name" [subtitle]="view()?.hint" backLink="/inventario" backLabel="Volver al inventario">
+    <app-page-header [title]="food.name" [subtitle]="view()?.hint" [backLink]="listRoute()" backLabel="Volver al inventario">
       <a class="btn btn-secondary" [routerLink]="['/inventario', food.id, 'editar']"><app-icon name="edit" /> Editar</a>
       <button type="button" class="btn btn-primary" (click)="markReviewed()"><app-icon name="task_alt" /> Lo revisé</button>
     </app-page-header>

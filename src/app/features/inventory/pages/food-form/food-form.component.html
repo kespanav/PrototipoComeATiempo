@@ -2,17 +2,20 @@
   <app-page-header
     [title]="isEdit() ? 'Editar alimento' : 'Agregar alimento'"
     subtitle="Cuéntanos qué guardaste y cuándo quieres revisarlo."
-    [backLink]="isEdit() ? '/inventario/' + id() : '/inventario'"
+    [backLink]="isEdit() ? '/inventario/' + id() : listRoute()"
   />
   <app-safety-disclaimer />
+
+  <app-kind-switch label="¿Qué vas a guardar?" [kind]="kind()" (kindChange)="setKind($event)" />
 
   <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="form-grid">
       <div class="field span-2">
-        <label class="field-label" for="name">Nombre del alimento *</label>
-        <input id="name" class="input" formControlName="name" placeholder="Ej.: Sopa de verduras" autocomplete="off" enterkeyhint="next" aria-describedby="name-error" />
+        <label class="field-label" for="name">{{ prepared() ? 'Nombre de la comida' : 'Nombre del producto' }} *</label>
+        <input id="name" class="input" formControlName="name" [placeholder]="prepared() ? 'Ej.: Arroz con menestra' : 'Ej.: Leche'" autocomplete="off" enterkeyhint="next" aria-describedby="name-error" />
         <app-form-field-error [control]="form.controls.name" errorId="name-error" />
       </div>
+      @if (!prepared()) {
       <div class="field">
         <label class="field-label" for="category">Categoría *</label>
         <select id="category" class="input" formControlName="category">
@@ -21,10 +24,11 @@
           }
         </select>
       </div>
+      }
       <div class="field qty">
         <label class="field-label" for="quantity">Cantidad *</label>
         <div class="qty-row">
-          <input id="quantity" class="input" type="number" inputmode="decimal" min="0.1" step="any" formControlName="quantity" aria-describedby="quantity-error" />
+          <input id="quantity" class="input" type="number" inputmode="decimal" min="0.01" step="any" formControlName="quantity" aria-describedby="quantity-error" />
           <label class="visually-hidden" for="unit">Unidad</label>
           <select id="unit" class="input" formControlName="unit">
             @for (option of options.units; track option.value) {
@@ -34,6 +38,7 @@
         </div>
         <app-form-field-error [control]="form.controls.quantity" errorId="quantity-error" />
       </div>
+      @if (!prepared()) {
       <fieldset class="field span-2">
         <legend class="field-label">¿Qué fecha vas a registrar? *</legend>
         <div class="chip-row wrap">
@@ -44,8 +49,9 @@
           }
         </div>
       </fieldset>
+      }
       <div class="field">
-        <label class="field-label" for="date">Fecha y hora *</label>
+        <label class="field-label" for="date">{{ prepared() ? '¿Cuándo la preparaste?' : 'Fecha y hora' }} *</label>
         <input id="date" class="input" type="datetime-local" formControlName="date" aria-describedby="date-error" />
         <app-form-field-error [control]="form.controls.date" errorId="date-error" />
       </div>
@@ -84,7 +90,7 @@
       </label>
     </div>
     <div class="save-bar">
-      <a class="btn btn-ghost" [routerLink]="isEdit() ? ['/inventario', id()] : ['/inventario']">Cancelar</a>
+      <a class="btn btn-ghost" [routerLink]="isEdit() ? ['/inventario', id()] : listRoute()">Cancelar</a>
       <button type="submit" class="btn btn-primary"><app-icon name="save" /> Guardar</button>
     </div>
   </form>

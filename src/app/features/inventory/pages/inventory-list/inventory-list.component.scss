@@ -6,6 +6,10 @@
   font-size: var(--fs-sm);
 }
 
+.elsewhere {
+  align-self: flex-start;
+}
+
 .grid {
   display: grid;
   gap: var(--space-4);
