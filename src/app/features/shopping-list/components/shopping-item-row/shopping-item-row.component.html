@@ -1,6 +1,6 @@
 <div class="row" [class.bought]="item().bought">
   <label class="check main">
-    <input type="checkbox" [checked]="item().bought" (change)="toggled.emit(item().id)" />
+    <input type="checkbox" [checked]="item().bought" [disabled]="locked()" (change)="toggled.emit(item().id)" />
     <span class="text">
       <strong>{{ item().name }}</strong>
       @if (item().quantity) {
@@ -10,6 +10,9 @@
   </label>
   @if (item().alreadyInInventory && !item().bought) {
     <span class="home"><app-icon name="home" [size]="16" /> Ya tienes esto en casa</span>
+  }
+  @if (item().movedToInventory) {
+    <a class="home moved" [routerLink]="['/inventario', item().foodId]" [attr.aria-label]="'Ver ' + item().name + ' en el inventario'"><app-icon name="deployed_code" [size]="16" /> En tu inventario</a>
   }
   <button type="button" class="btn btn-ghost remove" (click)="removed.emit(item().id)" [attr.aria-label]="'Quitar ' + item().name + ' de la lista'">
     <app-icon name="close" [size]="20" />

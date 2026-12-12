@@ -1,6 +1,7 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { createMockShopping } from '@core/data/mock-organization';
-import { ShoppingItem, ShoppingItemView } from '@core/models';
+import { Product, ShoppingItem, ShoppingItemView } from '@core/models';
+import { isProduct } from '@core/utils/product.utils';
 import { BaseLocalRepository } from './storage/base-local-repository';
 import { FoodService } from './food.service';
 
@@ -12,12 +13,16 @@ export class ShoppingListService extends BaseLocalRepository<ShoppingItem> {
     return 'shopping';
   }
 
-  /** Items with the computed "already at home" flag; pending first. */
+  /** Items compared with the inventory; pending first. */
   readonly views = computed<ShoppingItemView[]>(() => {
     this.foods.items();
     return [...this.items()]
       .sort((a, b) => Number(a.bought) - Number(b.bought) || b.createdAt.localeCompare(a.createdAt))
-      .map((item) => ({ ...item, alreadyInInventory: this.foods.hasFoodLike(item.name) }));
+      .map((item) => ({
+        ...item,
+        alreadyInInventory: this.foods.hasFoodLike(item.name),
+        movedToInventory: item.foodId !== undefined && this.foods.getById(item.foodId) !== undefined,
+      }));
   });
 
   readonly boughtCount = computed(() => this.items().filter((item) => item.bought).length);
@@ -30,9 +35,9 @@ export class ShoppingListService extends BaseLocalRepository<ShoppingItem> {
     return this.create({ name: name.trim(), quantity: quantity?.trim() || undefined, bought: false, createdAt: new Date().toISOString() });
   }
 
-  toggleBought(id: string): void {
-    const item = this.getById(id);
-    if (item) this.update(id, { bought: !item.bought });
+  /** The product is already waiting to be bought. */
+  hasPending(product: Product): boolean {
+    return this.items().some((item) => !item.bought && isProduct(item.name, product));
   }
 
   clearBought(): void {

@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ShoppingItem } from '@core/models';
+import { PurchaseService } from '@core/services/purchase.service';
 import { ShoppingListService } from '@core/services/shopping-list.service';
 import { ToastService } from '@core/services/toast.service';
 import { EmptyStateComponent, IconComponent, PageHeaderComponent } from '@shared/components';
@@ -14,6 +16,7 @@ import { ShoppingItemRowComponent } from '../../components/shopping-item-row/sho
 })
 export class ShoppingListComponent {
   private readonly shopping = inject(ShoppingListService);
+  private readonly purchases = inject(PurchaseService);
   private readonly toast = inject(ToastService);
 
   protected readonly pending = computed(() => this.shopping.views().filter((item) => !item.bought));
@@ -26,7 +29,11 @@ export class ShoppingListComponent {
   }
 
   protected toggle(id: string): void {
-    this.shopping.toggleBought(id);
+    this.purchases.toggleBought(id);
+  }
+
+  protected isLocked(item: ShoppingItem): boolean {
+    return item.bought && !this.purchases.canUndo(item);
   }
 
   protected remove(id: string): void {
@@ -36,6 +43,6 @@ export class ShoppingListComponent {
   protected clearBought(): void {
     const count = this.shopping.boughtCount();
     this.shopping.clearBought();
-    this.toast.success(`Quitamos ${count} producto(s) comprados.`);
+    this.toast.success(`Limpiamos ${count} producto(s) de la lista. Los alimentos siguen en tu inventario.`);
   }
 }

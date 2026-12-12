@@ -1,5 +1,5 @@
 <div class="page">
-  <app-page-header title="Lista de compras" subtitle="Antes de comprar, revisa si ya lo tienes en casa.">
+  <app-page-header title="Lista de compras" subtitle="Marca lo que compraste y los alimentos pasan solos a tu inventario.">
     @if (bought().length > 0) {
       <button type="button" class="btn btn-secondary" (click)="clearBought()"><app-icon name="cleaning_services" /> Limpiar comprados</button>
     }
@@ -23,7 +23,7 @@
         <section class="card">
           <h2>Comprados <span class="count">{{ bought().length }}</span></h2>
           @for (item of bought(); track item.id) {
-            <app-shopping-item-row [item]="item" (toggled)="toggle($event)" (removed)="remove($event)" />
+            <app-shopping-item-row [item]="item" [locked]="isLocked(item)" (toggled)="toggle($event)" (removed)="remove($event)" />
           }
         </section>
       }

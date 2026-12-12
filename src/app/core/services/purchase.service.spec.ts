@@ -1,0 +1,60 @@
+import { TestBed } from '@angular/core/testing';
+import { DEMO_PASSWORD } from '@core/data/mock-accounts';
+import { PRODUCT_BY_ID } from '@core/data/products';
+import { AuthService } from './auth.service';
+import { FoodService } from './food.service';
+import { PurchaseService } from './purchase.service';
+import { ReminderService } from './reminder.service';
+import { ShoppingListService } from './shopping-list.service';
+
+describe('PurchaseService', () => {
+  let purchases: PurchaseService;
+  let shopping: ShoppingListService;
+  let foods: FoodService;
+
+  beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    await TestBed.inject(AuthService).login('maria', DEMO_PASSWORD);
+    purchases = TestBed.inject(PurchaseService);
+    shopping = TestBed.inject(ShoppingListService);
+    foods = TestBed.inject(FoodService);
+  });
+
+  it('moves a bought food to the inventory with its reminder, and takes it out when unchecked', () => {
+    const before = foods.items().length;
+    purchases.toggleBought('s-tomates');
+    const foodId = shopping.getById('s-tomates')?.foodId ?? '';
+    expect(foods.getById(foodId)).toMatchObject({ name: 'Tomates', quantity: 1, unit: 'kg' });
+    expect(TestBed.inject(ReminderService).forFood(foodId).length).toBe(1);
+
+    purchases.toggleBought('s-tomates');
+    expect(foods.items().length).toBe(before);
+    expect(TestBed.inject(ReminderService).forFood(foodId).length).toBe(0);
+    expect(shopping.getById('s-tomates')?.bought).toBe(false);
+  });
+
+  it('keeps the food in the inventory when the bought items are cleared', () => {
+    purchases.toggleBought('s-huevos');
+    const foodId = shopping.getById('s-huevos')?.foodId ?? '';
+    shopping.clearBought();
+    expect(foods.getById(foodId)?.quantity).toBe(12);
+  });
+
+  it('does not add an ingredient twice', () => {
+    const missing = (['leche', 'brocoli'] as const).map((id) => ({
+      product: PRODUCT_BY_ID[id], amount: '1', state: 'missing' as const, useSoon: false,
+    }));
+    const before = shopping.items().length;
+    purchases.addMissing(missing);
+    purchases.addMissing(missing);
+    expect(shopping.items().length).toBe(before + 1);
+  });
+
+  it('does not let a member undo a purchase registered by someone else', async () => {
+    purchases.toggleBought('s-tomates');
+    await TestBed.inject(AuthService).login('luis', DEMO_PASSWORD);
+    purchases.toggleBought('s-tomates');
+    expect(shopping.getById('s-tomates')?.bought).toBe(true);
+  });
+});
