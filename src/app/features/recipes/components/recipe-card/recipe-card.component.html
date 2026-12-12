@@ -1,0 +1,26 @@
+<article class="recipe-card">
+  <div class="head">
+    <span class="food-thumb" aria-hidden="true">{{ match().recipe.emoji }}</span>
+    <div class="titles">
+      <h2><a [routerLink]="['/recetas', match().recipe.id]">{{ match().recipe.title }}</a></h2>
+      <p class="meta">
+        <app-icon name="schedule" [size]="16" /> {{ match().recipe.minutes }} min
+        <app-icon name="group" [size]="16" /> {{ match().recipe.servings }} porciones
+      </p>
+    </div>
+  </div>
+  <p class="summary">{{ match().recipe.summary }}</p>
+  <div class="facts">
+    @if (useSoon()) {
+      <p class="fact soon"><app-icon name="schedule" [size]="18" /> <span>Usa pronto: {{ useSoon() }}</span></p>
+    }
+    @if (reviewFirst()) {
+      <p class="fact soon"><app-icon name="visibility" [size]="18" /> <span>Incluye un alimento por revisar</span></p>
+    }
+    @if (missing()) {
+      <p class="fact"><app-icon name="shopping_cart" [size]="18" /> <span>Te hace falta: {{ missing() }}</span></p>
+    } @else {
+      <p class="fact complete"><app-icon name="check_circle" [size]="18" /> <span>Tienes los ingredientes en casa</span></p>
+    }
+  </div>
+</article>

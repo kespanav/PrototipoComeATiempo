@@ -4,6 +4,7 @@ import { CurrentUserService } from '@core/services/current-user.service';
 import { FoodActionsService } from '@core/services/food-actions.service';
 import { FoodService } from '@core/services/food.service';
 import { HouseholdService } from '@core/services/household.service';
+import { RecipeService } from '@core/services/recipe.service';
 import { ReminderService } from '@core/services/reminder.service';
 import { TipService } from '@core/services/tip.service';
 import { UiPreferencesService } from '@core/services/ui-preferences.service';
@@ -12,6 +13,7 @@ import { byAttention, toFoodView } from '@core/utils/food-view.utils';
 import { IconComponent, SafetyDisclaimerComponent, StatCardComponent } from '@shared/components';
 import { LocationSummaryComponent } from '../../components/location-summary/location-summary.component';
 import { QuickActionsComponent } from '../../components/quick-actions/quick-actions.component';
+import { RecipeHighlightComponent } from '../../components/recipe-highlight/recipe-highlight.component';
 import { TipOfTheDayComponent } from '../../components/tip-of-the-day/tip-of-the-day.component';
 import { UpcomingReviewsComponent } from '../../components/upcoming-reviews/upcoming-reviews.component';
 
@@ -22,6 +24,7 @@ import { UpcomingReviewsComponent } from '../../components/upcoming-reviews/upco
     SafetyDisclaimerComponent,
     StatCardComponent,
     QuickActionsComponent,
+    RecipeHighlightComponent,
     UpcomingReviewsComponent,
     TipOfTheDayComponent,
     LocationSummaryComponent,
@@ -39,6 +42,7 @@ export class DashboardComponent {
   protected readonly user = inject(CurrentUserService).user;
   protected readonly remindersDue = inject(ReminderService).dueCount;
   protected readonly tip = inject(TipService).tipOfTheDay;
+  protected readonly recipe = inject(RecipeService).highlight;
 
   protected readonly stats = this.foods.stats;
   protected readonly locationTotals = this.foods.locationTotals;

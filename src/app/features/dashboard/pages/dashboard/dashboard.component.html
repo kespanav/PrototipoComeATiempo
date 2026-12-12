@@ -18,6 +18,10 @@
 
   <app-quick-actions [remindersDue]="remindersDue()" />
 
+  @if (recipe(); as match) {
+    <app-recipe-highlight [match]="match" />
+  }
+
   <div class="panels">
     <app-upcoming-reviews class="upcoming" [foods]="upcoming()" (reviewed)="markReviewed($event)" />
     <app-tip-of-the-day class="tip" [tip]="tip()" />

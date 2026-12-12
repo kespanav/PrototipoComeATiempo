@@ -1,0 +1,28 @@
+<div class="row" [class]="'row ' + ingredient().state">
+  <span class="food-thumb" aria-hidden="true">{{ emoji() }}</span>
+  <div class="text">
+    <p><strong>{{ ingredient().product.name }}</strong> · {{ ingredient().amount }}</p>
+    @switch (ingredient().state) {
+      @case ('missing') {
+        <p class="hint">{{ onShoppingList() ? 'Te hace falta, pero ya está en tu lista.' : 'Te hace falta. Puedes agregarlo a tu lista de compras.' }}</p>
+      }
+      @case ('review-first') {
+        <p class="hint">{{ atHome() }} Revisa sus condiciones antes de usarlo; si tienes dudas, no lo consumas.</p>
+      }
+      @default {
+        <p class="hint">{{ atHome() }}</p>
+      }
+    }
+  </div>
+  @if (ingredient().state === 'available') {
+    <app-icon class="state" name="check_circle" />
+  } @else if (ingredient().state === 'review-first') {
+    <a class="btn btn-secondary" [routerLink]="['/inventario', ingredient().food?.id]">Revisar</a>
+  } @else if (onShoppingList()) {
+    <a class="btn btn-ghost" routerLink="/compras"><app-icon name="shopping_cart" [size]="18" /> Ya está en tu lista</a>
+  } @else {
+    <button type="button" class="btn btn-secondary" (click)="added.emit()" [attr.aria-label]="'Agregar ' + ingredient().product.name + ' a la lista de compras'">
+      <app-icon name="add_shopping_cart" [size]="18" /> Agregar a compras
+    </button>
+  }
+</div>

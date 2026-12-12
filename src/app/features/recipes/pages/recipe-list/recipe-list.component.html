@@ -1,0 +1,58 @@
+<div class="page">
+  <app-page-header title="Recetas" subtitle="Ideas para usar primero lo que tienes en casa." />
+
+  <div class="top">
+    <section class="card" aria-labelledby="soon-title">
+      <h2 id="soon-title"><app-icon name="schedule" /> Para usar pronto</h2>
+      @if (foods().length > 0) {
+        <p class="muted">Su fecha de revisión es en 5 días o menos. Toca uno para ver qué puedes preparar.</p>
+        <div class="foods">
+          @for (food of foods(); track food.id) {
+            <button type="button" class="chip food" [attr.aria-pressed]="foodId() === food.id" (click)="toggleFood(food.id)">
+              <span aria-hidden="true">{{ food.emoji }}</span>
+              <span class="food-text"><strong>{{ food.name }}</strong><small>{{ food.hint }}</small></span>
+            </button>
+          }
+        </div>
+      } @else {
+        <p class="muted">No tienes alimentos con la fecha de revisión cerca.</p>
+      }
+    </section>
+
+    <section class="card health" aria-labelledby="health-title">
+      <h2 id="health-title"><app-icon name="health_and_safety" /> Recetas según tu salud</h2>
+      @if (conditions().length > 0) {
+        <p class="muted">Mostramos recetas que toman en cuenta recomendaciones generales para:</p>
+        <ul class="conditions">
+          @for (condition of conditions(); track condition.id) {
+            <li>{{ condition.name }}</li>
+          }
+        </ul>
+        <p class="muted">No reemplazan la indicación de tu médico o nutricionista.</p>
+        <a class="btn btn-secondary" routerLink="/recetas/mi-salud">Cambiar</a>
+      } @else {
+        <p class="muted">¿Tienes presión alta, diabetes u otra condición? Indícala y ajustamos las recetas.</p>
+        <a class="btn btn-primary" routerLink="/recetas/mi-salud">Indicar mi condición</a>
+      }
+    </section>
+  </div>
+
+  <div class="chip-row" role="group" aria-label="Filtrar recetas">
+    @for (option of filters; track option.id) {
+      <button type="button" class="chip" [attr.aria-pressed]="filter() === option.id" (click)="filter.set(option.id)">{{ option.label }}</button>
+    }
+  </div>
+
+  <div class="grid-auto">
+    @for (match of matches(); track match.recipe.id) {
+      <app-recipe-card [match]="match" />
+    }
+  </div>
+  @if (matches().length === 0) {
+    <app-empty-state icon="restaurant_menu" title="No tenemos una receta así todavía" message="Prueba con otro alimento o mira todas las recetas.">
+      <button type="button" class="btn btn-primary" (click)="showAll()">Ver todas las recetas</button>
+    </app-empty-state>
+  }
+
+  <app-safety-disclaimer />
+</div>

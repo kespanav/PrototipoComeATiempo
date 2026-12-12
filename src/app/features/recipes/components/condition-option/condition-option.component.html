@@ -1,0 +1,12 @@
+<article class="option" [class.selected]="selected()">
+  <label class="check">
+    <input type="checkbox" [checked]="selected()" (change)="toggled.emit()" />
+    <app-icon [name]="condition().icon" />
+    <strong>{{ condition().name }}</strong>
+  </label>
+  <p>{{ condition().guidance }}</p>
+  <a class="link source" [href]="condition().sourceUrl" target="_blank" rel="noopener noreferrer">
+    Fuente: {{ condition().sourceName }}
+    <span class="visually-hidden">(se abre en otra pestaña)</span>
+  </a>
+</article>

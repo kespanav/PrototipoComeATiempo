@@ -1,0 +1,72 @@
+<div class="page">
+  @if (match(); as match) {
+    <app-page-header [title]="match.recipe.emoji + ' ' + match.recipe.title" [subtitle]="match.recipe.summary" backLink="/recetas" backLabel="Volver a recetas" />
+
+    <p class="meta">
+      <span><app-icon name="schedule" [size]="20" /> {{ match.recipe.minutes }} minutos</span>
+      <span><app-icon name="group" [size]="20" /> {{ match.recipe.servings }} porciones</span>
+    </p>
+
+    @if (reason()) {
+      <p class="note-accent row"><app-icon name="schedule" /> <span>Te la sugerimos para usar pronto: <strong>{{ reason() }}</strong>.</span></p>
+    }
+    @if (notConsidered()) {
+      <p class="note-accent row"><app-icon name="info" /> <span>Esta receta no toma en cuenta: <strong>{{ notConsidered() }}</strong>. <a class="link" routerLink="/recetas">Ver mis recetas</a></span></p>
+    }
+
+    <div class="columns">
+      <section class="card">
+        <h2>Ingredientes</h2>
+        @for (row of rows(); track row.ingredient.product.id) {
+          <app-ingredient-row [ingredient]="row.ingredient" [now]="now()" [onShoppingList]="row.onList" (added)="addToList([row.ingredient])" />
+        }
+        @if (toBuy().length > 1) {
+          <button type="button" class="btn btn-primary btn-block" (click)="addToList(toBuy())">
+            <app-icon name="add_shopping_cart" /> Agregar lo que falta ({{ toBuy().length }})
+          </button>
+        }
+        <h3>Básicos de cocina</h3>
+        <p class="muted">{{ match.recipe.basics.join(' · ') }}</p>
+        <p class="muted small">Comparamos por nombre, no por cantidad. Comprueba que te alcance.</p>
+      </section>
+
+      <section class="card">
+        <h2>Preparación</h2>
+        <ol class="steps">
+          @for (step of match.recipe.steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+        @if (match.recipe.tip) {
+          <p class="tip"><app-icon name="lightbulb" [size]="20" /> {{ match.recipe.tip }}</p>
+        }
+        <app-prepare-panel [preparedAt]="lastPrepared()?.preparedAt" [canUndo]="canUndo()" (prepared)="openPrepare()" (undone)="undo()" />
+      </section>
+    </div>
+
+    @if (considered().length > 0) {
+      <section class="card">
+        <h2>Lo que tomamos en cuenta para ti</h2>
+        @for (condition of considered(); track condition.id) {
+          <div class="condition">
+            <strong>{{ condition.name }}</strong>
+            <p class="muted">{{ condition.guidance }}</p>
+            <a class="link source" [href]="condition.sourceUrl" target="_blank" rel="noopener noreferrer">Fuente: {{ condition.sourceName }} <span class="visually-hidden">(se abre en otra pestaña)</span></a>
+          </div>
+        }
+        <p class="muted">Es información general. No reemplaza la indicación de tu médico o nutricionista.</p>
+      </section>
+    }
+    <app-safety-disclaimer />
+  } @else {
+    <app-empty-state icon="restaurant_menu" title="No encontramos esta receta">
+      <a class="btn btn-primary" routerLink="/recetas">Ver recetas</a>
+    </app-empty-state>
+  }
+</div>
+
+<app-modal-sheet [open]="plan() !== null" title="¿Ya preparaste esta receta?" (closed)="plan.set(null)">
+  @if (plan(); as lines) {
+    <app-prepare-form [lines]="lines" [missing]="missingNames()" (confirmed)="prepare($event)" (cancelled)="plan.set(null)" />
+  }
+</app-modal-sheet>

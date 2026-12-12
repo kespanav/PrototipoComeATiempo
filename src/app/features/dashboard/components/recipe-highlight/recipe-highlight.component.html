@@ -1,0 +1,9 @@
+<a class="highlight" [routerLink]="['/recetas', match().recipe.id]">
+  <span class="food-thumb" aria-hidden="true">{{ match().recipe.emoji }}</span>
+  <span class="text">
+    <small class="eyebrow">Para usar pronto</small>
+    <strong>Puedes preparar {{ match().recipe.title.toLowerCase() }}</strong>
+    <small>Usa {{ foods() }}: su fecha de revisión está cerca.</small>
+  </span>
+  <app-icon name="chevron_right" />
+</a>

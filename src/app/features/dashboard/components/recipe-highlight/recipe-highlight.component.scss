@@ -1,0 +1,29 @@
+@use 'mixins' as mq;
+
+.highlight {
+  @include mq.card;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.food-thumb {
+  --thumb: 56px;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  small:not(.eyebrow) {
+    color: var(--color-text-secondary);
+    font-size: var(--fs-sm);
+  }
+}

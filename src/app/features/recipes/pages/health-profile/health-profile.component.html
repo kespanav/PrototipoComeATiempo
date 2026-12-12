@@ -1,0 +1,27 @@
+<div class="page">
+  <app-page-header title="Mi salud" [subtitle]="user().firstName + ', marca lo que un profesional de salud ya te haya dicho que tienes.'" backLink="/recetas" backLabel="Volver a recetas" />
+
+  <div class="note-accent row">
+    <app-icon name="info" />
+    <p>
+      COME A TIEMPO no diagnostica ni indica tratamientos. Las recetas siguen recomendaciones generales y
+      <strong>no reemplazan a tu médico o nutricionista</strong>, sobre todo si tomas medicinas, estás embarazada o tienes varias condiciones.
+      No consideramos alergias: revisa siempre los ingredientes.
+    </p>
+  </div>
+
+  <div class="grid-auto">
+    @for (condition of options; track condition.id) {
+      <app-condition-option [condition]="condition" [selected]="health.conditionIds().includes(condition.id)" (toggled)="health.toggle(condition.id)" />
+    }
+  </div>
+
+  <p class="privacy"><app-icon name="lock" [size]="20" /> Solo tú ves esta información en tu perfil. Se guarda en este navegador y puedes quitarla cuando quieras.</p>
+
+  <div class="form-actions">
+    @if (health.conditionIds().length > 0) {
+      <button type="button" class="btn btn-ghost" (click)="health.clear()">Quitar todas</button>
+    }
+    <a class="btn btn-primary" routerLink="/recetas">Ver mis recetas ({{ recipeCount() }})</a>
+  </div>
+</div>

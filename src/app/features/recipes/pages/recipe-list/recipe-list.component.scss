@@ -1,0 +1,80 @@
+@use 'mixins' as mq;
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include mq.xl {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.foods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.food {
+  max-width: 100%;
+  min-height: 52px;
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.food-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+
+  strong {
+    color: var(--color-text);
+    @include mq.truncate;
+  }
+
+  small {
+    font-weight: 400;
+  }
+}
+
+.conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  li {
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+.health .btn {
+  margin-top: auto;
+}
