@@ -1,11 +1,7 @@
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ShoppingDraft } from '@core/models';
 import { FormFieldErrorComponent, IconComponent } from '@shared/components';
-
-export interface NewShoppingItem {
-  name: string;
-  quantity: string;
-}
 
 @Component({
   selector: 'app-add-item-form',
@@ -15,7 +11,7 @@ export interface NewShoppingItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddItemFormComponent {
-  readonly added = output<NewShoppingItem>();
+  readonly added = output<ShoppingDraft>();
 
   protected readonly form = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(60)] }),

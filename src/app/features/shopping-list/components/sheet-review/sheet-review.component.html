@@ -1,0 +1,23 @@
+<form class="review" (submit)="submit($event)" novalidate>
+  <p class="muted">Esto es lo que leímos. Puede haber errores: corrige los nombres y las cantidades, o quita lo que no quieras.</p>
+  <ul>
+    @for (row of rows(); track row.id) {
+      <li>
+        <input class="input name" maxlength="60" autocomplete="off" aria-label="Producto" [value]="row.name" [attr.aria-invalid]="row.empty" (input)="change(row.id, 'name', $event)" />
+        <input class="input qty" maxlength="30" autocomplete="off" placeholder="Cantidad" [attr.aria-label]="'Cantidad de ' + row.name" [value]="row.quantity" (input)="change(row.id, 'quantity', $event)" />
+        <button type="button" class="icon-btn" [attr.aria-label]="'Quitar ' + row.name" (click)="remove(row.id)"><app-icon name="close" [size]="20" /></button>
+        @if (row.empty) {
+          <p class="hint error">Escribe el nombre o quita la fila.</p>
+        } @else if (row.onList) {
+          <p class="hint">Ya está en Por comprar. Quítalo si no quieres repetirlo.</p>
+        }
+      </li>
+    } @empty {
+      <li class="muted">Quitaste todos los productos.</li>
+    }
+  </ul>
+  <div class="form-actions">
+    <button type="button" class="btn btn-ghost" (click)="retried.emit()">Subir otra foto</button>
+    <button type="submit" class="btn btn-primary" [disabled]="!valid()">Agregar {{ rows().length }} a la lista</button>
+  </div>
+</form>

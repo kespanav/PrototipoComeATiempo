@@ -1,0 +1,54 @@
+// Tests of the Vercel function with a fake Gemini: npm run test:api
+import assert from 'node:assert/strict';
+import { beforeEach, test } from 'node:test';
+import { POST } from '../api/read-list.mjs';
+
+const IMAGE = 'data:image/jpeg;base64,AAAA';
+const post = (body, headers = {}) =>
+  POST(new Request('https://app.test/api/read-list', { method: 'POST', headers, body: JSON.stringify(body) }));
+const answer = (text) => Response.json({ status: 'completed', steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text }] }] });
+
+let sent;
+const gemini = (reply) => {
+  globalThis.fetch = async (url, options) => {
+    sent = { url, options, body: JSON.parse(options.body) };
+    return reply();
+  };
+};
+
+beforeEach(() => {
+  sent = undefined;
+  process.env.GEMINI_API_KEY = 'fake-key';
+  console.error = () => {};
+});
+
+test('returns the products that were read, without empty ones', async () => {
+  gemini(() => answer(JSON.stringify({ items: [{ name: ' Huevos ', quantity: '12 unidades' }, { name: ' ', quantity: '1' }, { name: 'Pan', quantity: '' }] })));
+  const response = await post({ image: IMAGE }, { 'sec-fetch-site': 'same-origin' });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { items: [{ name: 'Huevos', quantity: '12 unidades' }, { name: 'Pan', quantity: '' }] });
+  assert.equal(sent.options.headers['x-goog-api-key'], 'fake-key');
+  assert.equal(sent.body.store, false);
+  assert.deepEqual(sent.body.input[1], { type: 'image', data: 'AAAA', mime_type: 'image/jpeg' });
+});
+
+test('does not call Gemini without key, with a bad image or from another site', async () => {
+  gemini(() => answer('{}'));
+  assert.equal((await post({ image: 'hola' })).status, 400);
+  assert.equal((await post({ image: 'data:text/html;base64,AAAA' })).status, 400);
+  assert.equal((await post({ image: IMAGE }, { 'sec-fetch-site': 'cross-site' })).status, 403);
+  delete process.env.GEMINI_API_KEY;
+  assert.deepEqual(await (await post({ image: IMAGE })).json(), { code: 'key' });
+  assert.equal(sent, undefined);
+});
+
+test('explains the limit, a wrong key and unexpected answers', async () => {
+  const codeOf = async (reply) => {
+    gemini(reply);
+    return (await (await post({ image: IMAGE })).json()).code;
+  };
+  assert.equal(await codeOf(() => new Response('{}', { status: 429 })), 'limit');
+  assert.equal(await codeOf(() => new Response('API key not valid', { status: 400 })), 'key');
+  assert.equal(await codeOf(() => new Response('', { status: 500 })), 'service');
+  assert.equal(await codeOf(() => answer('no es json')), 'service');
+});

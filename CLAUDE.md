@@ -1,6 +1,6 @@
 # COME A TIEMPO — reglas del proyecto
 
-Prototipo **solo frontend** (Angular 21, standalone, signals, zoneless) de una aplicación web
+Prototipo **solo frontend**, salvo la lectura de hojas (Angular 21, standalone, signals, zoneless) de una aplicación web
 responsiva (celular, tablet y PC) para registrar alimentos del hogar, recordar **revisarlos** y
 consultar una guía educativa de conservación. Los datos viven en `localStorage` con datos semilla.
 
@@ -77,6 +77,11 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
 - **Dos inventarios:** productos comprados (`/inventario`) y comidas preparadas (`/inventario/preparadas`).
   El tipo se **calcula** con `kindOf()` (`core/utils/food-kind.utils.ts`), no se guarda. Al marcar una
   receta como preparada se puede guardar una parte, que entra en comidas preparadas.
+- **Subir hoja** (Compras): única parte con servidor. La foto va a la función de Vercel
+  `api/read-list.mjs`, que consulta a Gemini; `ListReaderService` la llama. La clave vive solo en la
+  variable `GEMINI_API_KEY` de Vercel: nunca en el código ni en el navegador. Lo leído siempre se
+  corrige y confirma antes de agregarlo, y la pantalla avisa que la foto sale del dispositivo.
+  Probar la función con `npm run test:api` (Gemini simulado).
 - Comparar nombres de alimentos: `core/utils/product.utils.ts` con el catálogo `core/data/products.ts`.
 - Sin `any`, sin `console.log`, sin librerías de UI ni de gráficos. Íconos: Material Symbols Rounded.
 - Nada duplicado: lo que se repite va a `shared/` o `core/` (o a `src/styles/_utilities.scss`).

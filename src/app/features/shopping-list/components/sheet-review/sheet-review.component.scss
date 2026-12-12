@@ -1,0 +1,39 @@
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+li:not(.muted) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.input {
+  min-width: 0;
+  min-height: var(--touch);
+}
+
+.hint {
+  grid-column: 1 / -1;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+
+  &.error {
+    color: var(--status-pending-text);
+    font-weight: 600;
+  }
+}

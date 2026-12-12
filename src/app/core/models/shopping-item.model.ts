@@ -8,6 +8,12 @@ export interface ShoppingItem {
   createdAt: string;
 }
 
+/** Product to add to the list, typed or read from a photo. */
+export interface ShoppingDraft {
+  name: string;
+  quantity: string;
+}
+
 /** Shopping item compared with the inventory. */
 export interface ShoppingItemView extends ShoppingItem {
   alreadyInInventory: boolean;

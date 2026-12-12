@@ -1,5 +1,6 @@
 <div class="page">
   <app-page-header title="Lista de compras" subtitle="Marca lo que compraste y los alimentos pasan solos a tu inventario.">
+    <button type="button" class="btn btn-secondary" (click)="showSheet(true)"><app-icon name="document_scanner" /> Subir hoja</button>
     @if (bought().length > 0) {
       <button type="button" class="btn btn-secondary" (click)="clearBought()"><app-icon name="cleaning_services" /> Limpiar comprados</button>
     }
@@ -30,3 +31,11 @@
     </div>
   }
 </div>
+
+<app-modal-sheet [open]="sheetOpen()" title="Subir hoja" (closed)="showSheet(false)">
+  @if (readItems(); as items) {
+    <app-sheet-review [items]="items" [pending]="pendingNames()" (confirmed)="addFromSheet($event)" (retried)="showSheet(true)" />
+  } @else {
+    <app-sheet-upload [reading]="reading()" [error]="sheetError()" (chosen)="readSheet($event)" />
+  }
+</app-modal-sheet>

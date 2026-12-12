@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://prototipo-come-a-tiempo.vercel.app",
+    "changeOrigin": true,
+    "secure": true
+  }
+}

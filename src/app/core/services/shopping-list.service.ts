@@ -1,6 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { createMockShopping } from '@core/data/mock-organization';
-import { Product, ShoppingItem, ShoppingItemView } from '@core/models';
+import { Product, ShoppingDraft, ShoppingItem, ShoppingItemView } from '@core/models';
 import { isProduct } from '@core/utils/product.utils';
 import { BaseLocalRepository } from './storage/base-local-repository';
 import { FoodService } from './food.service';
@@ -33,6 +33,15 @@ export class ShoppingListService extends BaseLocalRepository<ShoppingItem> {
 
   add(name: string, quantity?: string): ShoppingItem {
     return this.create({ name: name.trim(), quantity: quantity?.trim() || undefined, bought: false, createdAt: new Date().toISOString() });
+  }
+
+  /** Adds several at once; they stay in the given order (the list shows the newest first). */
+  addAll(drafts: readonly ShoppingDraft[]): void {
+    const now = Date.now();
+    drafts.forEach((draft, index) => {
+      const { id } = this.add(draft.name, draft.quantity);
+      this.update(id, { createdAt: new Date(now + drafts.length - index).toISOString() });
+    });
   }
 
   /** The product is already waiting to be bought. */

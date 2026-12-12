@@ -2,7 +2,7 @@
 
 > *Tus alimentos bajo control, tu familia protegida.*
 
-Prototipo **solo frontend** de una aplicación web responsiva (celular, tablet y PC) para registrar
+Prototipo **solo frontend** (salvo la lectura de hojas, ver *Subir hoja*) de una aplicación web responsiva (celular, tablet y PC) para registrar
 los alimentos de casa, programar recordatorios para **revisarlos** y consultar una guía educativa
 de conservación basada en la OMS, la FAO y FoodKeeper.
 
@@ -44,7 +44,7 @@ Los datos se guardan en `localStorage` del navegador. Para volver a los datos de
 | Guía de conservación | `/consejos`, `/consejos/:id` |
 | Recetas según inventario, pasos y "Marcar como preparada" (descuenta los productos y guarda lo que sobró en comidas preparadas) | `/recetas`, `/recetas/:id` |
 | Mi salud (condiciones para ajustar las recetas) | `/recetas/mi-salud` |
-| Lista de compras (lo comprado pasa al inventario) | `/compras` |
+| Lista de compras (lo comprado pasa al inventario) y **Subir hoja** (lee la foto de una lista escrita a mano) | `/compras` |
 | Planificador de comidas | `/planificador` |
 | Registro de desperdicio | `/desperdicio` |
 | Familia (gestión solo Responsable del hogar) | `/familia`, `/familia/nuevo` |
@@ -76,6 +76,18 @@ Las cuentas de ejemplo y su contraseña están en `src/app/core/data/mock-accoun
 6. **Administración en dos pestañas**: entrar como **Integrante** en una y como **Administrador** en
    otra. En **Usuarios**, pulsar **Cerrar sesión** o **Bloquear** en Luis: su pestaña sale al instante.
    En **Accesos** queda la hora de entrada y de salida.
+
+## Subir hoja (lectura con Gemini)
+
+1. Crear una clave en [Google AI Studio](https://aistudio.google.com).
+2. En Vercel, dentro del proyecto: **Environment Variables** → `GEMINI_API_KEY` (entorno Production).
+   La clave no se escribe en el código ni se sube a GitHub.
+3. Publicar de nuevo. La clave solo la usa la función `api/read-list.mjs`.
+
+En local, `ng serve` reenvía `/api` al sitio publicado (`proxy.conf.json`), así que la clave no hace
+falta en la computadora, pero la función ya debe estar publicada. `npm run test:api` prueba la función
+con un Gemini simulado. Sin clave, sin internet o al llegar al límite, la app lo avisa y se puede
+seguir agregando a mano.
 
 ## Arquitectura (resumen)
 
