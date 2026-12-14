@@ -1,10 +1,7 @@
 <nav class="sidebar" [class.compact]="compact()" aria-label="Menú principal">
   <a class="brand" routerLink="/" (click)="itemSelected.emit()" aria-label="COME A TIEMPO, ir a Inicio">
-    <img src="assets/logo.svg" alt="" width="44" height="44" />
-    <span class="brand-text">
-      <strong>COME A TIEMPO</strong>
-      <small>Tus alimentos bajo control</small>
-    </span>
+    <img class="logo-full" src="assets/logo.webp" alt="" width="148" height="120" />
+    <img class="logo-icon" src="assets/logo-icon.png" alt="" width="44" height="44" />
   </a>
 
   <div class="sections">
