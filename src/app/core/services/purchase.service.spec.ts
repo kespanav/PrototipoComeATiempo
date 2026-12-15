@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { DEMO_PASSWORD } from '@core/data/mock-accounts';
 import { PRODUCT_BY_ID } from '@core/data/products';
 import { AuthService } from './auth.service';
+import { USE_SUPABASE } from './storage/supabase.service';
 import { FoodService } from './food.service';
 import { PurchaseService } from './purchase.service';
 import { ReminderService } from './reminder.service';
@@ -13,6 +14,7 @@ describe('PurchaseService', () => {
   let foods: FoodService;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: USE_SUPABASE, useValue: false }] });
     localStorage.clear();
     sessionStorage.clear();
     await TestBed.inject(AuthService).login('maria', DEMO_PASSWORD);

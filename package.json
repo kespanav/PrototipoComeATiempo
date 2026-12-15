@@ -7,8 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:api": "node --test scripts/read-list.test.mjs",
-    "check:lines": "node scripts/check-lines.mjs"
+    "test:api": "node --test scripts/read-list.test.mjs scripts/admin-users.test.mjs",
+    "check:lines": "node scripts/check-lines.mjs",
+    "seed:supabase": "node scripts/seed-supabase.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -31,6 +32,7 @@
     "@angular/forms": "^21.0.0",
     "@angular/platform-browser": "^21.0.0",
     "@angular/router": "^21.0.0",
+    "@supabase/supabase-js": "^2.120.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

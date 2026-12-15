@@ -6,6 +6,7 @@ import { AccountService } from './account.service';
 import { AuthService } from './auth.service';
 import { HouseholdService } from './household.service';
 import { RoleService } from './role.service';
+import { USE_SUPABASE } from './storage/supabase.service';
 import { UserAdminService } from './user-admin.service';
 
 describe('UserAdminService', () => {
@@ -15,6 +16,7 @@ describe('UserAdminService', () => {
   const user = (username: string): AccountView => admin.users().find(({ account }) => account.username === username)!;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: USE_SUPABASE, useValue: false }] });
     localStorage.clear();
     sessionStorage.clear();
     auth = TestBed.inject(AuthService);
@@ -83,15 +85,16 @@ describe('UserAdminService', () => {
     expect(TestBed.inject(AccountService).findByUsername('luis')).toBeDefined();
   });
 
-  it('keeps someone in charge of the household, and the person when the account is deleted', () => {
+  it('keeps someone in charge of the household, and the person when the account is deleted', async () => {
     const { account, name } = user('maria');
-    expect(admin.edit(account, { name, username: 'maria', role: 'integrante', memberId: '' })).toBe(false);
+    expect(await admin.edit(account, { name, username: 'maria', role: 'integrante', memberId: '' })).toBe(false);
     admin.remove(user('maria'));
     expect(TestBed.inject(HouseholdService).nameOf('m-maria')).toBe('María Pérez');
   });
 
   it('keeps the data of the version without accounts', () => {
     TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: USE_SUPABASE, useValue: false }] });
     const old = [{ id: 'm-maria', name: 'María', role: 'administrador', avatarColor: '#000' }];
     localStorage.setItem('come-a-tiempo:household', JSON.stringify(old));
     expect(TestBed.inject(HouseholdService).items()[0].role).toBe('responsable');

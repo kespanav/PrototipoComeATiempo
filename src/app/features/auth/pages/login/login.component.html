@@ -43,5 +43,12 @@
       }
     </section>
   }
-  <p class="note">¿Olvidaste tu contraseña? Pide al Administrador que te asigne una nueva. Los datos de este prototipo se guardan solo en este navegador.</p>
+  <p class="note">
+    ¿Olvidaste tu contraseña? Pide al Administrador que te asigne una nueva.
+    @if (online) {
+      Los datos se guardan en la nube y se comparten entre los dispositivos del hogar.
+    } @else {
+      Los datos de este prototipo se guardan solo en este navegador.
+    }
+  </p>
 </section>

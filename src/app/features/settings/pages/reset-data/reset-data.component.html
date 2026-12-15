@@ -2,15 +2,26 @@
   <app-page-header title="Restablecer datos de demostración" backLink="/ajustes" backLabel="Volver a ajustes" />
   <section class="card block">
     <span class="icon" aria-hidden="true"><app-icon name="restart_alt" [size]="32" /></span>
-    <p>
-      Se borrarán los cambios hechos en este navegador (alimentos, recordatorios, lista de compras, planificador,
-      desperdicio, familia y preferencias) y se cargarán otra vez los datos de ejemplo.
-      También se borran los usuarios que creaste y el registro de accesos, y tendrás que volver a entrar.
-    </p>
-    <div class="form-actions">
-      <a class="btn btn-ghost" routerLink="/ajustes">Cancelar</a>
-      <button type="button" class="btn btn-warning" (click)="confirmOpen.set(true)">Restablecer ahora</button>
-    </div>
+    @if (online) {
+      <p>
+        Los datos se guardan en la nube y los comparten todos los dispositivos, así que no se restablecen desde
+        aquí. Quien administra el proyecto puede volver a cargar los datos de ejemplo con el comando
+        <code>npm run seed:supabase</code> (borra lo que haya en la base de datos).
+      </p>
+      <div class="form-actions">
+        <a class="btn btn-ghost" routerLink="/ajustes">Volver</a>
+      </div>
+    } @else {
+      <p>
+        Se borrarán los cambios hechos en este navegador (alimentos, recordatorios, lista de compras, planificador,
+        desperdicio, familia y preferencias) y se cargarán otra vez los datos de ejemplo.
+        También se borran los usuarios que creaste y el registro de accesos, y tendrás que volver a entrar.
+      </p>
+      <div class="form-actions">
+        <a class="btn btn-ghost" routerLink="/ajustes">Cancelar</a>
+        <button type="button" class="btn btn-warning" (click)="confirmOpen.set(true)">Restablecer ahora</button>
+      </div>
+    }
   </section>
 </div>
 

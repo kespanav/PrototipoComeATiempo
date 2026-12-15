@@ -4,12 +4,14 @@ import { HOUSEHOLD_ROLES, HouseholdMember, HouseholdRole } from '@core/models';
 import { firstName } from '@core/utils/text.utils';
 import { BaseLocalRepository } from './storage/base-local-repository';
 import { LocalStorageService } from './storage/local-storage.service';
+import { SupabaseService } from './storage/supabase.service';
 
 const NAME_KEY = 'household-name';
 
 @Injectable({ providedIn: 'root' })
 export class HouseholdService extends BaseLocalRepository<HouseholdMember> {
   private readonly preferences = inject(LocalStorageService);
+  private readonly supabase = inject(SupabaseService);
   private readonly householdName = signal(this.preferences.read<string>(NAME_KEY) ?? DEFAULT_HOUSEHOLD_NAME);
 
   protected override get storageKey(): string {
@@ -35,7 +37,17 @@ export class HouseholdService extends BaseLocalRepository<HouseholdMember> {
 
   rename(name: string): void {
     this.householdName.set(name.trim());
-    this.preferences.write(NAME_KEY, name.trim());
+    const id = this.supabase.householdId();
+    if (!this.supabase.enabled) this.preferences.write(NAME_KEY, name.trim());
+    else if (id) void this.supabase.client.from('households').update({ name: name.trim() }).eq('id', id);
+  }
+
+  /** With Supabase the name of the household is the one saved in its table. */
+  async connectName(): Promise<void> {
+    const id = this.supabase.householdId();
+    if (!id) return;
+    const { data } = await this.supabase.client.from('households').select('name').eq('id', id).maybeSingle();
+    if (data?.name) this.householdName.set(data.name);
   }
 
   nameOf(memberId: string): string {

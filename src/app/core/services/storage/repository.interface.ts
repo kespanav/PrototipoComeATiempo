@@ -2,8 +2,7 @@ import { Signal } from '@angular/core';
 
 /**
  * Data-access contract shared by every domain service.
- * Today it is implemented by `BaseLocalRepository` (localStorage); tomorrow a
- * `BaseSupabaseRepository` can implement it and be swapped in `app.config.ts`.
+ * `BaseLocalRepository` implements it, in localStorage or connected to a Supabase table.
  */
 export interface Repository<T extends { id: string }> {
   readonly items: Signal<readonly T[]>;

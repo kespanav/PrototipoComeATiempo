@@ -7,6 +7,7 @@ import { kindOf } from '@core/utils/food-kind.utils';
 import { FoodService } from './food.service';
 import { RecipePreparationService } from './recipe-preparation.service';
 import { ReminderService } from './reminder.service';
+import { USE_SUPABASE } from './storage/supabase.service';
 
 const recipe = (id: string) => RECIPES.find((r) => r.id === id)!;
 
@@ -35,6 +36,7 @@ describe('RecipePreparationService', () => {
     planConsumption(recipe(id), foods.items(), new Date()).map(({ food, quantity }) => ({ foodId: food.id, quantity: quantity ?? 0 }));
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: USE_SUPABASE, useValue: false }] });
     localStorage.clear();
     service = TestBed.inject(RecipePreparationService);
     foods = TestBed.inject(FoodService);

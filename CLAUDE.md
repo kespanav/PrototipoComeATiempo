@@ -1,8 +1,9 @@
 # COME A TIEMPO — reglas del proyecto
 
-Prototipo **solo frontend**, salvo la lectura de hojas (Angular 21, standalone, signals, zoneless) de una aplicación web
-responsiva (celular, tablet y PC) para registrar alimentos del hogar, recordar **revisarlos** y
-consultar una guía educativa de conservación. Los datos viven en `localStorage` con datos semilla.
+Prototipo (Angular 21, standalone, signals, zoneless) de una aplicación web responsiva (celular, tablet
+y PC) para registrar alimentos del hogar, recordar **revisarlos** y consultar una guía educativa de
+conservación. Con `core/config/supabase.config.ts` lleno, los datos viven en **Supabase** y se comparten
+entre dispositivos; si no, en `localStorage` con datos semilla (modo demo; las pruebas usan este modo).
 
 ## 1. Reglas de contenido (obligatorias, no se negocian)
 
@@ -38,8 +39,12 @@ consultar una guía educativa de conservación. Los datos viven en `localStorage
   están en la persona. Eliminar una cuenta no borra a la persona ni sus alimentos.
 - Sesión = registro abierto en `AccessLogService`; su id vive en `sessionStorage` (una por pestaña).
   Cerrarla desde Administración saca a la persona al instante en otras pestañas del mismo navegador.
-- Las contraseñas nunca se guardan ni se muestran: solo su hash con sal (`core/utils/password.utils.ts`).
-  Sin servidor esto es una **demostración**, no seguridad real: no presentarlo como tal.
+- Las contraseñas nunca se guardan ni se muestran. Con Supabase las comprueba **Supabase Auth** (el usuario
+  se convierte en correo con `core/utils/account-email.utils.ts`); sin Supabase solo se guarda su hash con sal
+  (`core/utils/password.utils.ts`), que es una **demostración**, no seguridad real.
+- Crear, renombrar, borrar cuentas o cambiar contraseñas ajenas necesita la clave secreta: lo hace la función
+  `api/admin-users.mjs` (variables `SUPABASE_URL` y `SUPABASE_SECRET_KEY` de Vercel), llamada por
+  `AdminApiService`. La clave secreta nunca va en el código ni en el navegador.
 
 ## 3. Límites de líneas (verificar con `npm run check:lines`)
 
@@ -67,8 +72,10 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
 - **Herencia de datos:** cada servicio de dominio extiende
   `BaseLocalRepository<T>` (`core/services/storage/`), que implementa `Repository<T>`.
   `storageKey` se implementa como **getter** y `seed()` devuelve los datos de demo.
-  Para Supabase: crear `BaseSupabaseRepository<T>` y cambiar los providers en `app.config.ts`
-  (ver comentarios `// TODO(supabase):`).
+  Con Supabase, tras el login `DataSyncService` conecta cada repositorio a su tabla (`RemoteTable`):
+  carga, guarda las diferencias y recibe en vivo los cambios de otros dispositivos.
+  Tablas y permisos (RLS) en `supabase/schema.sql`: cada hogar ve solo lo suyo, el administrador ve cuentas
+  y accesos (no alimentos) y `health_profiles` solo su dueño. Datos de ejemplo: `npm run seed:supabase`.
 - Casos de uso que tocan alimentos + recordatorios: `FoodActionsService`. Recetas ↔ compras ↔
   inventario: `PurchaseService` (marcar comprado crea el alimento; desmarcar lo retira).
   Marcar una receta como preparada: `RecipePreparationService` (descuenta con confirmación; solo se

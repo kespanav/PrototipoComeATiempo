@@ -77,9 +77,9 @@ export class UserFormComponent {
     if (!this.id() && !canHashPasswords()) return this.error.set('Para crear contraseñas abre la app con https o en localhost.');
     const { password, ...draft } = this.form.getRawValue();
     const account = this.account();
-    const saved = account ? this.admin.edit(account, draft) : await this.admin.create(draft, password);
+    const saved = await (account ? this.admin.edit(account, draft) : this.admin.create(draft, password));
     if (saved) void this.router.navigateByUrl('/usuarios');
-    else this.error.set(NO_ONE_IN_CHARGE);
+    else if (saved === false) this.error.set(NO_ONE_IN_CHARGE);
   }
 
   private checkFree(control: AbstractControl<string>): { usernameTaken: true } | null {

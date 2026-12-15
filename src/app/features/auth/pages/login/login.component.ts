@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CLOSED_SESSION_MESSAGES, LOGIN_ERROR_MESSAGES } from '@core/data/access-labels';
-import { DEMO_PASSWORD, createMockAccounts } from '@core/data/mock-accounts';
+import { DEMO_PASSWORD, createMockAccounts, demoProfiles } from '@core/data/mock-accounts';
 import { AccountService } from '@core/services/account.service';
 import { AuthService } from '@core/services/auth.service';
+import { SupabaseService } from '@core/services/storage/supabase.service';
 import { LabelPipe } from '@shared/pipes/label.pipe';
 import { FormFieldErrorComponent, IconComponent, PasswordFieldComponent } from '@shared/components';
 
@@ -19,6 +20,8 @@ export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly accounts = inject(AccountService);
   private readonly router = inject(Router);
+  /** With Supabase the data is shared by every device; without it, it stays in this browser. */
+  protected readonly online = inject(SupabaseService).enabled;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     username: ['', Validators.required],
@@ -31,11 +34,11 @@ export class LoginComponent {
     const reason = this.auth.closedReason();
     return reason ? CLOSED_SESSION_MESSAGES[reason] : '';
   });
-  /** One demo account per role, while it keeps its original password. */
+  /** One demo account per role; without Supabase, only while it keeps its original password. */
   protected readonly demoAccounts = computed(() => {
-    const original = new Map(createMockAccounts().map(({ id, password }) => [id, password.hash]));
-    const usable = this.accounts.items().filter(({ id, password }) => original.get(id) === password.hash);
-    const rows = usable.map((account) => ({ username: account.username, ...this.accounts.profileOf(account) }));
+    const original = new Map(createMockAccounts().map(({ id, password }) => [id, password?.hash]));
+    const usable = this.accounts.items().filter(({ id, password }) => original.get(id) === password?.hash);
+    const rows = this.online ? demoProfiles() : usable.map((account) => ({ username: account.username, ...this.accounts.profileOf(account) }));
     return rows.filter((row, index) => rows.findIndex(({ role }) => role === row.role) === index);
   });
 

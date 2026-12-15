@@ -10,7 +10,8 @@ export interface PasswordHash {
 export interface Account {
   id: string;
   username: string;
-  password: PasswordHash;
+  /** Only without Supabase: with it, Supabase Auth keeps the password. */
+  password?: PasswordHash;
   blocked: boolean;
   createdAt: string;
   /** Person of the household (it has the name and the role). Empty for administrators. */
@@ -53,7 +54,7 @@ export interface AccountView extends AccountProfile {
   isMe: boolean;
 }
 
-export type LoginResult = 'ok' | 'invalid' | 'blocked' | 'unsupported';
+export type LoginResult = 'ok' | 'invalid' | 'blocked' | 'unsupported' | 'offline';
 
 /** What the administrator fills in for an account. */
 export interface AccountDraft {

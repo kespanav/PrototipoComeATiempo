@@ -1,5 +1,6 @@
-import { AccessRecord, Account } from '@core/models';
+import { AccessRecord, Account, Role } from '@core/models';
 import { addDays, atTime } from '@core/utils/date.utils';
+import { createMockHousehold } from './mock-household';
 
 /**
  * Password shared by the demo accounts below. It is public on purpose: the data of this prototype is
@@ -28,6 +29,15 @@ export function createMockAccounts(): Account[] {
       password: { salt: '4OxPlhy+w0S2LWpLA+Zp2Q==', hash: 'XzNYWyyMyXMyJsuEo1gXRQVskuqtDEpzs5qAbASCTOE=' },
     },
   ];
+}
+
+/** Name and role of each demo account, without asking the repositories (empty before the login with Supabase). */
+export function demoProfiles(): { username: string; name: string; role: Role }[] {
+  const people = new Map(createMockHousehold().map((member) => [member.id, member]));
+  return createMockAccounts().map(({ username, memberId, name }) => {
+    const member = memberId ? people.get(memberId) : undefined;
+    return { username, name: member?.name ?? name ?? username, role: member?.role ?? 'administrador' };
+  });
 }
 
 /** Past visits, with one session that Ana left open. */

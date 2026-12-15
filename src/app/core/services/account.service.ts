@@ -15,7 +15,7 @@ export class AccountService extends BaseLocalRepository<Account> {
   }
 
   protected override seed(): Account[] {
-    // TODO(supabase): accounts live in supabase.auth; passwords are never handled by the app.
+    // With Supabase this is not used: the accounts come from its table and passwords from Supabase Auth.
     return createMockAccounts();
   }
 
