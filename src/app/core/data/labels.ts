@@ -22,6 +22,12 @@ export const LOCATION_ICONS: Record<StorageLocation, string> = {
   despensa: 'shelves',
 };
 
+/** Where a food can be moved with one tap: from the fridge to the freezer and back. */
+export const SWAP_LOCATION: Partial<Record<StorageLocation, StorageLocation>> = {
+  refrigerador: 'congelador',
+  congelador: 'refrigerador',
+};
+
 /** Guide category suggested for each storage place. */
 export const LOCATION_TIP_CATEGORY: Record<StorageLocation, TipCategory> = {
   refrigerador: 'refrigeracion',

@@ -35,6 +35,7 @@
           [canDelete]="card.canDelete"
           (deleted)="toDelete.set($event)"
           (discarded)="discard($event)"
+          (moved)="move($event)"
         />
       }
     </div>

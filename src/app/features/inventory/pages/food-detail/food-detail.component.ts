@@ -85,6 +85,10 @@ export class FoodDetailComponent {
     this.actions.markReviewed(this.id());
   }
 
+  protected move(): void {
+    this.actions.move(this.id());
+  }
+
   protected discard(): void {
     void this.router.navigate(['/desperdicio'], { queryParams: { alimento: this.id() } });
   }

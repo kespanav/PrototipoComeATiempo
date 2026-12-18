@@ -24,6 +24,11 @@
     <a class="btn btn-ghost" [routerLink]="['/inventario', food().id, 'editar']" [attr.aria-label]="'Editar ' + food().name">
       <app-icon name="edit" [size]="20" /> <span class="hide-sm">Editar</span>
     </a>
+    @if (food().moveTo; as target) {
+      <button type="button" class="btn btn-ghost" (click)="moved.emit(food())" [attr.aria-label]="'Mover ' + food().name + ' al ' + target.label">
+        <app-icon [name]="target.icon" [size]="20" /> <span class="hide-sm">Al {{ target.label }}</span>
+      </button>
+    }
     <button type="button" class="btn btn-ghost" (click)="discarded.emit(food())" [attr.aria-label]="'Marcar ' + food().name + ' como desechado'">
       <app-icon name="compost" [size]="20" /> <span class="hide-sm">Desechado</span>
     </button>

@@ -95,4 +95,14 @@
   .hide-sm {
     display: none;
   }
+
+  .actions {
+    gap: 0;
+    justify-content: space-between;
+
+    .btn {
+      min-width: var(--touch);
+      padding: 0;
+    }
+  }
 }

@@ -15,4 +15,5 @@ export class FoodCardComponent {
   readonly canDelete = input(false);
   readonly deleted = output<FoodView>();
   readonly discarded = output<FoodView>();
+  readonly moved = output<FoodView>();
 }

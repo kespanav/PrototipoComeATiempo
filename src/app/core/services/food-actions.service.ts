@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { FoodDraft, FoodItem, FoodUse, FoodUseRecord } from '@core/models';
+import { LOCATION_LABELS, SWAP_LOCATION } from '@core/data/labels';
 import { remainingAfter, roundQuantity } from '@core/utils/consumption.utils';
 import { addDays, startOfDay } from '@core/utils/date.utils';
 import { FoodService } from './food.service';
@@ -36,6 +37,15 @@ export class FoodActionsService {
     const food = this.foods.update(foodId, { reviewDate: nextReview });
     this.reminders.completeForFood(foodId);
     if (food) this.toast.success(`Marcaste ${food.name} como revisado. Te invitaremos a revisarlo de nuevo mañana.`);
+  }
+
+  /** Fridge ⇄ freezer. The review date stays: the person decides if it should change. */
+  move(foodId: string): void {
+    const current = this.foods.getById(foodId);
+    const location = current && SWAP_LOCATION[current.location];
+    if (!current || !location) return;
+    this.foods.update(foodId, { location });
+    this.toast.success(`Movimos ${current.name} al ${LOCATION_LABELS[location].toLowerCase()}. Si hace falta, ajusta su fecha de revisión al editarlo.`);
   }
 
   /** Takes out what was used; a food that runs out leaves the inventory with its reminders. */

@@ -1,4 +1,4 @@
-import { CATEGORY_EMOJI, LOCATION_ICONS, LOCATION_LABELS } from '@core/data/labels';
+import { CATEGORY_EMOJI, LOCATION_ICONS, LOCATION_LABELS, SWAP_LOCATION } from '@core/data/labels';
 import { FoodEntry, ReviewStatus } from '@core/models';
 import { formatQuantity } from './quantity.utils';
 import { reviewHint } from './review-status.utils';
@@ -13,6 +13,8 @@ export interface FoodView {
   status: ReviewStatus;
   locationLabel: string;
   locationIcon: string;
+  /** Fridge ⇄ freezer: where the food can be moved with one tap. */
+  moveTo?: { label: string; icon: string };
   hint: string;
   quantityText: string;
   addedByName: string;
@@ -29,6 +31,7 @@ const STATUS_PRIORITY: Record<ReviewStatus, number> = {
 export function toFoodView(entry: FoodEntry, now: Date, memberName: (id: string) => string): FoodView {
   const { item, status } = entry;
   const addedByName = memberName(item.addedBy);
+  const target = SWAP_LOCATION[item.location];
   return {
     id: item.id,
     name: item.name,
@@ -37,6 +40,7 @@ export function toFoodView(entry: FoodEntry, now: Date, memberName: (id: string)
     status,
     locationLabel: LOCATION_LABELS[item.location],
     locationIcon: LOCATION_ICONS[item.location],
+    moveTo: target && { label: LOCATION_LABELS[target].toLowerCase(), icon: LOCATION_ICONS[target] },
     hint: status === 'nuevo' ? `Registrado hoy por ${firstName(addedByName)}` : reviewHint(item.reviewDate, now),
     quantityText: formatQuantity(item.quantity, item.unit),
     addedByName,

@@ -31,6 +31,9 @@
           }
         </dl>
         <div class="more-actions">
+          @if (view()?.moveTo; as target) {
+            <button type="button" class="btn btn-secondary" (click)="move()"><app-icon [name]="target.icon" /> Mover al {{ target.label }}</button>
+          }
           <button type="button" class="btn btn-secondary" (click)="discard()"><app-icon name="compost" /> Marcar como desechado</button>
           @if (canDelete()) {
             <button type="button" class="btn btn-ghost danger" (click)="confirmOpen.set(true)"><app-icon name="delete" /> Eliminar</button>

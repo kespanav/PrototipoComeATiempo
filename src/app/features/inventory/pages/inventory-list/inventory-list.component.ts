@@ -98,6 +98,10 @@ export class InventoryListComponent {
     this.toDelete.set(null);
   }
 
+  protected move(food: FoodView): void {
+    this.actions.move(food.id);
+  }
+
   protected discard(food: FoodView): void {
     void this.router.navigate(['/desperdicio'], { queryParams: { alimento: food.id } });
   }
