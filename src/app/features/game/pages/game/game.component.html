@@ -1,0 +1,76 @@
+<div class="page">
+  <app-page-header title="Juego saludable" subtitle="Aprende jugando lo que recomiendan las fuentes oficiales para cada condición." />
+
+  @switch (game.phase()) {
+    @case ('menu') {
+      <div class="two-columns" animate.enter="enter-fade-up">
+        <app-game-menu [best]="best()" [(topic)]="topic" (started)="game.start($event)" />
+        <app-ranking-list [rows]="scores.ranking()" [me]="me()" />
+      </div>
+    }
+    @case ('playing') {
+      @if (game.round(); as round) {
+        <div class="play" animate.enter="enter-fade-up">
+          <app-game-hud
+            [index]="game.index()"
+            [total]="game.total()"
+            [progress]="progress()"
+            [streak]="game.streak()"
+            [score]="game.score()"
+            (quit)="game.backToMenu()"
+          />
+
+          @for (key of [game.index()]; track key) {
+            <div class="board" animate.enter="enter-slide">
+              <div class="clue">
+                @if (game.condition(); as condition) {
+                  <p class="eyebrow"><app-icon [name]="condition.icon" [size]="16" /> {{ condition.name }}</p>
+                }
+                <p class="clue-text">{{ round.question.clue }}</p>
+                @if (game.hintsLeft() > 0) {
+                  <button type="button" class="btn btn-ghost hint" (click)="game.hint()">
+                    <app-icon name="lightbulb" /> Pedir una pista (−30)
+                  </button>
+                }
+              </div>
+
+              <div class="stage">
+                <app-hangman-figure [mistakes]="game.mistakes()" [result]="round.result" />
+                @for (count of [game.mistakes()]; track count) {
+                  <div class="lives" [class.hurt]="count > 0" [attr.aria-label]="'Intentos que quedan: ' + (6 - count)">
+                    @for (alive of lives(); track $index) {
+                      <app-icon name="favorite" [filled]="alive" [class.gone]="!alive" />
+                    }
+                  </div>
+                }
+              </div>
+
+              <app-word-slots class="word" [cells]="game.cells()" />
+            </div>
+          }
+
+          @if (round.result) {
+            @if (game.condition(); as condition) {
+              <app-round-result [round]="round" [condition]="condition" [isLast]="game.isLast()" (next)="game.next()" />
+            }
+          } @else {
+            <app-letter-keyboard [answer]="round.question.answer" [guessed]="round.guessed" (picked)="game.guess($event)" />
+          }
+        </div>
+      }
+    }
+    @case ('finished') {
+      @if (game.summary(); as summary) {
+        <div class="two-columns" animate.enter="enter-fade-up">
+          <app-game-summary [summary]="summary" [position]="position()" (again)="game.start(game.topic())" (menu)="game.backToMenu()" />
+          <app-ranking-list [rows]="scores.ranking()" [me]="me()" />
+        </div>
+      }
+    }
+  }
+
+  <p class="note-accent row">
+    <app-icon name="info" />
+    <span>Este juego es educativo: repasa recomendaciones generales de MedlinePlus, NIDDK y CDC. <strong>No reemplaza a tu médico o nutricionista.</strong></span>
+  </p>
+</div>

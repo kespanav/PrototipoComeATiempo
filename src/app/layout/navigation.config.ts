@@ -54,6 +54,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Recetas', icon: 'restaurant_menu', route: '/recetas', section: 'organizacion', permission: 'organization:use' },
   { label: 'Lista de compras', icon: 'shopping_cart', route: '/compras', section: 'organizacion', permission: 'organization:use' },
   { label: 'Planificador', icon: 'calendar_month', route: '/planificador', section: 'organizacion', permission: 'organization:use' },
+  { label: 'Juego saludable', icon: 'sports_esports', route: '/juego', section: 'organizacion', permission: 'organization:use' },
   { label: 'Desperdicio', icon: 'delete', route: '/desperdicio', section: 'organizacion', permission: 'organization:use' },
   { label: 'Familia', icon: 'group', route: '/familia', section: 'hogar', permission: 'family:view', readOnlyFor: ['integrante'] },
   { label: 'Ajustes', icon: 'settings', route: '/ajustes', section: 'cuenta', permission: 'settings:personal', bottomNav: 'users:manage' },

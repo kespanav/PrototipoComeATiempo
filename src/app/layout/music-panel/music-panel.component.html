@@ -1,0 +1,33 @@
+<section class="panel" role="dialog" aria-labelledby="music-title" animate.enter="panel-in" animate.leave="panel-out">
+  <header>
+    <h2 id="music-title"><app-icon name="library_music" /> Música para cocinar</h2>
+    <button type="button" class="icon-btn" aria-label="Cerrar la música (sigue sonando)" (click)="player.panelOpen.set(false)">
+      <app-icon name="close" />
+    </button>
+  </header>
+
+  <app-now-playing
+    [track]="player.current()"
+    [playing]="player.playing()"
+    [position]="player.position()"
+    [duration]="player.duration()"
+    [volume]="player.volume()"
+    [muted]="player.muted()"
+    (toggled)="player.toggle()"
+    (skipped)="skip($event)"
+    (sought)="player.seek($event)"
+    (volumeChanged)="player.setVolume($event)"
+    (volumeStepped)="step($event)"
+    (muteToggled)="player.toggleMute()"
+  />
+
+  <div class="library">
+    <app-search-bar placeholder="Buscar: tranquila, alegre, piano…" label="Buscar música" [(value)]="query" />
+    <p class="eyebrow">{{ tracks().length }} de {{ total() }} canciones</p>
+    <app-track-list [tracks]="tracks()" [currentId]="player.currentId()" [playing]="player.playing()" (picked)="player.play($event)" />
+  </div>
+
+  <p class="credits">
+    <app-icon name="verified" [size]="16" /> Música original creada para COME A TIEMPO: puedes escucharla, descargarla y compartirla.
+  </p>
+</section>

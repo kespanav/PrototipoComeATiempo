@@ -7,11 +7,13 @@ import { CurrentUserService } from '@core/services/current-user.service';
 import { FoodService } from '@core/services/food.service';
 import { HouseholdService } from '@core/services/household.service';
 import { LayoutService } from '@core/services/layout.service';
+import { MusicPlayerService } from '@core/services/music-player.service';
 import { ReminderService } from '@core/services/reminder.service';
 import { RoleService } from '@core/services/role.service';
 import { ThemeService } from '@core/services/theme.service';
 import { ToastService } from '@core/services/toast.service';
 import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
+import { MusicPanelComponent } from '../music-panel/music-panel.component';
 import { activeNavRoute } from '../navigation.config';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { TopbarComponent } from '../topbar/topbar.component';
@@ -21,7 +23,7 @@ const NOTIFIED_KEY = 'come-a-tiempo:review-notice';
 /** Shell inherited by every internal page: sidebar + topbar + bottom-nav + outlet. */
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, BottomNavComponent],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, BottomNavComponent, MusicPanelComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,6 +36,7 @@ export class MainLayoutComponent implements OnInit {
   protected readonly household = inject(HouseholdService);
   protected readonly currentUser = inject(CurrentUserService);
   protected readonly theme = inject(ThemeService);
+  protected readonly music = inject(MusicPlayerService);
   private readonly reminders = inject(ReminderService);
   private readonly foods = inject(FoodService);
   private readonly toast = inject(ToastService);

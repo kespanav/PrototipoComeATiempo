@@ -1,0 +1,21 @@
+<ul class="tracks">
+  @for (track of tracks(); track track.id; let i = $index) {
+    <li [class.current]="track.id === currentId()" [style.--i]="i">
+      <button type="button" class="pick" [attr.aria-label]="'Reproducir ' + track.title" (click)="picked.emit(track)">
+        <span class="emoji" aria-hidden="true">{{ track.emoji }}</span>
+        <span class="text">
+          <strong>{{ track.title }}</strong>
+          <small>{{ track.mood }} · {{ formatTime(track.duration) }}</small>
+        </span>
+        @if (track.id === currentId()) {
+          <app-equalizer-bars class="bars" [moving]="playing()" />
+        }
+      </button>
+      <a class="icon-btn" [href]="downloadUrl(track)" [attr.download]="track.id + '.mp3'" [attr.aria-label]="'Descargar ' + track.title" title="Descargar">
+        <app-icon name="download" />
+      </a>
+    </li>
+  } @empty {
+    <li class="empty">No encontramos canciones con ese nombre. Prueba con «tranquila», «alegre» o «piano».</li>
+  }
+</ul>

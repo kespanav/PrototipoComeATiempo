@@ -1,0 +1,43 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+span {
+  position: absolute;
+  top: -12px;
+  left: calc(var(--i) * 7% + 3%);
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  animation: fall 2.2s calc(var(--i) * 90ms) ease-in both;
+
+  &:nth-child(3n) {
+    background: var(--color-accent);
+  }
+
+  &:nth-child(3n + 1) {
+    background: var(--status-soon);
+  }
+
+  &:nth-child(4n) {
+    background: var(--status-new);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(380px) rotate(540deg);
+  }
+}

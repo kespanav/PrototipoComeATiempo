@@ -1,0 +1,41 @@
+<section class="menu">
+  <div class="hero">
+    <span class="hero-icon" aria-hidden="true">🥕</span>
+    <div>
+      <h2>Adivina el alimento</h2>
+      <p>Lee la pista y descubre la palabra letra por letra, antes de que se complete el muñeco.</p>
+    </div>
+  </div>
+
+  @if (best() > 0) {
+    <p class="record"><app-icon name="emoji_events" [filled]="true" /> Tu récord: <strong>{{ best() }} puntos</strong></p>
+  }
+
+  <fieldset>
+    <legend class="eyebrow">Elige un tema</legend>
+    <div class="topics">
+      @for (option of topics; track option.id; let i = $index) {
+        <button
+          type="button"
+          class="topic"
+          [style.--i]="i"
+          [attr.aria-pressed]="topic() === option.id"
+          (click)="topic.set(option.id)"
+        >
+          <app-icon [name]="option.icon" /> {{ option.name }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <ul class="rules">
+    <li><app-icon name="favorite" [size]="20" /> Tienes {{ maxMistakes }} intentos por palabra.</li>
+    <li><app-icon name="stars" [size]="20" /> 100 puntos por palabra, más 20 por cada intento que te sobre.</li>
+    <li><app-icon name="local_fire_department" [size]="20" /> Adivina seguidas para sumar puntos de racha.</li>
+    <li><app-icon name="lightbulb" [size]="20" /> Una pista por palabra; cuesta {{ hintCost }} puntos.</li>
+  </ul>
+
+  <button type="button" class="btn btn-primary btn-block start" (click)="started.emit(topic())">
+    <app-icon name="play_arrow" [filled]="true" /> Empezar a jugar
+  </button>
+</section>

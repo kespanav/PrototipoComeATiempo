@@ -1,0 +1,13 @@
+<span class="eyebrow">Palabra {{ index() + 1 }} de {{ total() }}</span>
+<span class="progress" aria-hidden="true"><span [style.width.%]="progress()"></span></span>
+@if (streak() > 1) {
+  <span class="streak" [attr.aria-label]="'Racha de ' + streak()">
+    <app-icon name="local_fire_department" [filled]="true" [size]="20" /> {{ streak() }}
+  </span>
+}
+@for (value of [score()]; track value) {
+  <strong class="score" [class.bump]="value > 0" aria-live="polite">{{ value }} pts</strong>
+}
+<button type="button" class="icon-btn" (click)="quit.emit()" aria-label="Salir del juego (no se guarda)">
+  <app-icon name="close" />
+</button>

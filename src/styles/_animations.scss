@@ -1,0 +1,56 @@
+// Shared keyframes for small entrance and feedback effects. Components use them by name
+// (`animation: fade-up 0.3s ease-out both`). With reduced motion, _reset.scss turns them off.
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+
+// Classes for Angular's `animate.enter`.
+.enter-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enter-slide {
+  animation: slide-in-right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}

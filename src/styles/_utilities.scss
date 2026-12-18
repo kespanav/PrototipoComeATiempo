@@ -83,6 +83,12 @@
   position: relative;
 }
 
+// Icon button showing that something is on (for example, the music playing).
+.icon-btn.on {
+  color: var(--color-primary-text);
+  background: var(--color-primary-soft);
+}
+
 .link {
   color: var(--color-primary-text);
   font-weight: 600;

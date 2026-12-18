@@ -77,7 +77,8 @@ $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['foods', 'reminders', 'shopping_items', 'meal_plan', 'waste_records', 'prepared_recipes'] loop
+  foreach t in array array['foods', 'reminders', 'shopping_items', 'meal_plan', 'waste_records', 'prepared_recipes',
+                           'game_scores'] loop
     execute format(
       'create table if not exists public.%I (
          household_id uuid not null default public.app_household() references public.households (id) on delete cascade,
@@ -114,7 +115,8 @@ do $$
 declare t text;
 begin
   foreach t in array array['households', 'accounts', 'household_members', 'foods', 'reminders', 'shopping_items',
-                           'meal_plan', 'waste_records', 'prepared_recipes', 'access_log', 'health_profiles'] loop
+                           'meal_plan', 'waste_records', 'prepared_recipes', 'game_scores', 'access_log',
+                           'health_profiles'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
@@ -182,10 +184,39 @@ do $$
 declare t text;
 begin
   foreach t in array array['accounts', 'household_members', 'foods', 'reminders', 'shopping_items', 'meal_plan',
-                           'waste_records', 'prepared_recipes', 'access_log'] loop
+                           'waste_records', 'prepared_recipes', 'game_scores', 'access_log'] loop
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);
     exception when duplicate_object then null;
     end;
   end loop;
 end $$;
+
+-- 7. Música de fondo -----------------------------------------------------------------------------
+-- La lista es la misma para todos; los archivos están en el bucket público "music".
+-- Las canciones se suben con `npm run music:supabase` (clave secreta); desde la app solo se leen.
+
+create table if not exists public.music_tracks (
+  id text primary key,
+  position int not null default 0,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.music_tracks enable row level security;
+revoke all on public.music_tracks from anon;
+grant select on public.music_tracks to authenticated;
+grant select, insert, update, delete on public.music_tracks to service_role;
+
+drop policy if exists "escuchar musica" on public.music_tracks;
+create policy "escuchar musica" on public.music_tracks for select to authenticated using (true);
+
+drop trigger if exists touch_updated_at on public.music_tracks;
+create trigger touch_updated_at before update on public.music_tracks
+  for each row execute function public.touch_updated_at();
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('music', 'music', true, 5242880, array['audio/mpeg'])
+on conflict (id) do update
+  set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+

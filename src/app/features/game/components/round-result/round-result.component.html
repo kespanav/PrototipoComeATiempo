@@ -1,0 +1,28 @@
+<section class="result" [class.won]="round().result === 'won'" aria-live="polite">
+  <div class="headline">
+    <span class="badge" aria-hidden="true">
+      <app-icon [name]="round().result === 'won' ? 'celebration' : 'lightbulb'" [size]="28" />
+    </span>
+    <div>
+      @if (round().result === 'won') {
+        <h2>¡Muy bien! Era «{{ round().question.answer }}»</h2>
+        <p class="points">+{{ round().points }} puntos</p>
+      } @else {
+        <h2>La palabra era «{{ round().question.answer }}»</h2>
+        <p>¡No pasa nada! Así se aprende.</p>
+      }
+    </div>
+  </div>
+
+  <div class="learn">
+    <p class="eyebrow"><app-icon [name]="condition().icon" [size]="16" /> {{ condition().name }}</p>
+    <p>{{ condition().guidance }}</p>
+    <a class="link" [href]="condition().sourceUrl" target="_blank" rel="noopener">
+      Fuente: {{ condition().sourceName }} <app-icon name="open_in_new" [size]="16" />
+    </a>
+  </div>
+
+  <button type="button" class="btn btn-primary btn-block" (click)="next.emit()">
+    {{ isLast() ? 'Ver mi resultado' : 'Siguiente palabra' }} <app-icon name="arrow_forward" />
+  </button>
+</section>

@@ -24,6 +24,22 @@
 
   <button
     type="button"
+    class="icon-btn music"
+    [class.on]="musicPlaying()"
+    [attr.aria-label]="musicPlaying() ? 'Música: sonando. Abrir los controles' : 'Abrir la música'"
+    [attr.aria-expanded]="musicOpen()"
+    title="Música"
+    (click)="musicToggle.emit()"
+  >
+    @if (musicPlaying()) {
+      <app-equalizer-bars />
+    } @else {
+      <app-icon name="music_note" />
+    }
+  </button>
+
+  <button
+    type="button"
     class="icon-btn theme-toggle"
     [attr.aria-label]="darkMode() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
     [title]="darkMode() ? 'Modo claro' : 'Modo oscuro'"

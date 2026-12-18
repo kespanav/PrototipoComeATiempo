@@ -1,0 +1,108 @@
+@use 'mixins' as mq;
+
+.menu {
+  @include mq.card;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.hero {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+
+  h2 {
+    font-size: var(--fs-xl);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+.hero-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-soft);
+  font-size: 2rem;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--status-soon-soft);
+  color: var(--status-soon-text);
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border: 0;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-2);
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    border-color 0.2s,
+    background-color 0.2s;
+  animation: fade-up 0.35s calc(var(--i) * 40ms) ease-out both;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    font-weight: 600;
+  }
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+.start {
+  min-height: 52px;
+  font-size: var(--fs-md);
+}

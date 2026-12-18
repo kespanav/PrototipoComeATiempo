@@ -1,0 +1,10 @@
+<p class="visually-hidden" aria-live="polite">Palabra: {{ spoken() }}</p>
+<div class="word" aria-hidden="true" [style.--letters]="cells().length">
+  @for (cell of cells(); track $index) {
+    <span class="slot" [class.space]="!cell.isLetter" [class.missed]="cell.missed">
+      @if (cell.shown) {
+        <span class="letter" [style.--delay]="cell.missed ? $index * 60 + 'ms' : '0ms'">{{ cell.letter }}</span>
+      }
+    </span>
+  }
+</div>

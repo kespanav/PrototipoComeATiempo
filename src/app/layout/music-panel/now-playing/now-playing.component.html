@@ -1,0 +1,55 @@
+<div class="now">
+  <span class="disc" [class.spinning]="playing()" aria-hidden="true">{{ track()?.emoji ?? '🎵' }}</span>
+  <div class="info">
+    <strong>{{ track()?.title ?? 'Elige una canción' }}</strong>
+    <small>{{ track() ? track()!.mood + ' · ' + track()!.description : 'O toca reproducir para empezar por la primera.' }}</small>
+  </div>
+</div>
+
+<div class="seek">
+  <input
+    type="range"
+    min="0"
+    step="1"
+    [max]="duration() || 1"
+    [value]="position()"
+    [disabled]="!track()"
+    aria-label="Posición de la canción"
+    (input)="sought.emit(valueOf($event))"
+  />
+  <small>{{ time() }}</small>
+</div>
+
+<div class="controls">
+  <button type="button" class="icon-btn" aria-label="Canción anterior" (click)="skipped.emit(-1)">
+    <app-icon name="skip_previous" [filled]="true" />
+  </button>
+  <button type="button" class="play" [attr.aria-label]="playing() ? 'Pausar la música' : 'Reproducir música'" (click)="toggled.emit()">
+    <app-icon [name]="playing() ? 'pause' : 'play_arrow'" [filled]="true" [size]="32" />
+  </button>
+  <button type="button" class="icon-btn" aria-label="Siguiente canción" (click)="skipped.emit(1)">
+    <app-icon name="skip_next" [filled]="true" />
+  </button>
+</div>
+
+<div class="volume">
+  <button type="button" class="icon-btn" [attr.aria-label]="muted() ? 'Activar el sonido' : 'Silenciar'" (click)="muteToggled.emit()">
+    <app-icon [name]="volumeIcon()" />
+  </button>
+  <button type="button" class="icon-btn" aria-label="Bajar el volumen" [disabled]="level() === 0" (click)="volumeStepped.emit(-1)">
+    <app-icon name="remove" />
+  </button>
+  <input
+    type="range"
+    min="0"
+    max="1"
+    step="0.05"
+    [value]="muted() ? 0 : volume()"
+    aria-label="Volumen"
+    (input)="volumeChanged.emit(valueOf($event))"
+  />
+  <button type="button" class="icon-btn" aria-label="Subir el volumen" [disabled]="level() === 100" (click)="volumeStepped.emit(1)">
+    <app-icon name="add" />
+  </button>
+  <span class="level" aria-live="polite">{{ level() }}%</span>
+</div>

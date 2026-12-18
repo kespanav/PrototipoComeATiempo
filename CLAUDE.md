@@ -89,6 +89,15 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
   variable `GEMINI_API_KEY` de Vercel: nunca en el código ni en el navegador. Lo leído siempre se
   corrige y confirma antes de agregarlo, y la pantalla avisa que el archivo sale del dispositivo.
   Probar la función con `npm run test:api` (Gemini simulado).
+- **Juego saludable** (`/juego`, ahorcado): la partida está en `GameService` y los puntajes del hogar (récords y
+  ranking) en `GameScoreService` (tabla `game_scores`). Cada palabra de `core/data/game-questions.ts` solo repite la
+  orientación general de su condición, y al terminarla se muestra esa fuente oficial. Reglas y puntos: `hangman.utils.ts`.
+  Las animaciones compartidas están en `src/styles/_animations.scss` (se apagan con movimiento reducido).
+- **Música de fondo** (botón de la barra superior): `MusicPlayerService` (un solo audio para toda la app, nunca
+  arranca solo y se detiene al salir) y `MusicLibraryService` (lista). Las canciones son **originales**, generadas con
+  `python scripts/music/compose.py` en `public/music`; con Supabase, la lista sale de `music_tracks` y los archivos del
+  bucket público `music` (`npm run music:supabase`). No agregar música descargada de internet sin licencia libre.
+- Refrigerador ⇄ congelador: `FoodActionsService.move()`; los destinos posibles, en `SWAP_LOCATION` (`labels.ts`).
 - Comparar nombres de alimentos: `core/utils/product.utils.ts` con el catálogo `core/data/products.ts`.
 - Sin `any`, sin `console.log`, sin librerías de UI ni de gráficos. Íconos: Material Symbols Rounded.
 - Nada duplicado: lo que se repite va a `shared/` o `core/` (o a `src/styles/_utilities.scss`).

@@ -1,0 +1,15 @@
+<div class="keys" role="group" aria-label="Letras">
+  @for (key of keys(); track key.letter; let i = $index) {
+    <button
+      type="button"
+      class="key"
+      [class]="'key ' + key.state"
+      [style.--i]="i"
+      [disabled]="disabled() || key.state !== 'free'"
+      [attr.aria-label]="label(key.letter, key.state)"
+      (click)="picked.emit(key.letter)"
+    >
+      {{ key.letter }}
+    </button>
+  }
+</div>

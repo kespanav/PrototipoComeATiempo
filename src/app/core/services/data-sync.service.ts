@@ -2,8 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { AccessLogService } from './access-log.service';
 import { AccountService } from './account.service';
 import { FoodService } from './food.service';
+import { GameScoreService } from './game-score.service';
 import { HealthProfileService } from './health-profile.service';
 import { HouseholdService } from './household.service';
+import { MusicLibraryService } from './music-library.service';
 import { MealPlanService } from './meal-plan.service';
 import { RecipePreparationService } from './recipe-preparation.service';
 import { ReminderService } from './reminder.service';
@@ -24,6 +26,7 @@ export class DataSyncService {
   private readonly toast = inject(ToastService);
   private readonly household = inject(HouseholdService);
   private readonly health = inject(HealthProfileService);
+  private readonly music = inject(MusicLibraryService);
   /** Tables without a household column: Row Level Security alone chooses the rows. */
   private readonly shared: readonly [BaseLocalRepository<{ id: string }>, string][] = [
     [inject(AccountService), 'accounts'],
@@ -38,6 +41,8 @@ export class DataSyncService {
     [inject(WasteService), 'waste_records'],
     [inject(RecipePreparationService), 'prepared_recipes'],
   ];
+  /** Added later: while its table is missing in Supabase, the rest of the app keeps working. */
+  private readonly optional: readonly [BaseLocalRepository<{ id: string }>, string][] = [[inject(GameScoreService), 'game_scores']];
 
   /** Loads everything the person can see. Throws when Supabase does not answer. */
   async connect(userId: string): Promise<void> {
@@ -50,14 +55,17 @@ export class DataSyncService {
     await Promise.all([
       ...this.shared.map(([repository, table]) => repository.connect(this.table(table, null))),
       ...this.ofHousehold.map(([repository, table]) => repository.connect(this.table(table, householdId))),
+      ...this.optional.map(([repository, table]) => repository.connect(this.table(table, householdId)).catch(() => undefined)),
       this.household.connectName(),
       this.health.connect(),
+      this.music.connect().catch(() => undefined),
     ]);
   }
 
   disconnect(): void {
-    [...this.shared, ...this.ofHousehold].forEach(([repository]) => repository.disconnect());
+    [...this.shared, ...this.ofHousehold, ...this.optional].forEach(([repository]) => repository.disconnect());
     this.health.disconnect();
+    this.music.disconnect();
     this.supabase.userId.set(null);
     this.supabase.householdId.set(null);
   }

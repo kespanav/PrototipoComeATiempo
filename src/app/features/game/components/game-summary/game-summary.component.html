@@ -1,0 +1,29 @@
+<section class="summary" [class.record]="summary().newRecord">
+  @if (summary().newRecord) {
+    <app-confetti-burst />
+  }
+
+  <span class="trophy" aria-hidden="true">{{ summary().newRecord ? '🏆' : '🎯' }}</span>
+  <h2>{{ summary().newRecord ? '¡Nuevo récord!' : '¡Partida terminada!' }}</h2>
+
+  <p class="score">
+    <span class="count" [style.--to]="summary().game.score" aria-hidden="true"></span>
+    <span class="visually-hidden">{{ summary().game.score }}</span>
+    <small>puntos</small>
+  </p>
+
+  <ul class="facts">
+    <li><app-icon name="task_alt" /> {{ summary().game.correct }} de {{ summary().game.total }} palabras</li>
+    @if (summary().previousBest > 0 && !summary().newRecord) {
+      <li><app-icon name="emoji_events" /> Tu récord sigue en {{ summary().previousBest }}</li>
+    }
+    @if (position(); as place) {
+      <li><app-icon name="leaderboard" /> Puesto {{ place }} del hogar</li>
+    }
+  </ul>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="again.emit()"><app-icon name="replay" /> Jugar otra vez</button>
+    <button type="button" class="btn btn-secondary" (click)="menu.emit()"><app-icon name="tune" /> Cambiar de tema</button>
+  </div>
+</section>

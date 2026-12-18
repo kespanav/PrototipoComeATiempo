@@ -1,0 +1,20 @@
+<section class="ranking" aria-labelledby="ranking-title">
+  <h2 id="ranking-title"><app-icon name="leaderboard" /> Ranking del hogar</h2>
+  @if (rows().length > 0) {
+    <ol>
+      @for (row of rows(); track row.memberId; let i = $index) {
+        <li [class.me]="row.memberId === me()" [style.--i]="i">
+          <span class="position" aria-hidden="true">{{ medal(i) }}</span>
+          <span class="avatar" [style.background]="row.avatarColor" aria-hidden="true">{{ initialsOf(row.name) }}</span>
+          <span class="who">
+            <strong>{{ row.name }}@if (row.memberId === me()) { <small> (tú)</small> }</strong>
+            <small>{{ row.games }} {{ row.games === 1 ? 'partida' : 'partidas' }}</small>
+          </span>
+          <span class="best"><strong>{{ row.best }}</strong> <small>pts</small></span>
+        </li>
+      }
+    </ol>
+  } @else {
+    <p class="empty">Todavía nadie ha jugado. ¡Sé la primera persona del ranking!</p>
+  }
+</section>

@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: var(--figure-size, 220px);
+  margin-inline: auto;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gallows {
+  stroke: var(--color-text-secondary);
+  stroke-width: 6;
+  opacity: 0.55;
+}
+
+.rope {
+  stroke-width: 3;
+}
+
+.person {
+  stroke: var(--color-text);
+  stroke-width: 6;
+  transform-origin: 140px 14px;
+}
+
+// Each new part is drawn like a pencil line. With reduced motion it just appears.
+.part {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 0.5s ease-out both;
+}
+
+.face {
+  stroke-width: 2.5;
+  animation: appear 0.3s 0.35s ease-out both;
+
+  .eye {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.lost {
+  .person {
+    stroke: var(--status-pending);
+    animation: swing 1.6s ease-in-out 2;
+  }
+}
+
+.won .person {
+  stroke: var(--color-primary);
+  animation: jump 0.6s ease-out 2;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes swing {
+  25% {
+    transform: rotate(6deg);
+  }
+
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes jump {
+  40% {
+    transform: translateY(-10px);
+  }
+}

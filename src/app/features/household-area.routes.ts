@@ -30,5 +30,10 @@ export const HOUSEHOLD_AREA_ROUTES: Routes = [
     title: 'Desperdicio',
     loadComponent: () => import('./waste-log/pages/waste-log/waste-log.component').then((m) => m.WasteLogComponent),
   },
+  {
+    path: 'juego',
+    title: 'Juego saludable',
+    loadComponent: () => import('./game/pages/game/game.component').then((m) => m.GameComponent),
+  },
   { path: 'familia', loadChildren: () => import('./household/household.routes').then((m) => m.HOUSEHOLD_ROUTES) },
 ];

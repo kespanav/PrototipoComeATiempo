@@ -30,8 +30,11 @@
       [notificationCount]="badges().reminders"
       [menuOpen]="layout.drawerOpen() || !layout.sidebarCompact()"
       [darkMode]="theme.isDark()"
+      [musicPlaying]="music.playing()"
+      [musicOpen]="music.panelOpen()"
       (menuToggle)="layout.toggleMenu()"
       (themeToggle)="theme.toggleMode()"
+      (musicToggle)="music.panelOpen.set(!music.panelOpen())"
       (loggedOut)="auth.logout()"
       (searched)="search($event)"
     />
@@ -39,6 +42,10 @@
       <router-outlet />
     </main>
   </div>
+
+  @if (music.panelOpen()) {
+    <app-music-panel />
+  }
 
   <app-bottom-nav class="bottom-nav" [role]="roles.currentRole()" [activeRoute]="activeRoute()" [badges]="badges()" />
 </div>

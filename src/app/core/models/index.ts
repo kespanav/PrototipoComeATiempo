@@ -15,3 +15,5 @@ export * from './product.model';
 export * from './health-condition.model';
 export * from './recipe.model';
 export * from './food-use.model';
+export * from './game.model';
+export * from './music.model';

@@ -9,7 +9,8 @@
     "test": "ng test",
     "test:api": "node --test scripts/read-list.test.mjs scripts/admin-users.test.mjs",
     "check:lines": "node scripts/check-lines.mjs",
-    "seed:supabase": "node scripts/seed-supabase.mjs"
+    "seed:supabase": "node scripts/seed-supabase.mjs",
+    "music:supabase": "node scripts/upload-music.mjs"
   },
   "prettier": {
     "printWidth": 100,

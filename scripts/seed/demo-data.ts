@@ -1,6 +1,7 @@
 // Demo data of the app, gathered for scripts/seed-supabase.mjs (bundled with esbuild).
 import { DEMO_PASSWORD, createMockAccessLog, createMockAccounts } from '../../src/app/core/data/mock-accounts';
 import { createMockFoods } from '../../src/app/core/data/mock-foods';
+import { createMockGameScores } from '../../src/app/core/data/mock-game-scores';
 import { DEFAULT_HOUSEHOLD_NAME, createMockHousehold } from '../../src/app/core/data/mock-household';
 import { createMockMealPlan, createMockShopping, createMockWaste } from '../../src/app/core/data/mock-organization';
 import { createMockReminders } from '../../src/app/core/data/mock-reminders';
@@ -21,6 +22,7 @@ export function createDemoData(now: Date) {
       shopping_items: createMockShopping(now),
       meal_plan: createMockMealPlan(),
       waste_records: createMockWaste(now),
+      game_scores: createMockGameScores(now),
     },
   };
 }

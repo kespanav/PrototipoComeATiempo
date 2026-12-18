@@ -1,0 +1,77 @@
+@use 'mixins' as mq;
+
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  animation: fade-up 0.3s calc(var(--i) * 40ms) ease-out both;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+
+  &.current {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
+  }
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include mq.focus-ring;
+  }
+}
+
+.emoji {
+  font-size: 1.5rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    @include mq.truncate;
+    font-size: var(--fs-sm);
+  }
+
+  small {
+    color: var(--color-text-secondary);
+    font-size: var(--fs-xs);
+  }
+}
+
+.bars {
+  color: var(--color-primary);
+}
+
+.empty {
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  animation: none;
+}
