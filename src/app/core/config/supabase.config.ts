@@ -8,7 +8,7 @@
  */
 export const SUPABASE_CONFIG = {
   /** Project URL, e.g. `https://xxxxxxxxxxxx.supabase.co` (Project Settings → Data API). */
-  url: 'https://ftrhtactnjbufykbukui.supabase.co',
+  url: '',
   /** Publishable key, starts with `sb_publishable_` (Project Settings → API Keys). */
   publishableKey: 'sb_publishable_1C-c2oLq1NjjONMqBVcyvw_h8zNuXCy',
 } as const;
