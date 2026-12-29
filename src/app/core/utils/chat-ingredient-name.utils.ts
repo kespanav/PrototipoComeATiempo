@@ -39,7 +39,11 @@ export function exactProduct(name: string): Product | undefined {
 export function matchesChatIngredient(name: string, food: FoodItem): boolean {
   if (kindOf(food) === 'preparadas') return sameIngredient(name, food.name) &&
     /\b(cocid[oa]s?|preparad[oa]s?|asad[oa]s?)\b/.test(normalizeText(name));
-  if (sameIngredient(name, food.name) || sameAlias(name, food.name)) return true;
+  return matchesChatIngredientName(name, food.name);
+}
+
+export function matchesChatIngredientName(name: string, other: string): boolean {
+  if (sameIngredient(name, other) || sameAlias(name, other)) return true;
   const product = exactProduct(name);
-  return !!product && exactProduct(food.name)?.id === product.id;
+  return !!product && exactProduct(other)?.id === product.id;
 }

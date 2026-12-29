@@ -39,7 +39,7 @@
             <div class="message assistant-message">
               @if (turn.reply; as reply) {
                 @if (reply.kind === 'recipe') {
-                  <app-recipe-chat-answer [recipe]="reply" [stock]="turn.stock" />
+                  <app-recipe-chat-answer [recipe]="reply" [stock]="turn.stock" (purchaseRequested)="purchaseRequested.emit($event)" />
                 } @else {
                   <p>Solo puedo ayudarte con recetas e ingredientes de cocina. Dime qué plato quieres preparar.</p>
                 }

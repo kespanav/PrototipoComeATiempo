@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { ChatIngredientStock, ChatRecipe } from '@core/models';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChatIngredient, ChatIngredientView, ChatRecipe } from '@core/models';
 import { formatQuantity } from '@core/utils/quantity.utils';
 import { IconComponent } from '@shared/components';
 
@@ -12,7 +12,9 @@ import { IconComponent } from '@shared/components';
 })
 export class RecipeChatAnswerComponent {
   readonly recipe = input.required<ChatRecipe>();
-  readonly stock = input.required<readonly ChatIngredientStock[]>();
+  readonly stock = input.required<readonly ChatIngredientView[]>();
+  readonly purchaseRequested = output<readonly ChatIngredient[]>();
+  protected readonly purchasable = computed(() => this.stock().filter((item) => item.purchaseState === 'add' || item.purchaseState === 'update').map((item) => item.ingredient));
   protected readonly missing = computed(() => this.stock().filter((item) => item.shortage > 0).length);
   protected readonly reviewed = computed(() => this.stock().filter((item) => item.state === 'review').length);
   protected readonly unknown = computed(() => this.stock().filter((item) => item.state === 'unknown').length);

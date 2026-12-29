@@ -8,5 +8,5 @@
 <aside #drawer tabindex="-1" id="recipe-chat-window" class="chat-drawer" [class.open]="open()"
   [attr.inert]="open() ? null : ''" [attr.aria-hidden]="!open()" aria-label="Asistente de cocina">
   <app-recipe-chat [turns]="turns()" [busy]="busy()" [restricted]="restricted()"
-    (sent)="send($event)" (cleared)="clear()" (closed)="close()" />
+    (purchaseRequested)="addMissing($event)" (sent)="send($event)" (cleared)="clear()" (closed)="close()" />
 </aside>

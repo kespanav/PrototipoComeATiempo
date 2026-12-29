@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, computed, inject, model, signal, viewChild } from '@angular/core';
-import { ChatTurn } from '@core/models';
+import { ChatIngredient, ChatTurn } from '@core/models';
 import { ClockService } from '@core/services/clock.service';
 import { FoodService } from '@core/services/food.service';
 import { HealthProfileService } from '@core/services/health-profile.service';
+import { PurchaseService } from '@core/services/purchase.service';
 import { RecipeChatService } from '@core/services/recipe-chat.service';
 import { compareChatIngredient } from '@core/utils/chat-stock.utils';
 import { RecipeChatComponent } from '@features/recipes/components/recipe-chat/recipe-chat.component';
@@ -19,6 +20,7 @@ export class RecipeChatPanelComponent {
   private readonly chat = inject(RecipeChatService);
   private readonly foods = inject(FoodService);
   private readonly clock = inject(ClockService);
+  private readonly purchases = inject(PurchaseService);
   private readonly health = inject(HealthProfileService);
   private readonly history = signal<ChatTurn[]>([]);
   private controller?: AbortController;
@@ -30,7 +32,10 @@ export class RecipeChatPanelComponent {
   protected readonly turns = computed(() => this.history().map((turn) => ({
     ...turn,
     stock: turn.reply?.kind === 'recipe'
-      ? turn.reply.ingredients.map((ingredient) => compareChatIngredient(ingredient, this.foods.items(), this.clock.now()))
+      ? turn.reply.ingredients.map((ingredient) => {
+        const stock = compareChatIngredient(ingredient, this.foods.items(), this.clock.now());
+        return { ...stock, purchaseState: this.purchases.chatPurchaseState(stock) };
+      })
       : [],
   })));
 
@@ -68,6 +73,12 @@ export class RecipeChatPanelComponent {
         this.busy.set(false);
       }
     }
+  }
+
+  protected addMissing(ingredients: readonly ChatIngredient[]): void {
+    if (this.restricted()) return;
+    const stock = ingredients.map((ingredient) => compareChatIngredient(ingredient, this.foods.items(), this.clock.now()));
+    this.purchases.addChatMissing(stock);
   }
 
   protected clear(): void {

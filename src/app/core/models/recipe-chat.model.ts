@@ -32,6 +32,12 @@ export interface ChatIngredientStock {
   shortage: number;
 }
 
+export type ChatPurchaseState = 'none' | 'add' | 'update' | 'listed' | 'check';
+
+export interface ChatIngredientView extends ChatIngredientStock {
+  purchaseState: ChatPurchaseState;
+}
+
 export interface ChatTurnView extends ChatTurn {
-  stock: ChatIngredientStock[];
+  stock: ChatIngredientView[];
 }

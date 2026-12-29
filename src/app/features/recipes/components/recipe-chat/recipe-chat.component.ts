@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, input, output, signal, viewChild } from '@angular/core';
-import { ChatTurnView } from '@core/models';
+import { ChatIngredient, ChatTurnView } from '@core/models';
 import { IconComponent } from '@shared/components';
 import { RecipeChatAnswerComponent } from '../recipe-chat-answer/recipe-chat-answer.component';
 
@@ -14,6 +14,7 @@ export class RecipeChatComponent {
   readonly turns = input.required<readonly ChatTurnView[]>();
   readonly busy = input(false);
   readonly restricted = input(false);
+  readonly purchaseRequested = output<readonly ChatIngredient[]>();
   readonly sent = output<string>();
   readonly cleared = output<void>();
   readonly closed = output<void>();

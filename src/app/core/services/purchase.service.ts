@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { LOCATION_LABELS } from '@core/data/labels';
-import { IngredientMatch, ShoppingItem } from '@core/models';
+import { ChatIngredientStock, ChatPurchaseState, IngredientMatch, ShoppingItem } from '@core/models';
+import { chatPurchasePlan } from '@core/utils/chat-shopping.utils';
 import { purchaseToFood } from '@core/utils/purchase.utils';
 import { formatQuantity } from '@core/utils/quantity.utils';
 import { FoodActionsService } from './food-actions.service';
@@ -27,6 +28,28 @@ export class PurchaseService {
     this.toast.success(`Agregamos a tu lista de compras: ${names}.`);
   }
 
+
+  chatPurchaseState(stock: ChatIngredientStock): ChatPurchaseState {
+    return chatPurchasePlan(stock, this.shopping.items()).state;
+  }
+
+  /** Adds or completes the pending amount for ingredients from a generated recipe. */
+  addChatMissing(ingredients: readonly ChatIngredientStock[]): void {
+    if (!this.role.can('organization:use')) return;
+    let changed = 0;
+    let unchecked = 0;
+    for (const stock of ingredients) {
+      const plan = chatPurchasePlan(stock, this.shopping.items());
+      if (plan.state === 'check') unchecked++;
+      if (plan.state !== 'add' && plan.state !== 'update') continue;
+      const quantity = formatQuantity(plan.quantity, stock.ingredient.unit);
+      if (plan.state === 'add') this.shopping.add(stock.ingredient.name, quantity);
+      else this.shopping.update(plan.itemId, { quantity });
+      changed++;
+    }
+    if (changed) this.toast.success(changed === 1 ? 'Actualizamos tu lista de compras.' : 'Actualizamos ' + changed + ' ingredientes en tu lista de compras.');
+    if (unchecked) this.toast.show('Revisa las cantidades de los ingredientes que ya están en tu lista de compras.', 'info');
+  }
   /** Bought → the food goes to the inventory. Unchecked → that food is taken out again. */
   toggleBought(id: string): void {
     const item = this.shopping.getById(id);

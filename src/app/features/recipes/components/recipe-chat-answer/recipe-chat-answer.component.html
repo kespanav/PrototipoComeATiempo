@@ -10,6 +10,11 @@
     @if (reviewed()) { <p><app-icon name="visibility" [size]="20" /> {{ reviewed() }} ingredientes requieren revisión.</p> }
     @if (unknown()) { <p><app-icon name="info" [size]="20" /> {{ unknown() }} ingredientes requieren comprobar cantidad.</p> }
   </div>
+  @if (purchasable().length) {
+    <button type="button" class="btn btn-primary purchase-all" (click)="purchaseRequested.emit(purchasable())">
+      <app-icon name="shopping_cart" [size]="20" /> Agregar todos los faltantes ({{ purchasable().length }})
+    </button>
+  }
   <h4>Ingredientes</h4>
   <ul class="ingredients">
     @for (row of rows(); track $index) {
@@ -20,6 +25,17 @@
           @for (detail of row.details; track $index) { <small>{{ detail }}</small> }
         </div>
         <span class="status" [class]="'status ' + row.state">{{ row.status }}</span>
+        @if (row.purchaseState === 'add' || row.purchaseState === 'update') {
+          <button type="button" class="btn btn-secondary purchase-one"
+            [attr.aria-label]="'Agregar ' + row.ingredient.name + ' a compras'" (click)="purchaseRequested.emit([row.ingredient])">
+            <app-icon name="add_shopping_cart" [size]="18" />
+            {{ row.purchaseState === 'update' ? 'Completar en compras' : 'Agregar a compras' }}
+          </button>
+        } @else if (row.purchaseState === 'listed') {
+          <span class="purchase-feedback listed"><app-icon name="check_circle" [size]="18" /> En lista de compras</span>
+        } @else if (row.purchaseState === 'check') {
+          <span class="purchase-feedback"><app-icon name="info" [size]="18" /> Revisa la cantidad en compras</span>
+        }
       </li>
     }
   </ul>
