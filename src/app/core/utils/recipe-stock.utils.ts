@@ -1,7 +1,7 @@
 import { FoodItem, FoodUnit, Product } from '@core/models';
 import { convertQuantity } from './unit-conversion.utils';
 
-export function stockInUnit(foods: readonly FoodItem[], product: Product, unit: FoodUnit): { total: number; unknown: boolean } {
+export function stockInUnit(foods: readonly FoodItem[], product: Product | undefined, unit: FoodUnit): { total: number; unknown: boolean } {
   let total = 0;
   let unknown = false;
   for (const food of foods) {

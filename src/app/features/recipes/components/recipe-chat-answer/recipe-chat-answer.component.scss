@@ -1,0 +1,25 @@
+@use 'mixins' as mq;
+
+.answer { display: grid; gap: var(--space-3); min-width: 0; }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+.servings { display: flex; align-items: center; gap: var(--space-1); color: var(--color-text-secondary); font-size: var(--fs-sm); }
+.summary { display: grid; gap: var(--space-1); padding: var(--space-2); background: var(--color-surface-muted); border-radius: var(--radius-sm); }
+.summary p { display: flex; gap: var(--space-2); align-items: center; font-size: var(--fs-sm); }
+.ingredients { display: grid; }
+.ingredients li {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);
+}
+.ingredient { display: flex; flex-wrap: wrap; align-items: baseline; flex: 1 1 125px; gap: var(--space-1) var(--space-2); min-width: 0; }
+.ingredient small { flex-basis: 100%; color: var(--color-text-secondary); }
+.required { color: var(--color-text-secondary); font-size: var(--fs-sm); }
+.status {
+  align-self: flex-start; white-space: normal; font-size: var(--fs-xs); font-weight: 600;
+  background: var(--color-surface-muted); color: var(--color-text-secondary);
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm);
+}
+.status.available { background: var(--color-primary-soft); color: var(--color-primary-text); }
+.status.missing, .status.partial, .status.review { background: var(--status-pending-soft); color: var(--status-pending-text); }
+.steps { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: decimal; font-size: var(--fs-sm); }
+.note { color: var(--color-text-secondary); font-size: var(--fs-xs); }

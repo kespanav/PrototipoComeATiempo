@@ -84,11 +84,15 @@ Si un archivo se pasa: dividir en subcomponentes, utils o estilos globales reuti
 - **Dos inventarios:** productos comprados (`/inventario`) y comidas preparadas (`/inventario/preparadas`).
   El tipo se **calcula** con `kindOf()` (`core/utils/food-kind.utils.ts`), no se guarda. Al marcar una
   receta como preparada se puede guardar una parte, que entra en comidas preparadas.
-- **Subir hoja** (Compras): única parte con servidor. La foto o el PDF (máx. 3 MB) va a la función de Vercel
+- **Subir hoja** (Compras): La foto o el PDF (máx. 3 MB) va a la función de Vercel
   `api/read-list.mjs`, que consulta a Gemini; `ListReaderService` la llama. La clave vive solo en la
   variable `GEMINI_API_KEY` de Vercel: nunca en el código ni en el navegador. Lo leído siempre se
   corrige y confirma antes de agregarlo, y la pantalla avisa que el archivo sale del dispositivo.
   Probar la función con `npm run test:api` (Gemini simulado).
+- **Asistente de cocina** (Recetas): `api/recipe-chat.mjs` reutiliza `GEMINI_API_KEY`. Solo recibe el texto
+  culinario, valida su alcance y devuelve una receta estructurada. `RecipeChatService` la consulta;
+  `chat-stock.utils.ts` compara cantidades localmente (sin enviar inventario ni condiciones de salud).
+  Con condiciones de salud activas solo se muestran las recetas del catálogo revisado.
 - **Juego saludable** (`/juego`, ahorcado): la partida está en `GameService` y los puntajes del hogar (récords y
   ranking) en `GameScoreService` (tabla `game_scores`). Cada palabra de `core/data/game-questions.ts` solo repite la
   orientación general de su condición, y al terminarla se muestra esa fuente oficial. Reglas y puntos: `hangman.utils.ts`.

@@ -1,0 +1,52 @@
+@use 'mixins' as mq;
+
+:host { display: block; min-width: 0; }
+.chat { display: grid; gap: var(--space-3); min-width: 0; }
+.chat-header { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.assistant-icon, .bot-avatar {
+  display: grid; place-items: center; flex: 0 0 auto;
+  color: var(--color-primary-text); background: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+}
+.assistant-icon { width: 54px; height: 54px; }
+.heading { flex: 1; min-width: 0; }
+h2 { font-size: var(--fs-lg); }
+.muted { color: var(--color-text-secondary); font-size: var(--fs-sm); }
+.messages {
+  display: flex; flex-direction: column; position: relative;
+  gap: var(--space-4); min-width: 0; max-height: min(58vh, 560px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--space-3); background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.welcome { display: grid; gap: var(--space-2); padding: var(--space-2); }
+.examples { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.examples .chip { min-height: var(--touch); }
+.turn { display: grid; gap: var(--space-3); min-width: 0; }
+.message {
+  padding: var(--space-3); border-radius: var(--radius-md);
+  overflow-wrap: anywhere; min-width: 0;
+}
+.user {
+  justify-self: end; max-width: 90%; background: var(--color-primary-soft);
+  color: var(--color-text);
+}
+.assistant { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.bot-avatar { width: 34px; height: 34px; }
+.assistant-message {
+  flex: 1; background: var(--color-surface); border: 1px solid var(--color-border);
+}
+.loading { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); }
+.composer { display: flex; gap: var(--space-2); align-items: center; }
+.composer .input { flex: 1; min-width: 0; }
+.composer .btn { flex-shrink: 0; }
+.composer .btn span, .clear span { display: none; }
+.privacy { font-size: var(--fs-xs); }
+.notice {
+  padding: var(--space-3); border-radius: var(--radius-md);
+  background: var(--color-primary-soft); color: var(--color-text);
+}
+@include mq.sm {
+  .composer .btn span, .clear span { display: inline; }
+  .messages { padding: var(--space-4); }
+}

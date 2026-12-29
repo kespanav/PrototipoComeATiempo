@@ -1,24 +1,7 @@
 <div class="page">
   <app-page-header title="Recetas" subtitle="Ideas para usar primero lo que tienes en casa." />
 
-  <section class="card recipe-search" aria-labelledby="recipe-search-title">
-    <h2 id="recipe-search-title"><app-icon name="search" /> ¿Qué quieres preparar?</h2>
-    <div class="search-row">
-      <input #recipeSearch class="input" type="search" aria-label="Buscar receta" placeholder="Ej.: Batido de frutilla, arroz con leche..." [value]="query()" (input)="search(recipeSearch.value)" />
-      @if (query()) {
-        <button type="button" class="btn btn-secondary" (click)="showAll()">Limpiar</button>
-      }
-    </div>
-    <p class="muted" aria-live="polite">
-      @if (query().trim()) {
-        {{ matches().length }} recetas encontradas. Comprueba qué tienes y qué te falta.
-      } @else {
-        Busca en nuestras recetas y compara sus ingredientes con tu inventario.
-      }
-    </p>
-  </section>
-
-  @if (!query().trim()) {
+  <app-recipe-chat-panel />
   <div class="top">
     <section class="card" aria-labelledby="soon-title">
       <h2 id="soon-title"><app-icon name="schedule" /> Para usar pronto</h2>
@@ -55,8 +38,6 @@
     </section>
   </div>
 
-  }
-
   <div class="chip-row" role="group" aria-label="Filtrar recetas">
     @for (option of filters; track option.id) {
       <button type="button" class="chip" [attr.aria-pressed]="filter() === option.id" (click)="filter.set(option.id)">{{ option.label }}</button>
@@ -69,7 +50,7 @@
     }
   </div>
   @if (matches().length === 0) {
-    <app-empty-state icon="restaurant_menu" title="No tenemos una receta así todavía" [message]="query().trim() ? 'No encontramos esa preparación en el catálogo de recetas disponible para ti. Prueba otro nombre.' : 'Prueba con otro alimento o mira todas las recetas.'">
+    <app-empty-state icon="restaurant_menu" title="No tenemos una receta así todavía" message="Prueba con otro alimento o mira todas las recetas.">
       <button type="button" class="btn btn-primary" (click)="showAll()">Ver todas las recetas</button>
     </app-empty-state>
   }

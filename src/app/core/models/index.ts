@@ -17,3 +17,4 @@ export * from './recipe.model';
 export * from './food-use.model';
 export * from './game.model';
 export * from './music.model';
+export * from './recipe-chat.model';

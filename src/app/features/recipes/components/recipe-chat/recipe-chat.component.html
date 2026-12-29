@@ -1,0 +1,60 @@
+<section class="card chat" aria-labelledby="chat-title">
+  <header class="chat-header">
+    <div class="assistant-icon"><app-icon name="smart_toy" [size]="30" /></div>
+    <div class="heading">
+      <h2 id="chat-title">Asistente de cocina</h2>
+      <p class="muted">Con Gemini · Recetas e ingredientes</p>
+    </div>
+    @if (turns().length) {
+      <button type="button" class="btn btn-ghost clear" (click)="clear()" aria-label="Nueva conversación">
+        <app-icon name="add_comment" /> <span>Nueva conversación</span>
+      </button>
+    }
+  </header>
+  @if (restricted()) {
+    <p class="notice">Como indicaste condiciones de salud, consulta las recetas que toman en cuenta tu perfil. Este asistente general no reemplaza a tu médico o nutricionista.</p>
+  } @else {
+    <div class="messages" #chatLog role="log" aria-live="polite" aria-label="Conversación de recetas">
+      @if (!turns().length) {
+        <div class="welcome">
+          <p><strong>¡Hola! ¿Qué quieres preparar hoy?</strong></p>
+          <p class="muted">Dime el plato y te mostraré la receta, los ingredientes que tienes y los que te hacen falta.</p>
+          <div class="examples">
+            <button type="button" class="chip" (click)="ask('Quiero preparar seco de pollo')">Seco de pollo</button>
+            <button type="button" class="chip" (click)="ask('¿Qué ingredientes necesito para una sopa de queso?')">Sopa de queso</button>
+            <button type="button" class="chip" (click)="ask('Quiero preparar batido de frutillas')">Batido de frutillas</button>
+          </div>
+        </div>
+      }
+      @for (turn of turns(); track $index) {
+        <article class="turn">
+          <p class="message user">{{ turn.question }}</p>
+          <div class="assistant">
+            <span class="bot-avatar" aria-hidden="true"><app-icon name="smart_toy" [size]="21" /></span>
+            <div class="message assistant-message">
+              @if (turn.reply; as reply) {
+                @if (reply.kind === 'recipe') {
+                  <app-recipe-chat-answer [recipe]="reply" [stock]="turn.stock" />
+                } @else {
+                  <p>Solo puedo ayudarte con recetas e ingredientes de cocina. Dime qué plato quieres preparar.</p>
+                }
+              } @else if (turn.error) {
+                <p>{{ turn.error }}</p>
+              } @else {
+                <p class="loading"><app-icon name="hourglass_top" /> Consultando la receta...</p>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    <form class="composer" (submit)="submit($event)">
+      <label class="visually-hidden" for="chat-question">¿Qué quieres preparar?</label>
+      <input id="chat-question" class="input" type="text" maxlength="180" autocomplete="off" placeholder="Ej.: ¿Cómo preparo un seco de pollo?" [value]="draft()" (input)="draft.set(question.value)" #question [disabled]="busy()" />
+      <button class="btn btn-primary" type="submit" [disabled]="busy() || draft().trim().length < 3" aria-label="Enviar consulta">
+        <app-icon name="send" /> <span>Enviar</span>
+      </button>
+    </form>
+    <p class="privacy muted">La consulta se envía a Gemini; tu inventario no. No incluyas datos personales. Las cantidades son estimadas y debes revisar los alimentos antes de usarlos.</p>
+  }
+</section>

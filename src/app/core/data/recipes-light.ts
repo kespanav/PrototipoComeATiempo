@@ -3,7 +3,7 @@ import { Recipe } from '@core/models';
 /** Light recipes that also follow the general guidance of `health-conditions.ts`. */
 export const LIGHT_RECIPES: readonly Recipe[] = [
   {
-    id: 'ensalada-frutas', title: 'Ensalada de frutas: frutillas y manzana', emoji: '🍏', minutes: 10, servings: 2,
+    id: 'ensalada-frutas', title: 'Ensalada de frutillas y manzana', emoji: '🍏', minutes: 10, servings: 2,
     summary: 'Fruta fresca, sin azúcar añadida ni lácteos.',
     ingredients: [
       { product: 'frutillas', amount: '9 unidades', use: [9, 'unidades'] },

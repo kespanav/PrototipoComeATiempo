@@ -82,10 +82,10 @@ Las cuentas de ejemplo y su contraseña están en `src/app/core/data/mock-accoun
 1. Crear una clave en [Google AI Studio](https://aistudio.google.com).
 2. En Vercel, dentro del proyecto: **Environment Variables** → `GEMINI_API_KEY` (entorno Production).
    La clave no se escribe en el código ni se sube a GitHub.
-3. Publicar de nuevo. La clave solo la usa la función `api/read-list.mjs`.
+3. Publicar de nuevo. La clave solo la usan las funciones `api/read-list.mjs` y `api/recipe-chat.mjs`.
 
 En local, `ng serve` reenvía `/api` al sitio publicado (`proxy.conf.json`), así que la clave no hace
-falta en la computadora, pero la función ya debe estar publicada. `npm run test:api` prueba la función
+falta en la computadora, pero la función ya debe estar publicada. `npm run test:api` prueba las funciones
 con un Gemini simulado. Sin clave, sin internet o al llegar al límite, la app lo avisa y se puede
 seguir agregando a mano.
 
@@ -99,3 +99,16 @@ seguir agregando a mano.
 - SCSS propio con variables CSS; sin Bootstrap, Tailwind ni Angular Material.
 
 Las reglas completas del proyecto están en [`CLAUDE.md`](CLAUDE.md).
+
+## Asistente de cocina (Gemini)
+
+En `/recetas`, escribe el nombre de un plato o pregunta por sus ingredientes. El chat llama a
+`/api/recipe-chat`, usando la misma variable `GEMINI_API_KEY` de Vercel. No envía el inventario
+ni el perfil de salud a Gemini. Las cantidades se contrastan en Angular con los alimentos registrados;
+los ingredientes pendientes de revisión y las unidades no comparables se indican por separado.
+
+Con Supabase configurado, se valida la sesión del hogar y el perfil de salud en el servidor.
+Las personas con condiciones activas usan las recetas revisadas del catálogo. En modo demo
+sin Supabase, se habilita el chat con limitación de consultas por instancia (no es un control de cuota distribuido).
+Cada consulta debe identificar un plato; el asistente no es un chat de propósito general.
+En desarrollo local, el proxy necesita que la nueva función esté publicada o que se ejecute un servidor local de Vercel.
