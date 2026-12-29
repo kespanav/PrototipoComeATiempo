@@ -109,7 +109,7 @@ los ingredientes pendientes de revisión y las unidades no comparables se indica
 
 Con Supabase configurado, se valida la sesión del hogar y el perfil de salud en el servidor.
 Las personas con condiciones activas usan las recetas revisadas del catálogo. En modo demo
-(el archivo público `supabase.config.ts` no tiene URL), el chat no exige token aunque Vercel tenga las claves de Supabase.
+(el archivo público `supabase-public.mjs` no tiene URL), el chat no exige token aunque Vercel tenga las claves de Supabase.
 El modo se elige en el servidor a partir de la misma configuración de Angular, no de la petición.
 Se limitan las consultas por IP y por instancia; el modo demo no autentica realmente ni tiene una cuota distribuida.
 Cada consulta debe identificar un plato; el asistente no es un chat de propósito general.

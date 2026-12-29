@@ -2,7 +2,7 @@
 
 Prototipo (Angular 21, standalone, signals, zoneless) de una aplicación web responsiva (celular, tablet
 y PC) para registrar alimentos del hogar, recordar **revisarlos** y consultar una guía educativa de
-conservación. Con `core/config/supabase.config.ts` lleno, los datos viven en **Supabase** y se comparten
+conservación. Con `core/config/supabase-public.mjs` lleno (expuesto por `supabase.config.ts`), los datos viven en **Supabase** y se comparten
 entre dispositivos; si no, en `localStorage` con datos semilla (modo demo; las pruebas usan este modo).
 
 ## 1. Reglas de contenido (obligatorias, no se negocian)

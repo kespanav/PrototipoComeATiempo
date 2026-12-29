@@ -1,6 +1,6 @@
 // Gemini generates the recipe; the inventory never leaves the household's browser.
 import { createClient } from '@supabase/supabase-js';
-import { SUPABASE_ENABLED } from '../src/app/core/config/supabase.config.ts';
+import { SUPABASE_ENABLED } from '../src/app/core/config/supabase-public.mjs';
 
 const URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];

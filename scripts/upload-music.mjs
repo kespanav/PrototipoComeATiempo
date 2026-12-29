@@ -8,6 +8,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { build } from 'esbuild';
 import { readFile } from 'node:fs/promises';
+import { SUPABASE_CONFIG } from '../src/app/core/config/supabase-public.mjs';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -17,10 +18,9 @@ const stop = (message) => {
 };
 
 async function main() {
-  const config = await readFile('src/app/core/config/supabase.config.ts', 'utf8');
-  const url = /url: '(https:\/\/[^']+)'/.exec(config)?.[1];
+  const url = SUPABASE_CONFIG.url;
   const key = process.env.SUPABASE_SECRET_KEY?.trim();
-  if (!url) stop('Falta la Project URL en src/app/core/config/supabase.config.ts.');
+  if (!url) stop('Falta la Project URL en src/app/core/config/supabase-public.mjs.');
   if (!key) stop('Falta la clave secreta. En PowerShell: $env:SUPABASE_SECRET_KEY = "sb_secret_..." y vuelve a ejecutar el comando.');
 
   const outfile = resolve('tmp/music-tracks.mjs');

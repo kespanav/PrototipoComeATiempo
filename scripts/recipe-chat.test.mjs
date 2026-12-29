@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { POST, handleRecipeChat, parseRecipe, validateQuestion } from '../api/recipe-chat.mjs';
-import { SUPABASE_ENABLED } from '../src/app/core/config/supabase.config.ts';
+import { SUPABASE_ENABLED } from '../src/app/core/config/supabase-public.mjs';
 
 const dish = {
   kind: 'recipe', title: 'Seco de pollo', servings: 4,

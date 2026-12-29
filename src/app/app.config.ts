@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
     { provide: TitleStrategy, useClass: PageTitleStrategy },
     { provide: LOCALE_ID, useValue: 'es' },
     // Data layer: every service extends BaseLocalRepository. With the Supabase settings filled in
-    // (core/config/supabase.config.ts) the data comes from Supabase after the login; this waits for
+    // (core/config/supabase-public.mjs) the data comes from Supabase after the login; this waits for
     // the session of this tab to come back after a reload before showing any page.
     provideAppInitializer(() => inject(AuthService).restore()),
   ],
