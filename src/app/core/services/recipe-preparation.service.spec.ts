@@ -44,7 +44,7 @@ describe('RecipePreparationService', () => {
 
   it('takes the ingredients out of the inventory', () => {
     service.prepare(recipe('yogur-frutas'), { uses: planned('yogur-frutas') });
-    expect(['f-yogur', 'f-frutillas', 'f-manzanas'].map((id) => foods.getById(id)?.quantity)).toEqual([2, 425, 5]);
+    expect(['f-yogur', 'f-frutillas', 'f-manzanas'].map((id) => foods.getById(id)?.quantity)).toEqual([2, 25, 5]);
   });
 
   it('removes a food that runs out with its reminders, and brings everything back on undo', () => {

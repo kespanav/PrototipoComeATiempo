@@ -53,6 +53,11 @@ describe('PurchaseService', () => {
     expect(shopping.items().length).toBe(before + 1);
   });
 
+  it('adds the missing amount rather than the default purchase quantity', () => {
+    purchases.addMissing([{ product: PRODUCT_BY_ID.manzanas, amount: '4 unidades', state: 'missing', useSoon: false, shortage: { quantity: 2, unit: 'unidades' } }]);
+    expect(shopping.items().find((item) => item.name === 'Manzanas')?.quantity).toBe('2 unidades');
+  });
+
   it('does not let a member undo a purchase registered by someone else', async () => {
     purchases.toggleBought('s-tomates');
     await TestBed.inject(AuthService).login('luis', DEMO_PASSWORD);

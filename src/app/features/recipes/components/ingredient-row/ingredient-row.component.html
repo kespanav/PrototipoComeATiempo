@@ -4,7 +4,8 @@
     <p><strong>{{ ingredient().product.name }}</strong> · {{ ingredient().amount }}</p>
     @switch (ingredient().state) {
       @case ('missing') {
-        <p class="hint">{{ onShoppingList() ? 'Te hace falta, pero ya está en tu lista.' : 'Te hace falta. Puedes agregarlo a tu lista de compras.' }}</p>
+        @if (ingredient().food) { <p class="hint">{{ atHome() }}</p> }
+        <p class="hint">Te hace falta: {{ shortage() }}. {{ onShoppingList() ? 'Ya está en tu lista.' : 'Puedes agregarlo a compras.' }}</p>
       }
       @case ('review-first') {
         <p class="hint">{{ atHome() }} Revisa sus condiciones antes de usarlo; si tienes dudas, no lo consumas.</p>
@@ -13,16 +14,23 @@
         <p class="hint">{{ atHome() }}</p>
       }
     }
+    @if (ingredient().state === 'review-first' && shortage()) { <p class="hint">Además falta: {{ shortage() }}.</p> }
+    @if (ingredient().quantityUnknown) { <p class="hint">No podemos comparar estas unidades. Comprueba la cantidad.</p> }
   </div>
-  @if (ingredient().state === 'available') {
+  @if (ingredient().state === 'available' && !ingredient().quantityUnknown) {
     <app-icon class="state" name="check_circle" />
   } @else if (ingredient().state === 'review-first') {
     <a class="btn btn-secondary" [routerLink]="['/inventario', ingredient().food?.id]">Revisar</a>
-  } @else if (onShoppingList()) {
+  } @else if (ingredient().quantityUnknown) {
+    <a class="btn btn-secondary" [routerLink]="['/inventario', ingredient().food?.id]">Comprobar</a>
+  }
+  @if (ingredient().state === 'missing' || shortage()) {
+  @if (onShoppingList()) {
     <a class="btn btn-ghost" routerLink="/compras"><app-icon name="shopping_cart" [size]="18" /> Ya está en tu lista</a>
   } @else {
     <button type="button" class="btn btn-secondary" (click)="added.emit()" [attr.aria-label]="'Agregar ' + ingredient().product.name + ' a la lista de compras'">
       <app-icon name="add_shopping_cart" [size]="18" /> Agregar a compras
     </button>
+  }
   }
 </div>

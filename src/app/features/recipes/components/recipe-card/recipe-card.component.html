@@ -19,8 +19,11 @@
     }
     @if (missing()) {
       <p class="fact"><app-icon name="shopping_cart" [size]="18" /> <span>Te hace falta: {{ missing() }}</span></p>
-    } @else {
-      <p class="fact complete"><app-icon name="check_circle" [size]="18" /> <span>Tienes los ingredientes en casa</span></p>
+    } @else if (!reviewFirst() && !unknown()) {
+      <p class="fact complete"><app-icon name="check_circle" [size]="18" /> <span>Tienes las cantidades registradas</span></p>
+    }
+    @if (unknown()) {
+      <p class="fact soon"><app-icon name="info" [size]="18" /> <span>Comprueba las cantidades registradas</span></p>
     }
   </div>
 </article>

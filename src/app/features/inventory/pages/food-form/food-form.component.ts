@@ -79,7 +79,10 @@ export class FoodFormComponent implements OnInit {
     const subscription = this.form.controls.date.valueChanges.subscribe(() =>
       this.form.controls.reviewDate.updateValueAndValidity(),
     );
-    this.destroyRef.onDestroy(() => subscription.unsubscribe());
+    const categorySubscription = this.form.controls.category.valueChanges.subscribe((category) => {
+      if (category === 'frutas' && !this.isEdit()) this.form.controls.unit.setValue('unidades');
+    });
+    this.destroyRef.onDestroy(() => { subscription.unsubscribe(); categorySubscription.unsubscribe(); });
   }
 
   protected setKind(kind: FoodKind): void {

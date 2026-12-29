@@ -4,6 +4,7 @@ import { CATEGORY_EMOJI } from '@core/data/labels';
 import { ClockService } from '@core/services/clock.service';
 import { HealthProfileService } from '@core/services/health-profile.service';
 import { RecipeService } from '@core/services/recipe.service';
+import { matchesRecipeQuery } from '@core/utils/recipe-search.utils';
 import { reviewHint } from '@core/utils/review-status.utils';
 import { EmptyStateComponent, IconComponent, PageHeaderComponent, SafetyDisclaimerComponent } from '@shared/components';
 import { RecipeCardComponent } from '../../components/recipe-card/recipe-card.component';
@@ -27,6 +28,7 @@ export class RecipeListComponent {
     { id: 'pronto', label: 'Usan lo de pronto' },
     { id: 'completas', label: 'Tengo todo' },
   ];
+  protected readonly query = signal('');
   protected readonly filter = signal<RecipeFilter>('todas');
   /** Food chosen in "Para usar pronto"; null shows every recipe. */
   protected readonly foodId = signal<string | null>(null);
@@ -45,8 +47,9 @@ export class RecipeListComponent {
     const foodId = this.foodId();
     return this.recipes
       .suggestions()
+      .filter(({ recipe }) => matchesRecipeQuery(recipe, this.query()))
       .filter((match) => filter !== 'pronto' || match.useSoon.length > 0)
-      .filter((match) => filter !== 'completas' || match.missing.length === 0)
+      .filter((match) => filter !== 'completas' || (match.missing.length === 0 && match.ingredients.every((i) => i.state === 'available' && !i.quantityUnknown)))
       .filter((match) => foodId === null || match.ingredients.some(({ food }) => food?.id === foodId));
   });
 
@@ -54,7 +57,14 @@ export class RecipeListComponent {
     this.foodId.update((current) => (current === id ? null : id));
   }
 
+  protected search(value: string): void {
+    this.filter.set('todas');
+    this.foodId.set(null);
+    this.query.set(value);
+  }
+
   protected showAll(): void {
+    this.query.set('');
     this.filter.set('todas');
     this.foodId.set(null);
   }

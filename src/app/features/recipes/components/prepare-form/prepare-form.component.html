@@ -8,22 +8,23 @@
           <div class="text">
             <label [for]="'use-' + i"><strong>{{ row.food.name }}</strong></label>
             <small>Tienes {{ row.stock }}</small>
+            @if (row.approximate) { <small>Equivalencia aproximada del peso registrado.</small> }
           </div>
           <div class="amount">
             <input
               class="input"
               type="number"
-              inputmode="decimal"
-              step="any"
+              [attr.inputmode]="row.wholeFruit ? 'numeric' : 'decimal'"
+              [step]="row.wholeFruit ? 1 : 'any'"
               min="0"
-              [max]="row.food.quantity"
+              [max]="row.max"
               [id]="'use-' + i"
               [value]="row.used ?? ''"
               [attr.aria-describedby]="'use-result-' + i"
               [attr.aria-invalid]="!row.valid"
               (input)="change(i, $event)"
             />
-            <span>{{ row.food.unit | label: 'unit' }}</span>
+            <span>{{ row.unit | label: 'unit' }}</span>
           </div>
           <p class="result" [class.error]="!row.valid" [id]="'use-result-' + i" aria-live="polite">
             @if (row.valid) {
@@ -31,7 +32,7 @@
             } @else if (row.used === null) {
               Escribe cuánto usaste.
             } @else {
-              Escribe una cantidad entre 0 y lo que tienes.
+              Escribe una cantidad válida entre 0 y lo que tienes.
             }
           </p>
         </li>
@@ -42,7 +43,7 @@
   }
 
   @if (missing()) {
-    <p class="muted">No se descuenta, porque no está en tu inventario: {{ missing() }}.</p>
+    <p class="muted">No tienes la cantidad completa de: {{ missing() }}.</p>
   }
   @if (hasReviewFirst()) {
     <p class="note-accent">Uno de los alimentos está pendiente de revisión. Comprueba sus condiciones antes de consumirlo; si tienes dudas, no lo consumas.</p>

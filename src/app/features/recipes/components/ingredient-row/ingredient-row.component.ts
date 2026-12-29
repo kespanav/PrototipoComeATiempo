@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CATEGORY_EMOJI } from '@core/data/labels';
 import { IngredientMatch } from '@core/models';
 import { reviewHint } from '@core/utils/review-status.utils';
+import { displayFoodQuantity } from '@core/utils/fruit-quantity.utils';
 import { formatQuantity } from '@core/utils/quantity.utils';
 import { IconComponent } from '@shared/components';
 
@@ -21,9 +22,14 @@ export class IngredientRowComponent {
   readonly added = output<void>();
 
   protected readonly emoji = computed(() => CATEGORY_EMOJI[this.ingredient().product.category]);
+  protected readonly shortage = computed(() => {
+    const shortage = this.ingredient().shortage;
+    return shortage ? formatQuantity(shortage.quantity, shortage.unit) : '';
+  });
   protected readonly atHome = computed(() => {
     const food = this.ingredient().food;
     if (!food) return '';
-    return `En casa: ${food.name}, ${formatQuantity(food.quantity, food.unit)}. ${reviewHint(food.reviewDate, this.now())}.`;
+    const display = displayFoodQuantity(food);
+    return `En casa: ${food.name}, ${display.approximate ? 'aprox. ' : ''}${formatQuantity(display.quantity, display.unit)}. ${reviewHint(food.reviewDate, this.now())}.`;
   });
 }

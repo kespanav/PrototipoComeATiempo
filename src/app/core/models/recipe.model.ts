@@ -37,6 +37,8 @@ export interface IngredientMatch {
   food?: FoodItem;
   /** Its review date is close, so it should be used first. */
   useSoon: boolean;
+  shortage?: { quantity: number; unit: FoodUnit };
+  quantityUnknown?: boolean;
 }
 
 /** A recipe compared with the household inventory. */

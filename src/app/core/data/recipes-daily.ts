@@ -5,7 +5,7 @@ export const DAILY_RECIPES: readonly Recipe[] = [
   {
     id: 'batido-frutilla', title: 'Batido de frutilla', emoji: '🥤', minutes: 5, servings: 2,
     summary: 'Una forma rápida de aprovechar la leche y las frutillas.',
-    ingredients: [{ product: 'leche', amount: '2 tazas', use: [500, 'ml'] }, { product: 'frutillas', amount: '1 taza', use: [150, 'g'] }],
+    ingredients: [{ product: 'leche', amount: '2 tazas', use: [500, 'ml'] }, { product: 'frutillas', amount: '9 unidades', use: [9, 'unidades'] }],
     basics: ['Hielo (opcional)', 'Canela (opcional)'],
     steps: [
       'Lávate las manos y lava las frutillas con agua potable. Quítales las hojas.',
@@ -20,7 +20,7 @@ export const DAILY_RECIPES: readonly Recipe[] = [
     summary: 'Desayuno o refrigerio sin cocción y sin azúcar añadida.',
     ingredients: [
       { product: 'yogur', amount: '2 unidades', use: [2, 'unidades'] },
-      { product: 'frutillas', amount: '½ taza', use: [75, 'g'] },
+      { product: 'frutillas', amount: '5 unidades', use: [5, 'unidades'] },
       { product: 'manzanas', amount: '1 unidad', use: [1, 'unidades'] },
     ],
     basics: ['Canela (opcional)'],

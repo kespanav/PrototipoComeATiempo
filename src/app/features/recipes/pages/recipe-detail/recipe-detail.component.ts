@@ -48,7 +48,7 @@ export class RecipeDetailComponent {
     (this.match()?.ingredients ?? []).map((ingredient) => ({ ingredient, onList: this.shopping.hasPending(ingredient.product) })),
   );
   protected readonly toBuy = computed(() =>
-    this.rows().filter(({ ingredient, onList }) => ingredient.state === 'missing' && !onList).map(({ ingredient }) => ingredient),
+    this.rows().filter(({ ingredient, onList }) => (ingredient.state === 'missing' || !!ingredient.shortage) && !onList).map(({ ingredient }) => ingredient),
   );
   protected readonly reason = computed(() =>
     (this.match()?.useSoon ?? []).map((food) => `${food.name} (${reviewHint(food.reviewDate, this.now()).toLowerCase()})`).join(', '),

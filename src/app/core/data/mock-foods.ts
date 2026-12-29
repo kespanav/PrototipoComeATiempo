@@ -29,7 +29,7 @@ export function createMockFoods(now: Date): FoodItem[] {
       reviewDate: review(2), addedBy: 'm-maria', createdAt: ago(1, 15),
     },
     {
-      id: 'f-frutillas', name: 'Frutillas', category: 'frutas', quantity: 500, unit: 'g',
+      id: 'f-frutillas', name: 'Frutillas', category: 'frutas', quantity: 30, unit: 'unidades',
       dateType: 'compra', date: addHours(now, -2).toISOString(), storedAt: addHours(now, -2).toISOString(),
       location: 'refrigerador', reviewDate: review(4), addedBy: 'm-luis', createdAt: addHours(now, -2).toISOString(),
     },

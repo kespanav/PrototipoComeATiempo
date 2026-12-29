@@ -27,7 +27,8 @@ export function isProduct(text: string, product: Product): boolean {
 /** Cooked dishes never count as a raw ingredient: "Arroz con menestra" is not rice. */
 export function foodIsProduct(food: Pick<FoodItem, 'name' | 'category'>, product: Product): boolean {
   const preparedMismatch = (food.category === 'preparados') !== (product.category === 'preparados');
-  return !preparedMismatch && isProduct(food.name, product);
+  const known = findProduct(food.name);
+  return !preparedMismatch && (known ? known.id === product.id : isProduct(food.name, product));
 }
 
 /** Most specific known product for a free text ("Leche sin lactosa" before "Leche"). */

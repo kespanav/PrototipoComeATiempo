@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { CATEGORY_EMOJI } from '@core/data/labels';
 import { ConsumptionLine, Preparation, STORAGE_LOCATIONS, StorageLocation } from '@core/models';
-import { remainingAfter } from '@core/utils/consumption.utils';
+import { remainingAfter, roundQuantity } from '@core/utils/consumption.utils';
+import { displayFoodQuantity, fruitCountFactor } from '@core/utils/fruit-quantity.utils';
 import { formatQuantity } from '@core/utils/quantity.utils';
 import { LabelPipe } from '@shared/pipes/label.pipe';
 
@@ -20,21 +21,34 @@ export class PrepareFormComponent {
   readonly confirmed = output<Preparation>();
   readonly cancelled = output<void>();
 
-  private readonly amounts = linkedSignal(() => this.lines().map((line) => line.quantity));
+  private readonly amounts = linkedSignal(() => this.lines().map(({ food, quantity }) => {
+    const factor = fruitCountFactor(food);
+    if (quantity === null) return null;
+    return factor === null ? quantity : Math.min(Math.round(quantity * factor), Math.floor(food.quantity * factor + 0.000001));
+  }));
 
   protected readonly rows = computed(() =>
     this.lines().map(({ food, reviewFirst }, index) => {
       const used = this.amounts()[index];
-      const valid = used !== null && used >= 0 && used <= food.quantity;
-      const rest = valid ? remainingAfter(food.quantity, used) : 0;
+      const display = displayFoodQuantity(food);
+      const factor = fruitCountFactor(food);
+      const max = display.approximate ? Math.floor(food.quantity * (factor ?? 1) + 0.000001) : display.quantity;
+      const valid = used !== null && used >= 0 && used <= max &&
+        (display.unit !== 'unidades' || food.category !== 'frutas' || Number.isInteger(used));
+      const rest = valid ? remainingAfter(display.quantity, used) : 0;
       return {
         food,
+        unit: display.unit,
+        max,
+        wholeFruit: food.category === 'frutas' && display.unit === 'unidades',
+        actualUsed: used === null ? 0 : factor === null ? used : Math.min(food.quantity, roundQuantity(used / factor)),
+        approximate: display.approximate,
         reviewFirst,
         used,
         valid,
         emoji: CATEGORY_EMOJI[food.category],
-        stock: formatQuantity(food.quantity, food.unit),
-        result: rest > 0 ? `Te quedará: ${formatQuantity(rest, food.unit)}` : 'Se termina y sale del inventario',
+        stock: `${display.approximate ? 'aprox. ' : ''}${formatQuantity(display.quantity, display.unit)}`,
+        result: rest > 0 ? `Te quedará: ${display.approximate ? 'aprox. ' : ''}${formatQuantity(rest, display.unit)}` : 'Se termina y sale del inventario',
       };
     }),
   );
@@ -60,7 +74,7 @@ export class PrepareFormComponent {
     event.preventDefault();
     if (!this.valid()) return;
     this.confirmed.emit({
-      uses: this.rows().map(({ food, used }) => ({ foodId: food.id, quantity: used ?? 0 })),
+      uses: this.rows().map(({ food, actualUsed }) => ({ foodId: food.id, quantity: actualUsed })),
       leftover: this.keeps() ? { portions: this.portions(), location: this.location() } : undefined,
     });
   }

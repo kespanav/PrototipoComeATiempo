@@ -7,7 +7,7 @@ export const PRODUCTS: readonly Product[] = [
   { id: 'yogur', name: 'Yogur natural', aliases: ['yogur', 'yogurt'], category: 'lacteos', location: 'refrigerador', quantity: 4, unit: 'unidades', same: { g: 500, paquetes: 1, l: 0.5, porciones: 4 } },
   { id: 'queso', name: 'Queso fresco', aliases: ['queso'], category: 'lacteos', location: 'refrigerador', quantity: 250, unit: 'g', same: { unidades: 1, paquetes: 1, porciones: 8 } },
   { id: 'huevos', name: 'Huevos', category: 'otros', location: 'refrigerador', quantity: 12, unit: 'unidades', same: { paquetes: 1, g: 600 } },
-  { id: 'frutillas', name: 'Frutillas', aliases: ['fresas'], category: 'frutas', location: 'refrigerador', quantity: 500, unit: 'g', same: { paquetes: 1, unidades: 30, porciones: 3 } },
+  { id: 'frutillas', name: 'Frutillas', aliases: ['fresas'], category: 'frutas', location: 'refrigerador', quantity: 30, unit: 'unidades', same: { g: 500, paquetes: 1, porciones: 3 } },
   { id: 'manzanas', name: 'Manzanas', category: 'frutas', location: 'refrigerador', quantity: 4, unit: 'unidades', same: { g: 600, paquetes: 1 } },
   { id: 'platanos', name: 'Plátanos', aliases: ['guineo', 'banana', 'banano'], category: 'frutas', location: 'despensa', quantity: 6, unit: 'unidades' },
   { id: 'naranjas', name: 'Naranjas', category: 'frutas', location: 'refrigerador', quantity: 6, unit: 'unidades', same: { g: 900, paquetes: 1 } },

@@ -21,7 +21,7 @@ export class PurchaseService {
   /** Adds the ingredients that are not on the list yet. */
   addMissing(ingredients: readonly IngredientMatch[]): void {
     const pending = ingredients.filter(({ product }) => !this.shopping.hasPending(product));
-    pending.forEach(({ product }) => this.shopping.add(product.name, formatQuantity(product.quantity, product.unit)));
+    pending.forEach(({ product, shortage }) => this.shopping.add(product.name, formatQuantity(shortage?.quantity ?? product.quantity, shortage?.unit ?? product.unit)));
     if (pending.length === 0) return;
     const names = pending.map(({ product }) => product.name).join(', ');
     this.toast.success(`Agregamos a tu lista de compras: ${names}.`);
