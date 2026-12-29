@@ -1,11 +1,11 @@
 import { Injectable, InjectionToken, inject, signal } from '@angular/core';
 import { SupabaseClient, createClient } from '@supabase/supabase-js';
-import { SUPABASE_CONFIG } from '@core/config/supabase.config';
+import { SUPABASE_CONFIG, SUPABASE_ENABLED } from '@core/config/supabase.config';
 
 /** True when the data lives in Supabase; false keeps the demo in this browser (the tests use false). */
 export const USE_SUPABASE = new InjectionToken<boolean>('USE_SUPABASE', {
   providedIn: 'root',
-  factory: () => /^https:\/\/\w+\.supabase\.co$/.test(SUPABASE_CONFIG.url),
+  factory: () => SUPABASE_ENABLED,
 });
 
 /** Connection to Supabase, created the first time it is needed. */

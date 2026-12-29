@@ -12,3 +12,6 @@ export const SUPABASE_CONFIG = {
   /** Publishable key, starts with `sb_publishable_` (Project Settings → API Keys). */
   publishableKey: 'sb_publishable_1C-c2oLq1NjjONMqBVcyvw_h8zNuXCy',
 } as const;
+
+/** Public deployment mode, shared by Angular and the recipe endpoint. */
+export const SUPABASE_ENABLED = /^https:\/\/\w+\.supabase\.co$/.test(SUPABASE_CONFIG.url);

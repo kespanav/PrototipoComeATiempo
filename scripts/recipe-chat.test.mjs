@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { POST, parseRecipe, validateQuestion } from '../api/recipe-chat.mjs';
+import { POST, handleRecipeChat, parseRecipe, validateQuestion } from '../api/recipe-chat.mjs';
+import { SUPABASE_ENABLED } from '../src/app/core/config/supabase.config.ts';
 
 const dish = {
   kind: 'recipe', title: 'Seco de pollo', servings: 4,
@@ -13,10 +14,13 @@ const dish = {
 };
 const answer = (payload) => Response.json({ steps: [{ type: 'model_output', content: [{ text: JSON.stringify(payload) }] }] });
 let calls, ip = 0;
-const send = (body, headers = {}) => POST(new Request('https://app.test/api/recipe-chat', {
-  method: 'POST', headers: { 'sec-fetch-site': 'same-origin', 'x-forwarded-for': 'test-' + ip++, ...headers },
-  body: JSON.stringify(body),
-}));
+const send = (body, headers = {}, requiresSession = false) => {
+  const request = new Request('https://app.test/api/recipe-chat', {
+    method: 'POST', headers: { 'sec-fetch-site': 'same-origin', 'x-forwarded-for': 'test-' + ip++, ...headers },
+    body: JSON.stringify(body),
+  });
+  return requiresSession === 'deployment' ? POST(request) : handleRecipeChat(request, requiresSession);
+};
 const mock = (reply) => {
   globalThis.fetch = async (url, options) => {
     calls.push({ url, headers: options.headers, body: JSON.parse(options.body) });
@@ -80,7 +84,7 @@ test('validates auth configuration and Gemini key before calling the model', asy
   process.env.GEMINI_API_KEY = 'fake-key';
   process.env.SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SECRET_KEY = 'fake-secret';
-  assert.equal((await send({ question: 'Sopa de queso' })).status, 403);
+  assert.equal((await send({ question: 'Sopa de queso' }, {}, true)).status, 403);
   assert.equal(calls.length, 0);
 });
 
@@ -111,15 +115,52 @@ test('allows a signed-in household member and blocks administrators, blocked acc
     return answer(dish);
   };
   const headers = { authorization: 'Bearer demo-token' };
-  assert.equal((await send({ question: 'Seco de pollo' }, headers)).status, 200);
+  assert.equal((await send({ question: 'Seco de pollo' }, headers, true)).status, 200);
   assert.equal(calls.length, 1);
   assert.deepEqual(JSON.parse(calls[0].body.input[1].text), { consulta: 'Seco de pollo' });
   conditions = ['diabetes'];
-  assert.deepEqual(await (await send({ question: 'Sopa de queso' }, headers)).json(), { code: 'health' });
+  assert.deepEqual(await (await send({ question: 'Sopa de queso' }, headers, true)).json(), { code: 'health' });
   conditions = [];
   account = { memberId: 'm-maria', blocked: true };
-  assert.equal((await send({ question: 'Sopa de queso' }, headers)).status, 403);
+  assert.equal((await send({ question: 'Sopa de queso' }, headers, true)).status, 403);
   account = { blocked: false };
-  assert.equal((await send({ question: 'Sopa de queso' }, headers)).status, 403);
+  assert.equal((await send({ question: 'Sopa de queso' }, headers, true)).status, 403);
   assert.equal(calls.length, 1);
+});
+
+test('regression: demo accepts a recipe with Supabase server credentials present and no token', async () => {
+  process.env.SUPABASE_URL = 'https://example.supabase.co';
+  process.env.SUPABASE_SECRET_KEY = 'fake-secret';
+  const response = await send({ question: 'Seco de pollo' }, {}, false);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), dish);
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.includes('generativelanguage.googleapis.com'));
+});
+
+test('real deployment never falls back to demo when a token is missing or invalid', async () => {
+  process.env.SUPABASE_URL = 'https://example.supabase.co';
+  process.env.SUPABASE_SECRET_KEY = 'fake-secret';
+  assert.equal((await send({ question: 'Sopa de queso' }, {}, true)).status, 403);
+  assert.equal((await send({ question: 'Sopa de queso', demo: true }, {}, true)).status, 400);
+  assert.equal(calls.length, 0);
+  let authCalls = 0;
+  globalThis.fetch = async (input) => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    assert.equal(url.pathname, '/auth/v1/user');
+    authCalls++;
+    return Response.json({ code: 'bad_jwt' }, { status: 401 });
+  };
+  const headers = { authorization: 'Bearer invalid-token' };
+  assert.equal((await send({ question: 'Sopa de queso' }, headers, true)).status, 403);
+  assert.equal((await send({ question: 'Sopa de queso' }, headers, false)).status, 403);
+  assert.equal(authCalls, 2);
+});
+
+test('deployed POST derives its authentication mode from the public app configuration', async () => {
+  process.env.SUPABASE_URL = 'https://example.supabase.co';
+  process.env.SUPABASE_SECRET_KEY = 'fake-secret';
+  const response = await send({ question: 'Seco de pollo' }, {}, 'deployment');
+  assert.equal(response.status, SUPABASE_ENABLED ? 403 : 200);
+  assert.equal(calls.length, SUPABASE_ENABLED ? 0 : 1);
 });

@@ -1,5 +1,6 @@
 // Gemini generates the recipe; the inventory never leaves the household's browser.
 import { createClient } from '@supabase/supabase-js';
+import { SUPABASE_ENABLED } from '../src/app/core/config/supabase.config.ts';
 
 const URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
@@ -65,13 +66,19 @@ export function parseRecipe(interaction) {
   return { kind: 'recipe', title: result.title.trim(), servings: result.servings, ingredients, steps: result.steps.map((step) => step.trim()) };
 }
 
-async function authorize(request) {
+async function authorize(request, requiresSession) {
+  const authorization = request.headers.get('authorization');
+  const token = authorization?.match(/^Bearer (.+)$/i)?.[1]?.trim();
+  // Demo is selected by server-side deployment configuration, never by a client flag.
+  // A browser without Supabase cannot obtain a token even if the Vercel environment has admin keys.
+  if (!requiresSession && authorization === null) {
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    return { id: 'demo:' + ip, demo: true };
+  }
+  if (!token) return { code: 'forbidden' };
   const url = process.env.SUPABASE_URL;
   const secret = process.env.SUPABASE_SECRET_KEY;
-  if (!url && !secret) return { id: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'demo' };
   if (!url || !secret) return { code: 'config' };
-  const token = request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];
-  if (!token) return { code: 'forbidden' };
   const db = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data } = await db.auth.getUser(token);
   if (!data?.user) return { code: 'forbidden' };
@@ -80,15 +87,15 @@ async function authorize(request) {
   const { data: health, error } = await db.from('health_profiles').select('conditions').eq('user_id', data.user.id).maybeSingle();
   if (error) return { code: 'service' };
   if (health?.conditions?.length) return { code: 'health' };
-  return { id: data.user.id };
+  return { id: 'user:' + data.user.id };
 }
 
-function allowed(id) {
+function allowed(id, limit = 8) {
   const now = Date.now();
   for (const [key, entry] of requests) if (entry.until <= now) requests.delete(key);
   if (requests.size >= 2000 && !requests.has(id)) return false;
   const entry = requests.get(id) ?? { count: 0, until: now + 60_000 };
-  if (entry.count >= 8) return false;
+  if (entry.count >= limit) return false;
   requests.set(id, { ...entry, count: entry.count + 1 });
   return true;
 }
@@ -114,6 +121,11 @@ async function ask(model, key, question) {
 }
 
 export async function POST(request) {
+  return handleRecipeChat(request, SUPABASE_ENABLED);
+}
+
+/** Shared by the deployed route and tests for both deployment modes. */
+export async function handleRecipeChat(request, requiresSession) {
   const site = request.headers.get('sec-fetch-site');
   if (site && site !== 'same-origin') return fail(403, 'forbidden');
   const raw = await request.text().catch(() => '');
@@ -125,9 +137,9 @@ export async function POST(request) {
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) return fail(503, 'key');
   let identity;
-  try { identity = await authorize(request); } catch { return fail(503, 'service'); }
+  try { identity = await authorize(request, requiresSession); } catch { return fail(503, 'service'); }
   if (identity.code) return fail(identity.code === 'service' || identity.code === 'config' ? 503 : 403, identity.code);
-  if (!allowed(identity.id)) return fail(429, 'limit');
+  if (!allowed(identity.id) || (identity.demo && !allowed('demo:global', 60))) return fail(429, 'limit');
   let code = 'service';
   for (const model of MODELS) {
     const reply = await ask(model, key, question);

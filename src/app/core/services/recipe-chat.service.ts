@@ -19,6 +19,7 @@ export class RecipeChatService {
   async ask(question: string, signal: AbortSignal): Promise<ChatReply> {
     if (!navigator.onLine) throw new Error('Conéctate a internet para consultar una receta.');
     const token = this.supabase.enabled ? await this.supabase.accessToken() : undefined;
+    if (this.supabase.enabled && !token) throw new Error(ERRORS['forbidden']);
     const response = await fetch('/api/recipe-chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
