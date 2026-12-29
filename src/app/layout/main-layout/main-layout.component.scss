@@ -2,6 +2,7 @@
 
 .shell {
   min-height: 100dvh;
+  --chat-left: 0px;
 }
 
 .skip-link {
@@ -65,6 +66,7 @@ main:focus {
 }
 
 @include mq.md {
+  .shell { --chat-left: var(--sidebar-compact-width); }
   .sidebar {
     transform: none;
     width: var(--sidebar-compact-width);
@@ -85,6 +87,7 @@ main:focus {
 }
 
 @include mq.lg {
+  .shell { --chat-left: var(--sidebar-width); }
   .sidebar {
     width: var(--sidebar-width);
   }
@@ -94,6 +97,7 @@ main:focus {
   }
 
   .collapsed {
+    --chat-left: var(--sidebar-compact-width);
     .sidebar {
       width: var(--sidebar-compact-width);
     }

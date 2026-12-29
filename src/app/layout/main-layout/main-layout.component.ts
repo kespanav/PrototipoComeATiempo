@@ -14,6 +14,7 @@ import { ThemeService } from '@core/services/theme.service';
 import { ToastService } from '@core/services/toast.service';
 import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
 import { MusicPanelComponent } from '../music-panel/music-panel.component';
+import { RecipeChatPanelComponent } from '../recipe-chat-panel/recipe-chat-panel.component';
 import { activeNavRoute } from '../navigation.config';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { TopbarComponent } from '../topbar/topbar.component';
@@ -23,7 +24,7 @@ const NOTIFIED_KEY = 'come-a-tiempo:review-notice';
 /** Shell inherited by every internal page: sidebar + topbar + bottom-nav + outlet. */
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, BottomNavComponent, MusicPanelComponent],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, BottomNavComponent, MusicPanelComponent, RecipeChatPanelComponent],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

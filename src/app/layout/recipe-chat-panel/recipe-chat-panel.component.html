@@ -1,0 +1,11 @@
+<button #launcher type="button" class="launcher" [attr.aria-expanded]="open()" aria-controls="recipe-chat-window"
+  [attr.tabindex]="open() ? -1 : null"
+  [attr.aria-label]="open() ? 'Cerrar asistente de cocina' : 'Abrir asistente de cocina'"
+  [title]="open() ? 'Cerrar asistente de cocina' : 'Asistente de cocina'" (click)="toggle()">
+  <app-icon [name]="open() ? 'close' : 'smart_toy'" [size]="29" />
+</button>
+
+<div id="recipe-chat-window" class="floating-panel" [hidden]="!open()">
+  <app-recipe-chat [turns]="turns()" [busy]="busy()" [restricted]="restricted()"
+    (sent)="send($event)" (cleared)="clear()" (closed)="close()" />
+</div>

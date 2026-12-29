@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { ChatTurn } from '@core/models';
 import { ClockService } from '@core/services/clock.service';
 import { FoodService } from '@core/services/food.service';
 import { HealthProfileService } from '@core/services/health-profile.service';
 import { RecipeChatService } from '@core/services/recipe-chat.service';
 import { compareChatIngredient } from '@core/utils/chat-stock.utils';
-import { RecipeChatComponent } from '../../components/recipe-chat/recipe-chat.component';
+import { RecipeChatComponent } from '@features/recipes/components/recipe-chat/recipe-chat.component';
+import { IconComponent } from '@shared/components';
 
 @Component({
   selector: 'app-recipe-chat-panel',
-  imports: [RecipeChatComponent],
+  imports: [RecipeChatComponent, IconComponent],
   templateUrl: './recipe-chat-panel.component.html',
   styleUrl: './recipe-chat-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +22,8 @@ export class RecipeChatPanelComponent {
   private readonly health = inject(HealthProfileService);
   private readonly history = signal<ChatTurn[]>([]);
   private controller?: AbortController;
+  protected readonly open = signal(false);
+  private readonly launcher = viewChild<ElementRef<HTMLButtonElement>>('launcher');
   protected readonly restricted = computed(() => this.health.conditionIds().length > 0);
   protected readonly busy = signal(false);
   protected readonly turns = computed(() => this.history().map((turn) => ({
@@ -32,6 +35,16 @@ export class RecipeChatPanelComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.controller?.abort());
+  }
+
+  protected toggle(): void {
+    if (this.open()) this.close();
+    else this.open.set(true);
+  }
+
+  protected close(): void {
+    this.open.set(false);
+    this.launcher()?.nativeElement.focus();
   }
 
   protected async send(question: string): Promise<void> {

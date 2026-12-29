@@ -16,6 +16,7 @@ export class RecipeChatComponent {
   readonly restricted = input(false);
   readonly sent = output<string>();
   readonly cleared = output<void>();
+  readonly closed = output<void>();
   protected readonly draft = signal('');
   private readonly log = viewChild<ElementRef<HTMLElement>>('chatLog');
   private wasBusy = false;

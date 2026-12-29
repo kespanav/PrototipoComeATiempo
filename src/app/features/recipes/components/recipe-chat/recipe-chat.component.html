@@ -1,15 +1,20 @@
 <section class="card chat" aria-labelledby="chat-title">
   <header class="chat-header">
-    <div class="assistant-icon"><app-icon name="smart_toy" [size]="30" /></div>
+    <div class="assistant-icon"><app-icon name="smart_toy" [size]="25" /></div>
     <div class="heading">
       <h2 id="chat-title">Asistente de cocina</h2>
       <p class="muted">Con Gemini · Recetas e ingredientes</p>
     </div>
-    @if (turns().length) {
-      <button type="button" class="btn btn-ghost clear" (click)="clear()" aria-label="Nueva conversación">
-        <app-icon name="add_comment" /> <span>Nueva conversación</span>
+    <div class="header-actions">
+      @if (turns().length) {
+        <button type="button" class="icon-btn" (click)="clear()" aria-label="Nueva conversación" title="Nueva conversación">
+          <app-icon name="add_comment" />
+        </button>
+      }
+      <button type="button" class="icon-btn" (click)="closed.emit()" aria-label="Cerrar asistente" title="Cerrar">
+        <app-icon name="close" />
       </button>
-    }
+    </div>
   </header>
   @if (restricted()) {
     <p class="notice">Como indicaste condiciones de salud, consulta las recetas que toman en cuenta tu perfil. Este asistente general no reemplaza a tu médico o nutricionista.</p>
@@ -52,7 +57,7 @@
       <label class="visually-hidden" for="chat-question">¿Qué quieres preparar?</label>
       <input id="chat-question" class="input" type="text" maxlength="180" autocomplete="off" placeholder="Ej.: ¿Cómo preparo un seco de pollo?" [value]="draft()" (input)="draft.set(question.value)" #question [disabled]="busy()" />
       <button class="btn btn-primary" type="submit" [disabled]="busy() || draft().trim().length < 3" aria-label="Enviar consulta">
-        <app-icon name="send" /> <span>Enviar</span>
+        <app-icon name="send" />
       </button>
     </form>
     <p class="privacy muted">La consulta se envía a Gemini; tu inventario no. No incluyas datos personales. Las cantidades son estimadas y debes revisar los alimentos antes de usarlos.</p>

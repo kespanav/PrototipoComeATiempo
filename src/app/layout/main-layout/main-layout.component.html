@@ -43,6 +43,10 @@
     </main>
   </div>
 
+  @if (inHousehold()) {
+    <app-recipe-chat-panel />
+  }
+
   @if (music.panelOpen()) {
     <app-music-panel />
   }

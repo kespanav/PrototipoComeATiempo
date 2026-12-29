@@ -6,14 +6,13 @@ import { HealthProfileService } from '@core/services/health-profile.service';
 import { RecipeService } from '@core/services/recipe.service';
 import { reviewHint } from '@core/utils/review-status.utils';
 import { EmptyStateComponent, IconComponent, PageHeaderComponent, SafetyDisclaimerComponent } from '@shared/components';
-import { RecipeChatPanelComponent } from '../recipe-chat-panel/recipe-chat-panel.component';
 import { RecipeCardComponent } from '../../components/recipe-card/recipe-card.component';
 
 type RecipeFilter = 'todas' | 'pronto' | 'completas';
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [RouterLink, PageHeaderComponent, SafetyDisclaimerComponent, EmptyStateComponent, IconComponent, RecipeCardComponent, RecipeChatPanelComponent],
+  imports: [RouterLink, PageHeaderComponent, SafetyDisclaimerComponent, EmptyStateComponent, IconComponent, RecipeCardComponent],
   templateUrl: './recipe-list.component.html',
   styleUrl: './recipe-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
