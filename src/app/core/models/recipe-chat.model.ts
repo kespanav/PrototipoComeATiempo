@@ -8,13 +8,14 @@ export interface ChatIngredient {
 
 export interface ChatRecipe {
   kind: 'recipe';
+  corrected?: boolean;
   title: string;
   servings: number;
   ingredients: ChatIngredient[];
   steps: string[];
 }
 
-export type ChatReply = ChatRecipe | { kind: 'out_of_scope' };
+export type ChatReply = ChatRecipe | { kind: 'clarification'; title: string } | { kind: 'out_of_scope' };
 
 export interface ChatTurn {
   question: string;

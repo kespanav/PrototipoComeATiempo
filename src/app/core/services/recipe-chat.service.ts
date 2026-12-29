@@ -28,7 +28,7 @@ export class RecipeChatService {
     }).catch(() => { throw new Error(GENERIC); });
     const body = await response.json().catch(() => null) as (ChatReply & { code?: string }) | null;
     if (!response.ok) throw new Error(ERRORS[body?.code ?? ''] ?? GENERIC);
-    if (body?.kind !== 'recipe' && body?.kind !== 'out_of_scope') throw new Error(GENERIC);
+    if (body?.kind !== 'recipe' && body?.kind !== 'clarification' && body?.kind !== 'out_of_scope') throw new Error(GENERIC);
     return body;
   }
 }

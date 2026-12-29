@@ -39,7 +39,15 @@
             <div class="message assistant-message">
               @if (turn.reply; as reply) {
                 @if (reply.kind === 'recipe') {
+                  @if (reply.corrected) {
+                    <p class="correction">¿Quizás quisiste decir <strong>{{ reply.title }}</strong>? Aquí tienes la receta.</p>
+                  }
                   <app-recipe-chat-answer [recipe]="reply" [stock]="turn.stock" (purchaseRequested)="purchaseRequested.emit($event)" />
+                } @else if (reply.kind === 'clarification') {
+                  <p>¿Quizás quisiste decir <strong>{{ reply.title }}</strong>?</p>
+                  <button type="button" class="btn btn-secondary suggestion" [disabled]="busy()" (click)="ask(reply.title)">
+                    <app-icon name="search" [size]="18" /> Ver receta de {{ reply.title }}
+                  </button>
                 } @else {
                   <p>Solo puedo ayudarte con recetas e ingredientes de cocina. Dime qué plato quieres preparar.</p>
                 }
