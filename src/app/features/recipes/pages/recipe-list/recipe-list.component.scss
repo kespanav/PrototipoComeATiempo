@@ -78,3 +78,7 @@ h2 {
 .health .btn {
   margin-top: auto;
 }
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :host-context(.chat-open) .top { grid-template-columns: minmax(0, 1fr); }
+}

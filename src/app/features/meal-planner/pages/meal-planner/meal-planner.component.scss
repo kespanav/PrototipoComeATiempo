@@ -71,3 +71,14 @@
     }
   }
 }
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :host-context(.chat-open) {
+    .day-tabs { display: grid; }
+    .week {
+      grid-template-columns: minmax(0, 1fr);
+      app-day-column { display: none; }
+      app-day-column.current { display: block; }
+    }
+  }
+}

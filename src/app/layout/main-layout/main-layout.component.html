@@ -2,6 +2,7 @@
   class="shell"
   [class.drawer-open]="layout.drawerOpen()"
   [class.collapsed]="layout.sidebarCollapsed()"
+  [class.chat-open]="inHousehold() && chatOpen()"
 >
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -44,7 +45,7 @@
   </div>
 
   @if (inHousehold()) {
-    <app-recipe-chat-panel />
+    <app-recipe-chat-panel [(open)]="chatOpen" />
   }
 
   @if (music.panelOpen()) {

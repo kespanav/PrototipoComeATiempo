@@ -91,3 +91,7 @@
     transform: scale(1.4);
   }
 }
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :host-context(.chat-open) .two-columns { grid-template-columns: minmax(0, 1fr); }
+}

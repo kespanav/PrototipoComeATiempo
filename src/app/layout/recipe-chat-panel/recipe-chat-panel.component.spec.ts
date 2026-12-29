@@ -16,10 +16,10 @@ class RoutePage {}
 
 @Component({
   imports: [RouterOutlet, RecipeChatPanelComponent],
-  template: '<router-outlet /><app-recipe-chat-panel />',
+  template: '<main [class.chat-open]="chatOpen()"><router-outlet /></main><app-recipe-chat-panel [(open)]="chatOpen" />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class TestShell {}
+class TestShell { readonly chatOpen = signal(false); }
 
 const recipe: ChatRecipe = {
   kind: 'recipe', title: 'Seco de pollo', servings: 2,
@@ -27,7 +27,7 @@ const recipe: ChatRecipe = {
   steps: ['Cocina el pollo completamente.'],
 };
 
-describe('Floating recipe assistant', () => {
+describe('Right recipe assistant drawer', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TestShell],
@@ -53,10 +53,12 @@ describe('Floating recipe assistant', () => {
     const root = fixture.nativeElement as HTMLElement;
     const button = root.querySelector<HTMLButtonElement>('.launcher')!;
     const panel = root.querySelector<HTMLElement>('#recipe-chat-window')!;
-    expect(panel.hidden).toBe(true);
+    expect(panel.hasAttribute('inert')).toBe(true);
+    expect(root.querySelector('main')?.classList.contains('chat-open')).toBe(false);
     button.click();
     fixture.detectChanges();
-    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(root.querySelector('main')?.classList.contains('chat-open')).toBe(true);
     expect(button.getAttribute('aria-expanded')).toBe('true');
 
     panel.querySelector<HTMLButtonElement>('.examples button')!.click();
@@ -67,16 +69,19 @@ describe('Floating recipe assistant', () => {
     await router.navigateByUrl('/inventario');
     fixture.detectChanges();
     expect(root.querySelector('#recipe-chat-window')).toBe(panel);
-    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(root.querySelector('main')?.classList.contains('chat-open')).toBe(true);
     expect(panel.textContent).toContain('Seco de pollo');
 
     panel.querySelector<HTMLButtonElement>('[aria-label="Cerrar asistente"]')!.click();
     fixture.detectChanges();
-    expect(panel.hidden).toBe(true);
+    expect(panel.hasAttribute('inert')).toBe(true);
+    expect(root.querySelector('main')?.classList.contains('chat-open')).toBe(false);
     expect(button.getAttribute('aria-expanded')).toBe('false');
     button.click();
     fixture.detectChanges();
-    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(root.querySelector('main')?.classList.contains('chat-open')).toBe(true);
     expect(panel.textContent).toContain('Seco de pollo');
   });
 });

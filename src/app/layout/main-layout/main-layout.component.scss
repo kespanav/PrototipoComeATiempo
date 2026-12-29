@@ -2,7 +2,7 @@
 
 .shell {
   min-height: 100dvh;
-  --chat-left: 0px;
+  --chat-width: min(400px, 100vw);
 }
 
 .skip-link {
@@ -45,7 +45,7 @@
 .main {
   min-width: 0;
   padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
-  transition: margin-left 0.2s ease;
+  transition: margin-left 0.2s ease, margin-right 0.25s ease;
 }
 
 .topbar {
@@ -66,7 +66,6 @@ main:focus {
 }
 
 @include mq.md {
-  .shell { --chat-left: var(--sidebar-compact-width); }
   .sidebar {
     transform: none;
     width: var(--sidebar-compact-width);
@@ -87,7 +86,6 @@ main:focus {
 }
 
 @include mq.lg {
-  .shell { --chat-left: var(--sidebar-width); }
   .sidebar {
     width: var(--sidebar-width);
   }
@@ -97,7 +95,6 @@ main:focus {
   }
 
   .collapsed {
-    --chat-left: var(--sidebar-compact-width);
     .sidebar {
       width: var(--sidebar-compact-width);
     }
@@ -106,6 +103,11 @@ main:focus {
       margin-left: var(--sidebar-compact-width);
     }
   }
+}
+
+@include mq.xl {
+  .shell { --chat-width: clamp(340px, 27vw, 400px); }
+  .chat-open .main { margin-right: var(--chat-width); }
 }
 
 @keyframes fade {

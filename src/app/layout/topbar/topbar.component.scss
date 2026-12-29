@@ -1,5 +1,7 @@
 @use 'mixins' as mq;
 
+:host { container-type: inline-size; }
+
 .topbar {
   display: flex;
   align-items: center;
@@ -19,7 +21,6 @@
     padding: 0 var(--space-8);
   }
 }
-
 .mobile-logo img {
   max-width: none;
 }
@@ -37,7 +38,6 @@
     display: none;
   }
 }
-
 .title {
   flex: 0 1 auto;
   min-width: 0;
@@ -45,13 +45,11 @@
   font-size: var(--fs-lg);
   @include mq.truncate;
 }
-
 .search {
   flex: 1 1 0;
   min-width: 120px;
   max-width: 340px;
 }
-
 .role-area {
   display: flex;
   align-items: center;
@@ -59,7 +57,6 @@
   margin-left: auto;
   min-width: 0;
 }
-
 .proto-tag {
   padding: 3px 8px;
   border: 1.5px dashed var(--color-accent);
@@ -71,7 +68,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-
 .user-chip {
   min-width: 0;
   font-size: var(--fs-sm);
@@ -79,7 +75,6 @@
   color: var(--color-text-secondary);
   @include mq.truncate;
 }
-
 .dot {
   position: absolute;
   top: 9px;
@@ -90,7 +85,6 @@
   background: var(--status-pending);
   border: 2px solid var(--color-surface);
 }
-
 .user {
   display: flex;
   flex-shrink: 0;
@@ -99,7 +93,6 @@
   min-height: var(--touch);
   border-radius: var(--radius-md);
 }
-
 .user-text {
   display: flex;
   flex-direction: column;
@@ -114,4 +107,12 @@
     font-size: var(--fs-xs);
     color: var(--color-text-secondary);
   }
+}
+
+/* The right drawer can reduce the available space without changing the viewport. */
+@container (max-width: 900px) {
+  .search, .user-text { display: none; }
+}
+@container (max-width: 640px) {
+  .proto-tag { display: none; }
 }

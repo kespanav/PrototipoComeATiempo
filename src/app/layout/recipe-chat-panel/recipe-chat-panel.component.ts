@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, computed, inject, model, signal, viewChild } from '@angular/core';
 import { ChatTurn } from '@core/models';
 import { ClockService } from '@core/services/clock.service';
 import { FoodService } from '@core/services/food.service';
@@ -22,8 +22,9 @@ export class RecipeChatPanelComponent {
   private readonly health = inject(HealthProfileService);
   private readonly history = signal<ChatTurn[]>([]);
   private controller?: AbortController;
-  protected readonly open = signal(false);
+  readonly open = model(false);
   private readonly launcher = viewChild<ElementRef<HTMLButtonElement>>('launcher');
+  private readonly drawer = viewChild<ElementRef<HTMLElement>>('drawer');
   protected readonly restricted = computed(() => this.health.conditionIds().length > 0);
   protected readonly busy = signal(false);
   protected readonly turns = computed(() => this.history().map((turn) => ({
@@ -35,6 +36,9 @@ export class RecipeChatPanelComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.controller?.abort());
+    afterRenderEffect(() => {
+      if (this.open()) this.drawer()?.nativeElement.focus();
+    });
   }
 
   protected toggle(): void {

@@ -315,3 +315,8 @@ body.simple-mode .hide-in-simple {
     display: none !important;
   }
 }
+
+/* A docked assistant leaves less room for the page cards. */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .chat-open .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, OnInit, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -38,6 +38,7 @@ export class MainLayoutComponent implements OnInit {
   protected readonly currentUser = inject(CurrentUserService);
   protected readonly theme = inject(ThemeService);
   protected readonly music = inject(MusicPlayerService);
+  protected readonly chatOpen = signal(false);
   private readonly reminders = inject(ReminderService);
   private readonly foods = inject(FoodService);
   private readonly toast = inject(ToastService);
